@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Trường học')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <div class="section-head">
+            <h1 class="page-title">Trường học</h1>
+            <a class="btn" th:if="${isAdmin}" th:href="@{/truong-hoc/them(level=${level})}">+ Thêm trường</a>
+        </div>
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <div class="tabs">
+            <a th:each="l : ${levels}" class="tab" th:classappend="${l == level} ? 'active'"
+               th:href="@{/truong-hoc(level=${l}, huyen=${huyen})}" th:text="${l.label}">Cấp</a>
+        </div>
+
+        <form class="filters" method="get" th:action="@{/truong-hoc}">
+            <input type="hidden" name="level" th:value="${level}"/>
+            <select name="huyen" onchange="this.form.submit()">
+                <option value="">Tất cả huyện / thị / thành</option>
+                <option th:each="dt : ${districts}" th:value="${dt.slug}" th:text="${dt.fullName}"
+                        th:selected="${dt.slug == huyen}">Huyện</option>
+            </select>
+            <input type="search" name="q" th:value="${q}" placeholder="Tìm tên trường..."/>
+            <button class="btn" type="submit">Tìm</button>
+        </form>
+
+        <p class="muted">Tìm thấy <strong th:text="${#lists.size(schools)}">0</strong> trường.</p>
+
+        <table class="table" th:unless="${#lists.isEmpty(schools)}">
+            <thead><tr><th>#</th><th>Tên trường</th><th>Huyện / thị / thành</th><th>Loại hình</th><th>Ghi chú</th><th th:if="${isAdmin}"></th></tr></thead>
+            <tbody>
+            <tr th:each="s, it : ${schools}">
+                <td th:text="${it.count}">1</td>
+                <td><strong th:text="${s.name}">Tên</strong>
+                    <div class="muted small" th:if="${s.address}" th:text="${s.address}"></div></td>
+                <td><a th:href="@{/huyen/{x}(x=${s.district.slug})}" th:text="${s.district.fullName}">Huyện</a></td>
+                <td th:text="${s.ownership}">Công lập</td>
+                <td class="small" th:text="${s.note}"></td>
+                <td th:if="${isAdmin}">
+                    <form method="post" th:action="@{/truong-hoc/{id}/xoa(id=${s.id})}"
+                          onsubmit="return confirm('Xoá trường này?')">
+                        <input type="hidden" name="level" th:value="${level}"/>
+                        <button class="btn-link danger" type="submit">Xoá</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="muted small" th:if="${level.name() == 'THPT'}">
+            Nguồn: bảng điểm chuẩn các trường công lập tuyển sinh lớp 10 năm 2024, 2025 của Sở GD&amp;ĐT Hải Dương;
+            trường tư thục tổng hợp từ báo chí và danh sách mã trường.
+        </p>
+        <p class="muted small" th:if="${level.name() == 'THCS'}">
+            Nguồn: danh sách trường THCS kèm mã trường của Bộ GD&amp;ĐT (cập nhật 10/2020).
+            Một số trường có thể đã sáp nhập hoặc đổi tên sau thời điểm này.
+        </p>
+        <p class="muted small" th:if="${level.name() == 'TIEU_HOC'}">
+            Danh sách Tiểu học hiện là dữ liệu mẫu (trường tại trung tâm huyện).
+            <span th:if="${isAdmin}">Bấm <strong>“+ Thêm trường”</strong> để bổ sung theo danh sách của Phòng GD&amp;ĐT từng huyện.</span>
+        </p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

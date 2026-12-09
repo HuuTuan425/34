@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tổng quan')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Tổng quan tỉnh Hải Dương</h1>
+        <p class="section-intro">Hải Dương là tỉnh thuộc vùng đồng bằng sông Hồng, nằm giữa Hà Nội và Hải Phòng. Xưa kia là trấn Hải Dương, một trong
+            “tứ trấn” bao quanh kinh thành Thăng Long, còn gọi là <strong>Xứ Đông</strong>. Đây là vùng đất giàu truyền thống
+            văn hóa, khoa bảng và cách mạng, đồng thời là địa phương có nền công nghiệp, nông nghiệp phát triển.</p>
+
+        <div class="stats">
+            <div class="stat" th:each="f : ${facts}">
+                <div class="stat-value" th:text="${f.value}">0</div>
+                <div class="stat-label" th:text="${f.label}">Nhãn</div>
+                <div class="stat-note" th:text="${f.note}">Ghi chú</div>
+            </div>
+        </div>
+
+        <h2>Đơn vị hành chính</h2>
+        <p class="muted">12 đơn vị cấp huyện, <strong th:text="${communeTotal}">0</strong> đơn vị cấp xã
+            (theo danh mục hành chính ngày 01/03/2025). Bấm vào tên để xem danh sách xã, phường.</p>
+        <table class="table">
+            <thead><tr><th>#</th><th>Tên</th><th>Loại</th><th>Trung tâm hành chính</th><th>Đơn vị cấp xã</th></tr></thead>
+            <tbody>
+            <tr th:each="dt, it : ${districts}">
+                <td th:text="${it.count}">1</td>
+                <td><a th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.name}">Tên</a></td>
+                <td th:text="${dt.type}">Loại</td>
+                <td th:text="${dt.center}">Trung tâm</td>
+                <td th:text="${communeSummary[dt.slug]}">...</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

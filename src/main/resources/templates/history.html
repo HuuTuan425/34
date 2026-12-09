@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lịch sử')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container narrow">
+        <h1 class="page-title">Lịch sử tỉnh Hải Dương</h1>
+        <ol class="timeline">
+            <li th:each="e : ${events}">
+                <span class="period" th:text="${e.period}">Năm</span>
+                <h3 th:text="${e.title}">Tiêu đề</h3>
+                <p th:text="${e.content}">Nội dung</p>
+            </li>
+        </ol>
+        <p>Xem thêm <a th:href="@{/huyen}">lịch sử từng huyện, thị xã, thành phố →</a></p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

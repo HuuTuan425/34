@@ -1,0 +1,19 @@
+# Blueprint cho Render: New + → Blueprint → chọn repo này.
+# Các biến có "sync: false" sẽ được Render hỏi giá trị khi tạo dịch vụ.
+services:
+  - type: web
+    name: haiduong-web
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false

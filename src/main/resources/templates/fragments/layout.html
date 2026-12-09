@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head(title)">
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="${title} + ' | Hải Dương – Xứ Đông'">Hải Dương</title>
+    <meta name="description" content="Giới thiệu tỉnh Hải Dương: tổng quan, địa lý, lịch sử, đặc sản, du lịch, trường học và nhân vật tiêu biểu."/>
+    <link rel="icon" type="image/svg+xml" th:href="@{/img/logo.svg}"/>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+</head>
+
+<body>
+
+<header th:fragment="header" class="topbar">
+    <!-- Thanh quản trị: chỉ hiện khi quản trị viên đã đăng nhập -->
+    <div class="admin-bar" th:if="${isAdmin}">
+        <div class="container admin-bar-inner">
+            <span>🔐 Quản trị viên: <strong th:text="${currentUser}">admin</strong></span>
+            <span class="admin-links">
+                <a th:href="@{/admin}">Bảng quản trị</a>
+                <a th:href="@{/truong-hoc/them}">+ Thêm trường</a>
+                <a th:href="@{/admin/doi-mat-khau}">Đổi mật khẩu</a>
+                <form th:action="@{/dang-xuat}" method="post" class="inline-form">
+                    <button type="submit" class="btn-link light">Đăng xuất</button>
+                </form>
+            </span>
+        </div>
+    </div>
+    <div class="container nav">
+        <a th:href="@{/}" class="brand"><img class="logo" th:src="@{/img/logo.svg}" alt="" width="40" height="40"/>Hải Dương<span>Xứ Đông</span></a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle"/>
+        <label for="nav-toggle" class="nav-toggle-label" aria-label="Mở menu">☰</label>
+        <nav class="menu">
+            <a th:href="@{/tong-quan}" th:classappend="${active == 'tong-quan'} ? 'active'">Tổng quan</a>
+            <a th:href="@{/dia-ly}" th:classappend="${active == 'dia-ly'} ? 'active'">Địa lý</a>
+            <a th:href="@{/lich-su}" th:classappend="${active == 'lich-su'} ? 'active'">Lịch sử</a>
+            <a th:href="@{/huyen}" th:classappend="${active == 'huyen'} ? 'active'">Huyện, thị, thành</a>
+            <a th:href="@{/dac-san}" th:classappend="${active == 'dac-san'} ? 'active'">Đặc sản</a>
+            <a th:href="@{/du-lich}" th:classappend="${active == 'du-lich'} ? 'active'">Du lịch</a>
+            <a th:href="@{/truong-hoc}" th:classappend="${active == 'truong-hoc'} ? 'active'">Trường học</a>
+            <a th:href="@{/nhan-vat}" th:classappend="${active == 'nhan-vat'} ? 'active'">Nhân vật</a>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="notice" class="notice">
+    <div class="container">
+        <strong>Lưu ý:</strong> Từ ngày 01/7/2025, tỉnh Hải Dương đã hợp nhất vào thành phố Hải Phòng và cấp huyện chấm dứt hoạt động.
+        Thông tin trên website là của tỉnh Hải Dương <em>trước khi sáp nhập</em>.
+    </div>
+</div>
+
+<div th:fragment="flash" th:if="${message}" class="container">
+    <div class="flash" th:text="${message}">Thông báo</div>
+</div>
+
+<footer th:fragment="footer" class="footer">
+    <div class="container footer-grid">
+        <div>
+            <div class="brand"><img class="logo" th:src="@{/img/logo.svg}" alt="" width="40" height="40"/>Hải Dương<span>Xứ Đông</span></div>
+            <p>Website giới thiệu vùng đất, con người và văn hóa Hải Dương.</p>
+        </div>
+        <div>
+            <p class="muted small">Dữ liệu tổng hợp mang tính tham khảo. Vui lòng đối chiếu với nguồn chính thức
+                (Cổng thông tin điện tử, Cục Thống kê, Sở/Phòng GD&amp;ĐT).</p>
+            <p class="small" th:unless="${isAdmin}"><a class="footer-link" th:href="@{/dang-nhap}">Quản trị</a></p>
+        </div>
+    </div>
+
+    <!-- Nhạc nền: chỉ hiện khi đã cấu hình file nhạc (app.music.src) -->
+    <div th:if="${music}" class="music-player" id="music-player" th:attr="data-title=${music.title}">
+        <audio id="music-audio" th:src="@{${music.src}}" loop preload="auto"></audio>
+        <button type="button" id="music-toggle" class="music-btn" aria-label="Bật/tắt nhạc nền">
+            <span class="music-icon" aria-hidden="true">♪</span>
+        </button>
+        <div class="music-info">
+            <span class="music-label" id="music-status">Nhạc nền</span>
+            <span class="music-title" th:text="${music.title}">Bài hát</span>
+        </div>
+    </div>
+    <script th:if="${music}" th:src="@{/js/music.js}" defer></script>
+</footer>
+
+</body>
+</html>

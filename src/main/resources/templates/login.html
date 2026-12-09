@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đăng nhập quản trị')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container auth-box">
+        <h1 class="page-title">Đăng nhập quản trị</h1>
+        <p class="muted">Khu vực dành cho quản trị viên. Khách tham quan không cần đăng nhập để xem website.</p>
+
+        <div class="alert error" th:if="${param.loi}">Sai tên đăng nhập hoặc mật khẩu.</div>
+
+        <form class="form" method="post" th:action="@{/dang-nhap}">
+            <label>Tên đăng nhập
+                <input type="text" name="username" autocomplete="username" required autofocus/>
+            </label>
+            <label>Mật khẩu
+                <input type="password" name="password" autocomplete="current-password" required/>
+            </label>
+            <button class="btn" type="submit">Đăng nhập</button>
+        </form>
+        <p><a th:href="@{/}">← Về trang chủ</a></p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

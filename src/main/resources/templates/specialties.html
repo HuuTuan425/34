@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đặc sản')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Đặc sản Hải Dương</h1>
+        <div class="cards">
+            <article class="card" th:each="s : ${specialties}">
+                <div class="card-icon" th:text="${s.icon}">🍒</div>
+                <h3 th:text="${s.name}">Tên</h3>
+                <p class="tag" th:text="${s.origin}">Nơi</p>
+                <p th:text="${s.description}">Mô tả</p>
+            </article>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

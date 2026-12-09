@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 448" role="img" aria-label="Biểu trưng Hải Dương">
+  <!-- Biểu trưng Hải Dương (vẽ lại theo mẫu người dùng cung cấp):
+       chữ HẢI DƯƠNG uốn cung, mặt trời toả sáng, cổng thành, sóng nước. -->
+  <defs>
+    <clipPath id="inner"><circle cx="224" cy="224" r="201"/></clipPath>
+    <path id="arc" d="M 60 230 A 164 164 0 0 1 388 230"/>
+    <polygon id="ray" points="220,156 228,156 236,104 212,104"/>
+  </defs>
+
+  <circle cx="224" cy="224" r="222" fill="#e3141b"/>
+  <circle cx="224" cy="224" r="205" fill="none" stroke="#fff" stroke-width="7"/>
+
+  <g clip-path="url(#inner)">
+    <!-- Mặt trời toả sáng -->
+    <g fill="#fff">
+      <use href="#ray" transform="rotate(-70 224 240)"/>
+      <use href="#ray" transform="rotate(-56 224 240)"/>
+      <use href="#ray" transform="rotate(-42 224 240)"/>
+      <use href="#ray" transform="rotate(-28 224 240)"/>
+      <use href="#ray" transform="rotate(-14 224 240)"/>
+      <use href="#ray"/>
+      <use href="#ray" transform="rotate(14 224 240)"/>
+      <use href="#ray" transform="rotate(28 224 240)"/>
+      <use href="#ray" transform="rotate(42 224 240)"/>
+      <use href="#ray" transform="rotate(56 224 240)"/>
+      <use href="#ray" transform="rotate(70 224 240)"/>
+    </g>
+
+    <!-- Cổng thành -->
+    <g fill="#fff">
+      <!-- hai cột trụ hai bên -->
+      <rect x="66" y="182" width="28" height="166"/>
+      <rect x="354" y="182" width="28" height="166"/>
+      <rect x="62" y="176" width="36" height="8"/>
+      <rect x="350" y="176" width="36" height="8"/>
+      <!-- linh vật trên đỉnh cột -->
+      <path d="M70 176 q2 -14 10 -16 q-2 -8 6 -10 q8 2 4 10 q8 4 6 16 z"/>
+      <path d="M358 176 q2 -14 10 -16 q-2 -8 6 -10 q8 2 4 10 q8 4 6 16 z"/>
+      <!-- trụ nhỏ phía trong -->
+      <rect x="100" y="190" width="12" height="20"/>
+      <rect x="336" y="190" width="12" height="20"/>
+      <circle cx="106" cy="187" r="5"/>
+      <circle cx="342" cy="187" r="5"/>
+      <!-- mái và lưỡng long chầu nguyệt -->
+      <rect x="94" y="208" width="260" height="12"/>
+      <path d="M128 208 q10 -16 30 -10 q14 -10 28 0 q10 -8 22 -2 l0 12 z"/>
+      <path d="M320 208 q-10 -16 -30 -10 q-14 -10 -28 0 q-10 -8 -22 -2 l0 12 z"/>
+      <circle cx="224" cy="194" r="9"/>
+      <path d="M210 208 l6 -10 h16 l6 10 z"/>
+      <path d="M224 170 l5 12 h-10 z"/>
+      <!-- thân cổng -->
+      <rect x="94" y="222" width="260" height="126"/>
+    </g>
+    <!-- đường nét và cửa vòm -->
+    <g fill="#e3141b">
+      <rect x="94" y="240" width="260" height="4"/>
+      <rect x="94" y="262" width="260" height="3"/>
+      <rect x="178" y="244" width="4" height="104"/>
+      <rect x="266" y="244" width="4" height="104"/>
+      <path d="M190 348 V292 A34 34 0 0 1 258 292 V348 Z"/>
+      <path d="M120 348 V308 A21 21 0 0 1 162 308 V348 Z"/>
+      <path d="M286 348 V308 A21 21 0 0 1 328 308 V348 Z"/>
+    </g>
+
+    <!-- Sóng nước -->
+    <rect x="0" y="350" width="448" height="100" fill="#fff"/>
+    <g fill="none" stroke="#e3141b" stroke-width="7" stroke-linecap="round">
+      <path d="M0 370 q28 -14 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/>
+      <path d="M0 392 q28 -14 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/>
+      <path d="M0 414 q28 -14 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/>
+      <path d="M0 436 q28 -14 56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0 t56 0"/>
+    </g>
+  </g>
+
+  <!-- Chữ HẢI DƯƠNG uốn cung -->
+  <text fill="#fff" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="50" letter-spacing="0">
+    <textPath href="#arc" startOffset="50%" text-anchor="middle">HẢI DƯƠNG</textPath>
+  </text>
+</svg>

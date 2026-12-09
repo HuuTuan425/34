@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Huyện, thị xã, thành phố')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Các huyện, thị xã, thành phố</h1>
+        <p class="section-intro">Trước khi sáp nhập, Hải Dương có 12 đơn vị hành chính cấp huyện: 2 thành phố, 1 thị xã và 9 huyện,
+            với tổng cộng <strong th:text="${communeTotal}">0</strong> xã, phường, thị trấn.</p>
+        <div class="cards">
+            <a class="card link" th:each="dt : ${districts}" th:href="@{/huyen/{s}(s=${dt.slug})}">
+                <p class="tag" th:text="${dt.type}">Loại</p>
+                <h3 th:text="${dt.name}">Tên</h3>
+                <p th:text="${dt.summary}">Tóm tắt</p>
+                <p class="muted small" th:if="${communeSummary[dt.slug]}" th:text="${communeSummary[dt.slug]}">3 phường, 12 xã</p>
+                <span class="more">Lịch sử &amp; trường học →</span>
+            </a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

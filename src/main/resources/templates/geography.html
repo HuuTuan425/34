@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Địa lý')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Địa lý</h1>
+
+        <section class="map-section" aria-labelledby="map-title">
+            <h2 id="map-title">Bản đồ tỉnh Hải Dương</h2>
+            <p class="section-intro">Đường viền đỏ là ranh giới tỉnh Hải Dương trước ngày 1/7/2025. Bấm vào điểm đánh dấu để xem từng huyện, thị xã, thành phố.</p>
+            <div class="map-layout">
+                <div id="hd-map" class="map" th:attr="data-geojson=@{/data/hai-duong.geojson}"
+                     role="region" aria-label="Bản đồ tỉnh Hải Dương"></div>
+                <ol class="map-list" id="hd-map-points">
+                    <li th:each="p : ${mapPoints}"
+                        th:attr="data-lat=${p.lat},data-lng=${p.lng},data-name=${p.name},data-center=${p.center}">
+                        <a th:href="@{/huyen/{slug}(slug=${p.slug})}" th:text="${p.name}">Huyện</a>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <div class="grid-2">
+            <article class="card" th:each="s : ${sections}">
+                <div class="card-icon" th:text="${s.icon}">🧭</div>
+                <h3 th:text="${s.title}">Tiêu đề</h3>
+                <p th:text="${s.content}">Nội dung</p>
+            </article>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}"/>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/map.js}"></script>
+</body>
+</html>

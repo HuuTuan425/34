@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nhân vật tiêu biểu')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Nhân vật tiêu biểu</h1>
+        <div class="cards">
+            <article class="card person" th:each="p : ${people}">
+                <div class="avatar" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
+                <h3 th:text="${p.name}">Tên</h3>
+                <p class="tag" th:text="${p.title}">Danh hiệu</p>
+                <p class="muted small"><span th:text="${p.lifespan}">năm</span> · <span th:text="${p.hometown}">quê</span></p>
+                <p th:text="${p.biography}">Tiểu sử</p>
+            </article>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

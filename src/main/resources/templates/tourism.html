@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Du lịch')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Khu du lịch &amp; di tích</h1>
+        <div class="cards">
+            <article class="card" th:each="s : ${sites}">
+                <p class="tag" th:text="${s.category}">Loại</p>
+                <h3 th:text="${s.name}">Tên</h3>
+                <p class="muted" th:text="'📍 ' + ${s.location}">Nơi</p>
+                <p th:text="${s.description}">Mô tả</p>
+            </article>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+NHẠC NỀN CHO WEBSITE
+====================
+
+1. Chép file nhạc (.mp3) vào thư mục này và đặt tên: nhac-hai-duong.mp3
+   (hoặc tên khác, rồi sửa dòng app.music.src trong music.properties).
+
+2. Sửa tên bài hát hiển thị ở dòng app.music.title trong music.properties,
+   ví dụ: app.music.title=Tên bài hát - Tên ca sĩ
+
+3. Khởi động lại ứng dụng. Nút nhạc sẽ hiện ở góc dưới bên phải mọi trang.
+
+Lưu ý:
+- Chỉ dùng bài hát bạn có quyền sử dụng (website công khai cần xin phép tác giả/đơn vị giữ bản quyền).
+- Nên dùng file dưới ~8 MB để trang tải nhanh.
+- Nếu chưa có file, trình phát tự ẩn, website vẫn chạy bình thường.
+
+BÀI ĐANG DÙNG
+-------------
+hat-trong-quan.mp3 – "Hát trống quân" (Lịch của nhà nông), Đỗ Văn Thâm hát, bản thu năm 1931.
+Giấy phép: Public domain (phạm vi công cộng) – được dùng tự do.
+Nguồn: Thư viện Quốc gia Pháp (Gallica, Musée de la parole et du geste), qua Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:H%C3%A1t_tr%E1%BB%91ng_qu%C3%A2n_-_%C4%90%E1%BB%97_V%C4%83n_Th%C3%A2m.mp3

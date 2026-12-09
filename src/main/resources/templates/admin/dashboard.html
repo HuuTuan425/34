@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Bảng quản trị')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container">
+        <h1 class="page-title">Bảng quản trị</h1>
+        <div th:replace="~{fragments/layout :: flash}"></div>
+        <p class="muted">Xin chào <strong th:text="${currentUser}">admin</strong>. Bạn đang đăng nhập với quyền quản trị viên.</p>
+
+        <div class="stats">
+            <a class="stat link" th:href="@{/truong-hoc(level='THPT')}">
+                <div class="stat-value" th:text="${thptCount}">0</div><div class="stat-label">Trường THPT</div></a>
+            <a class="stat link" th:href="@{/truong-hoc(level='THCS')}">
+                <div class="stat-value" th:text="${thcsCount}">0</div><div class="stat-label">Trường THCS</div></a>
+            <a class="stat link" th:href="@{/truong-hoc(level='TIEU_HOC')}">
+                <div class="stat-value" th:text="${thCount}">0</div><div class="stat-label">Trường Tiểu học</div></a>
+            <a class="stat link" th:href="@{/huyen}">
+                <div class="stat-value" th:text="${communeTotal}">0</div><div class="stat-label">Xã, phường, thị trấn</div></a>
+        </div>
+
+        <h2>Chức năng</h2>
+        <div class="cards">
+            <a class="card link" th:href="@{/truong-hoc/them}">
+                <h3>+ Thêm trường học</h3>
+                <p>Bổ sung trường THPT, THCS, Tiểu học vào cơ sở dữ liệu.</p>
+            </a>
+            <a class="card link" th:href="@{/truong-hoc}">
+                <h3>Quản lý trường học</h3>
+                <p>Tra cứu và xoá trường (nút “Xoá” chỉ hiện với quản trị viên).</p>
+            </a>
+            <a class="card link" th:href="@{/admin/doi-mat-khau}">
+                <h3>Đổi mật khẩu</h3>
+                <p>Nên đổi mật khẩu sau lần đăng nhập đầu tiên.</p>
+            </a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
