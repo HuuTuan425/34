@@ -26,7 +26,8 @@ public class CultureSync {
             Map.entry("Chùa Thanh Mai", new Img("/img/anh/site-chua-thanh-mai.jpg", "Ảnh: Đặng Thái Hoàng – CC BY-SA 3.0, Wikimedia Commons")),
             Map.entry("Làng gốm Chu Đậu", new Img("/img/anh/site-gom-chu-dau.jpg", "Ảnh: Bình Giang – Public domain, Wikimedia Commons")),
             Map.entry("Làng cổ Mộ Trạch", new Img("/img/anh/site-mo-trach.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons")),
-            Map.entry("Hồ Bạch Đằng", new Img("/img/anh/site-ho-bach-dang.jpg", "Ảnh: 8x-greenbus (thảo luận) – CC BY-SA 3.0, Wikimedia Commons"))
+            Map.entry("Hồ Bạch Đằng", new Img("/img/anh/site-ho-bach-dang.jpg", "Ảnh: 8x-greenbus (thảo luận) – CC BY-SA 3.0, Wikimedia Commons")),
+            Map.entry("Đền Cao An Phụ", new Img("/img/anh/site-den-cao-an-phu.png", null))
     );
 
     static final Map<String, Img> SPECIALTY_IMAGES = Map.ofEntries(
