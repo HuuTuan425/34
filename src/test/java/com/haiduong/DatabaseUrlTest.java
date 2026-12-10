@@ -20,6 +20,16 @@ class DatabaseUrlTest {
     }
 
     @Test
+    void tidbJdbcUrlWithCredentialsInQuery() {
+        String url = "jdbc:mysql://gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/test"
+                + "?user=3xYz.root&password=p%40ss&sslMode=VERIFY_IDENTITY&enabledTLSProtocols=TLSv1.2,TLSv1.3";
+        Map<String, Object> p = DatabaseUrlEnvironmentPostProcessorAccess.convert(url);
+        assertEquals("3xYz.root", p.get("spring.datasource.username"));
+        assertEquals("p@ss", p.get("spring.datasource.password"));
+        assertNull(p.get("spring.datasource.url"));
+    }
+
+    @Test
     void jdbcUrlIsKeptButTrimmed() {
         assertTrue(DatabaseUrlEnvironmentPostProcessorAccess.convert("jdbc:mysql://h:1/db").isEmpty());
         assertEquals("jdbc:mysql://h:1/db",

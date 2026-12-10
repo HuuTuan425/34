@@ -44,6 +44,21 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
             if (!value.equals(raw)) {
                 props.put("spring.datasource.url", value);
             }
+            // Chuỗi JDBC có sẵn user=...&password=... (ví dụ TiDB Cloud) → dùng luôn làm tài khoản
+            int q = value.indexOf('?');
+            if (q > 0) {
+                for (String pair : value.substring(q + 1).split("&")) {
+                    int eq = pair.indexOf('=');
+                    if (eq > 0) {
+                        String key = pair.substring(0, eq);
+                        if (key.equals("user")) {
+                            props.put("spring.datasource.username", decode(pair.substring(eq + 1)));
+                        } else if (key.equals("password")) {
+                            props.put("spring.datasource.password", decode(pair.substring(eq + 1)));
+                        }
+                    }
+                }
+            }
             return props;
         }
         if (!value.startsWith("mysql://")) {

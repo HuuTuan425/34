@@ -21,13 +21,13 @@ nếu không đặt thì mật khẩu ngẫu nhiên được in ra console ở l
 
 ## Triển khai lên Render
 
-Dự án có sẵn `Dockerfile` (bật profile `render`). Cần một MySQL trên mạng, ví dụ Aiven (gói Free).
+Dự án có sẵn `Dockerfile` (bật profile `render`). Cần một MySQL trên mạng, ví dụ TiDB Cloud Starter (miễn phí, tương thích MySQL).
 
 Biến môi trường trên Render:
 
 | Biến | Giá trị |
 |------|---------|
-| `DB_URL` | Dán nguyên dòng **Service URI** của Aiven, dạng `mysql://avnadmin:...@...aivencloud.com:PORT/defaultdb?ssl-mode=REQUIRED` (tự đổi sang JDBC, không cần `DB_USERNAME` / `DB_PASSWORD`). Cũng chấp nhận dạng `jdbc:mysql://...` kèm `DB_USERNAME`, `DB_PASSWORD`. |
+| `DB_URL` | Dán nguyên chuỗi kết nối: dạng `mysql://user:pass@host:port/db` hoặc JDBC có sẵn `user=...&password=...` (TiDB Cloud) (tự đổi sang JDBC, không cần `DB_USERNAME` / `DB_PASSWORD`). Cũng chấp nhận dạng `jdbc:mysql://...` kèm `DB_USERNAME`, `DB_PASSWORD`. |
 | `ADMIN_PASSWORD` | Mật khẩu đăng nhập quản trị ở lần chạy đầu |
 
 Không đặt `DB_URL` thì web dùng H2 trong bộ nhớ (dữ liệu thêm/sửa sẽ mất khi khởi động lại). `PORT` do Render tự cấp.
