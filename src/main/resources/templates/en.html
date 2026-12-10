@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Visit Hải Dương – travel guide')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section english-page">
+    <div class="container">
+        <p class="small"><a th:href="@{/}" lang="vi">Tiếng Việt</a> · English</p>
+        <h1 class="page-title">Visit Hải Dương</h1>
+        <p class="lead">
+            Hải Dương – known in history as <em>Xứ Đông</em>, “the Eastern Land” – lies in the Red River Delta,
+            about 60 km east of Hà Nội on the way to Hải Phòng and Hạ Long Bay. It is a land of scholars and
+            generals, Zen pagodas on wooded hills, old craft villages and famous local food.
+        </p>
+        <div class="notice-inline">
+            <strong>Note:</strong> since 1 July 2025 Hải Dương province has been merged into <strong>Hải Phòng city</strong>,
+            and districts no longer exist as administrative units. Place names below are the traditional ones,
+            which are still widely used.
+        </div>
+
+        <h2>Getting there</h2>
+        <ul>
+            <li><strong>By road:</strong> about 1–1.5 hours from Hà Nội by National Road 5 or the Hà Nội – Hải Phòng expressway;
+                frequent buses run between Hà Nội and Hải Dương city.</li>
+            <li><strong>By train:</strong> Hải Dương station is on the Hà Nội – Hải Phòng railway line.</li>
+            <li><strong>Getting around:</strong> the sights are spread out, so a taxi, ride-hailing car or motorbike is the easiest way to combine them.</li>
+        </ul>
+
+        <h2>Places to visit</h2>
+        <section class="map-section" th:if="${!#lists.isEmpty(mapSites)}">
+            <div id="sites-map" class="map" th:attr="data-province=@{/data/hai-duong.geojson}" role="region" aria-label="Map of places to visit"></div>
+            <ul hidden id="sites-points">
+                <li th:each="p : ${mapSites}" th:attr="data-lat=${p.lat},data-lng=${p.lng},data-name=${p.name},data-category=${p.area}"></li>
+            </ul>
+            <p class="muted small">Map data © OpenStreetMap contributors. The red outline is the former Hải Dương province.</p>
+        </section>
+        <div class="cards">
+            <a class="card link" th:each="s : ${sites}" th:href="@{${s.url}}">
+                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
+                <p class="tag" th:text="${s.area}">Area</p>
+                <h3 th:text="${s.name}">Name</h3>
+                <p class="muted small" lang="vi" th:text="${s.vietnameseName}">Tên</p>
+                <p th:text="${s.text}">Text</p>
+            </a>
+        </div>
+
+        <h2>Festivals</h2>
+        <ul>
+            <li><strong>Côn Sơn – Kiếp Bạc spring festival</strong> – around the 14th–23rd day of the first lunar month (February or March).</li>
+            <li><strong>Đền Tranh temple festival</strong> (Ninh Giang) – opens on the 10th day of the second lunar month, with a second season in the eighth month.</li>
+            <li><strong>Côn Sơn – Kiếp Bạc autumn festival</strong> – around the 10th–20th day of the eighth lunar month (September–October),
+                marking the death anniversary of Trần Hưng Đạo with boat processions and lanterns on the Lục Đầu river.</li>
+        </ul>
+        <p class="small">Exact dates change every year with the lunar calendar. <a th:href="@{/le-hoi}" lang="vi">Full festival calendar (Vietnamese) →</a></p>
+
+        <h2>Local food and souvenirs</h2>
+        <div class="cards">
+            <a class="card link" th:each="f : ${foods}" th:href="@{${f.url}}">
+                <div class="card-media" th:if="${f.imageUrl}"><img th:src="@{${f.imageUrl}}" th:alt="${f.name}" loading="lazy"/></div>
+                <div class="card-media placeholder" th:unless="${f.imageUrl}" aria-hidden="true">🍽️</div>
+                <p class="tag" th:text="${f.area}">Area</p>
+                <h3 th:text="${f.name}">Name</h3>
+                <p class="muted small" lang="vi" th:text="${f.vietnameseName}">Tên</p>
+                <p th:text="${f.text}">Text</p>
+            </a>
+        </div>
+
+        <p class="muted small">Detail pages, the rest of this website and the navigation menu are in Vietnamese.
+            Photos: Wikimedia Commons, licences shown on each detail page.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<th:block th:if="${!#lists.isEmpty(mapSites)}">
+    <link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}"/>
+    <script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+    <script th:src="@{/js/sites-map.js}"></script>
+</th:block>
+</body>
+</html>

@@ -1,5 +1,11 @@
 package com.haiduong.controller.admin;
 
+import com.haiduong.service.ImageService;
+import org.springframework.beans.BeanWrapperImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -18,7 +24,7 @@ import java.util.Optional;
  */
 public abstract class ContentAdminController<T> {
 
-    /** Một ô nhập trong form. type: text | textarea | number | decimal | url */
+    /** Một ô nhập trong form. type: text | textarea | number | decimal | url | image (link + tải ảnh lên) */
     public record Field(String name, String label, String type, boolean required, String hint) {
         static Field text(String name, String label, boolean required) {
             return new Field(name, label, "text", required, null);
@@ -52,6 +58,13 @@ public abstract class ContentAdminController<T> {
 
     protected abstract String titleOf(T item);
 
+    private ImageService imageService;
+
+    @Autowired
+    void setImageService(ImageService imageService) {
+        this.imageService = imageService;
+    }
+
     @InitBinder("item")
     void initBinder(WebDataBinder binder) {
         binder.setDisallowedFields("id");
@@ -81,9 +94,10 @@ public abstract class ContentAdminController<T> {
     }
 
     @PostMapping("/moi")
-    public String create(@ModelAttribute("item") T item, BindingResult result, Model model,
-                         RedirectAttributes redirect) {
-        return saveOrShowErrors(item, result, model, redirect, basePath() + "/moi");
+    public String create(@ModelAttribute("item") T item, BindingResult result,
+                         @RequestParam(name = "imageFile", required = false) MultipartFile imageFile,
+                         Model model, RedirectAttributes redirect) {
+        return saveOrShowErrors(item, result, imageFile, model, redirect, basePath() + "/moi");
     }
 
     @GetMapping("/{id}/sua")
@@ -96,9 +110,10 @@ public abstract class ContentAdminController<T> {
 
     @PostMapping("/{id}/sua")
     public String edit(@PathVariable Long id, @ModelAttribute("item") T item, BindingResult result,
+                       @RequestParam(name = "imageFile", required = false) MultipartFile imageFile,
                        Model model, RedirectAttributes redirect) {
         model.addAttribute("editing", true);
-        return saveOrShowErrors(item, result, model, redirect, basePath() + "/" + id + "/sua");
+        return saveOrShowErrors(item, result, imageFile, model, redirect, basePath() + "/" + id + "/sua");
     }
 
     @PostMapping("/{id}/xoa")
@@ -108,11 +123,19 @@ public abstract class ContentAdminController<T> {
         return "redirect:" + basePath();
     }
 
-    private String saveOrShowErrors(T item, BindingResult result, Model model, RedirectAttributes redirect,
-                                    String formAction) {
+    private String saveOrShowErrors(T item, BindingResult result, MultipartFile imageFile, Model model,
+                                    RedirectAttributes redirect, String formAction) {
         String title = titleOf(item);
         if (title == null || title.isBlank()) {
             result.rejectValue(titleField(), "required", "Không được để trống");
+        }
+        String imageField = fields().stream().filter(f -> "image".equals(f.type())).map(Field::name).findFirst().orElse(null);
+        if (!result.hasErrors() && imageField != null && imageFile != null && !imageFile.isEmpty()) {
+            try {
+                new BeanWrapperImpl(item).setPropertyValue(imageField, imageService.store(imageFile));
+            } catch (IllegalArgumentException e) {
+                result.rejectValue(imageField, "upload", e.getMessage());
+            }
         }
         if (result.hasErrors()) {
             common(model);

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Góp ý của người xem')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/admin}">Quản trị</a><span>Góp ý</span></th:block></nav>
+        <h1 class="page-title">Góp ý của người xem</h1>
+        <p class="muted" th:if="${#lists.isEmpty(items)}">Chưa có góp ý nào.</p>
+
+        <article class="feedback-item" th:each="f : ${items}" th:classappend="${f.handled} ? 'done'">
+            <header>
+                <strong th:text="${f.name ?: 'Không để tên'}">Tên</strong>
+                <span class="muted small" th:if="${f.contact}" th:text="${'· ' + f.contact}"></span>
+                <span class="muted small" th:text="${'· ' + #temporals.format(f.createdAt, 'dd/MM/yyyy HH:mm')}"></span>
+                <span class="tag" th:if="${f.handled}">Đã xử lý</span>
+            </header>
+            <p class="feedback-message" th:text="${f.message}">Nội dung</p>
+            <p class="small" th:if="${f.pageUrl}">Trang: <a th:href="@{${f.pageUrl}}" th:text="${f.pageUrl}" target="_blank" rel="noopener">/</a></p>
+            <div class="row-actions">
+                <form method="post" th:action="@{/admin/gop-y/{id}/xong(id=${f.id})}">
+                    <button class="btn-link" type="submit" th:text="${f.handled} ? 'Đánh dấu chưa xử lý' : '✔ Đánh dấu đã xử lý'">Xong</button>
+                </form>
+                <form method="post" th:action="@{/admin/gop-y/{id}/xoa(id=${f.id})}" onsubmit="return confirm('Xoá góp ý này?')">
+                    <button class="btn-link danger" type="submit">Xoá</button>
+                </form>
+            </div>
+        </article>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

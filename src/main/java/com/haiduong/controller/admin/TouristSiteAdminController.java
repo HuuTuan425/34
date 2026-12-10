@@ -44,7 +44,7 @@ public class TouristSiteAdminController extends ContentAdminController<TouristSi
                 new Field("description", "Giới thiệu", "textarea", false, null),
                 new Field("lat", "Vĩ độ", "decimal", false, "Để đặt lên bản đồ, ví dụ 21.1505 (bỏ trống nếu không rõ)"),
                 new Field("lng", "Kinh độ", "decimal", false, "Ví dụ 106.3821"),
-                new Field("imageUrl", "Ảnh (đường dẫn)", "url", false,
+                new Field("imageUrl", "Ảnh", "image", false,
                         "Link ảnh https://... hoặc đường dẫn trong web, ví dụ /img/anh/ten-anh.jpg"),
                 new Field("imageCredit", "Ghi công ảnh", "text", false,
                         "Tác giả và giấy phép, ví dụ: Ảnh: Nguyễn Văn A – CC BY-SA 4.0"));

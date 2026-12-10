@@ -62,6 +62,7 @@
     <div class="container">
         <strong>Lưu ý:</strong> Từ ngày 01/7/2025, tỉnh Hải Dương đã hợp nhất vào thành phố Hải Phòng và cấp huyện chấm dứt hoạt động.
         Thông tin trên website là của tỉnh Hải Dương <em>trước khi sáp nhập</em>.
+        <a th:href="@{/sap-nhap}">Tra cứu xã, phường mới →</a>
     </div>
 </div>
 
@@ -83,6 +84,13 @@
         <div>
             <p class="muted small">Dữ liệu tổng hợp mang tính tham khảo. Vui lòng đối chiếu với nguồn chính thức
                 (Cổng thông tin điện tử, Cục Thống kê, Sở/Phòng GD&amp;ĐT).</p>
+            <p class="footer-links small">
+                <a class="footer-link" th:href="@{/le-hoi}">Lễ hội</a>
+                <a class="footer-link" th:href="@{/thu-vien-anh}">Thư viện ảnh</a>
+                <a class="footer-link" th:href="@{/sap-nhap}">Xã, phường sau sáp nhập</a>
+                <a class="footer-link" th:href="@{/gop-y(trang=${currentPath})}">Góp ý, báo sai sót</a>
+                <a class="footer-link" th:href="@{/en}" lang="en">English</a>
+            </p>
             <p class="small" th:unless="${isAdmin}"><a class="footer-link" th:href="@{/dang-nhap}">Quản trị</a></p>
         </div>
     </div>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Thư viện ảnh')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Thư viện ảnh</span></th:block></nav>
+        <h1 class="page-title">Thư viện ảnh</h1>
+        <p class="lead">Ảnh di tích, đặc sản và nhân vật tiêu biểu. Bấm vào ảnh để xem lớn.</p>
+
+        <div class="gallery">
+            <figure th:each="p, it : ${photos}" class="gallery-item">
+                <button type="button" class="gallery-open" th:attr="data-index=${it.index}" th:aria-label="${'Xem ảnh ' + p.title}">
+                    <img th:src="@{${p.url}}" th:alt="${p.title}" loading="lazy"/>
+                </button>
+                <figcaption>
+                    <span class="tag" th:text="${p.category}">Loại</span>
+                    <a th:href="@{${p.link}}" th:text="${p.title}">Tên</a>
+                    <small class="muted" th:if="${p.credit}" th:text="${p.credit}">Nguồn</small>
+                </figcaption>
+            </figure>
+        </div>
+        <p class="muted small">Ảnh từ Wikimedia Commons dùng theo giấy phép ghi dưới từng ảnh (CC BY, CC BY-SA, phạm vi công cộng).</p>
+    </div>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Xem ảnh">
+        <button type="button" class="lightbox-close" aria-label="Đóng">✕</button>
+        <button type="button" class="lightbox-nav prev" aria-label="Ảnh trước">‹</button>
+        <figure>
+            <img id="lightbox-img" src="" alt=""/>
+            <figcaption><a id="lightbox-title" href="#"></a> <small id="lightbox-credit"></small></figcaption>
+        </figure>
+        <button type="button" class="lightbox-nav next" aria-label="Ảnh sau">›</button>
+    </dialog>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/gallery.js}" defer></script>
+</body>
+</html>

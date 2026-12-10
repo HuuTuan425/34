@@ -44,7 +44,7 @@ public class PersonAdminController extends ContentAdminController<Person> {
                 text("hometown", "Quê quán", false),
                 new Field("sortOrder", "Thứ tự hiển thị", "number", false, "Số nhỏ hiện trước"),
                 new Field("biography", "Tiểu sử", "textarea", false, null),
-                new Field("imageUrl", "Ảnh (đường dẫn)", "url", false,
+                new Field("imageUrl", "Ảnh", "image", false,
                         "Link ảnh https://... hoặc đường dẫn trong web, ví dụ /img/anh/ten-anh.jpg"),
                 new Field("imageCredit", "Ghi công ảnh", "text", false,
                         "Tác giả và giấy phép, ví dụ: Ảnh: Nguyễn Văn A – CC BY-SA 4.0"));

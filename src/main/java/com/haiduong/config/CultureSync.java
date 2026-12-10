@@ -27,13 +27,16 @@ public class CultureSync {
             Map.entry("Làng gốm Chu Đậu", new Img("/img/anh/site-gom-chu-dau.jpg", "Ảnh: Bình Giang – Public domain, Wikimedia Commons")),
             Map.entry("Làng cổ Mộ Trạch", new Img("/img/anh/site-mo-trach.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons")),
             Map.entry("Hồ Bạch Đằng", new Img("/img/anh/site-ho-bach-dang.jpg", "Ảnh: 8x-greenbus (thảo luận) – CC BY-SA 3.0, Wikimedia Commons")),
-            Map.entry("Đền Cao An Phụ", new Img("/img/anh/site-den-cao-an-phu.png", null))
+            Map.entry("Đền Cao An Phụ", new Img("/img/anh/site-den-cao-an-phu.png", null)),
+            Map.entry("Đảo Cò Chi Lăng Nam", new Img("/img/anh/site-dao-co.jpg", "Ảnh: THÀNH HAI DƯƠNG – CC BY-SA 4.0, Wikimedia Commons"))
     );
 
     static final Map<String, Img> SPECIALTY_IMAGES = Map.ofEntries(
             Map.entry("Bánh đậu xanh", new Img("/img/anh/spec-banh-dau-xanh.jpg", "Ảnh: MrMaThaMi – CC BY-SA 4.0, Wikimedia Commons")),
             Map.entry("Vải thiều Thanh Hà", new Img("/img/anh/spec-vai-thieu.jpg", "Ảnh: Khaivuhd (thảo luận) – CC BY-SA 3.0, Wikimedia Commons")),
-            Map.entry("Rươi và chả rươi Tứ Kỳ", new Img("/img/anh/spec-cha-ruoi.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons"))
+            Map.entry("Rươi và chả rươi Tứ Kỳ", new Img("/img/anh/spec-cha-ruoi.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons")),
+            Map.entry("Bánh gai Ninh Giang", new Img("/img/anh/spec-banh-gai.jpg", "Ảnh minh hoạ bánh gai: Phó Nháy – Public domain, Wikimedia Commons")),
+            Map.entry("Rượu Phú Lộc", new Img("/img/anh/spec-ruou-phu-loc.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons"))
     );
 
     static final Map<String, Img> PERSON_IMAGES = Map.ofEntries(
@@ -43,6 +46,7 @@ public class CultureSync {
             Map.entry("Nguyễn Trãi", new Img("/img/anh/person-nguyen-trai.jpg", "Ảnh: Không rõ tác giả – Public domain, Wikimedia Commons")),
             Map.entry("Vũ Hữu", new Img("/img/anh/person-vu-huu.jpg", "Ảnh: Jason.vungtau – CC BY-SA 4.0, Wikimedia Commons")),
             Map.entry("Phạm Đình Hổ", new Img("/img/anh/person-pham-dinh-ho.jpg", "Ảnh: Trung Nam – Public domain, Wikimedia Commons")),
+            Map.entry("Yết Kiêu", new Img("/img/anh/person-yet-kieu.jpg", "Ban thờ Yết Kiêu (trái) và Dã Tượng tại đền thờ Đức Thánh Trần, TP.HCM. Ảnh: Phương Huy – CC BY-SA 4.0, Wikimedia Commons")),
             Map.entry("Nguyễn Lương Bằng", new Img("/img/anh/person-nguyen-luong-bang.jpg", "Ảnh: Cầm Thị May - Phòng Giáo dục Truyền thông – Public domain, Wikimedia Commons"))
     );
 
@@ -54,7 +58,9 @@ public class CultureSync {
             Map.entry("Động Kính Chủ", new double[]{21.032, 106.5081}),
             Map.entry("Chùa Thanh Mai", new double[]{21.2175, 106.4632}),
             Map.entry("Đền Bia – Tuệ Tĩnh", new double[]{20.9779, 106.2534}),
-            Map.entry("Hồ Bạch Đằng", new double[]{20.9419, 106.3385})
+            Map.entry("Hồ Bạch Đằng", new double[]{20.9419, 106.3385}),
+            Map.entry("Đền Cao An Phụ", new double[]{21.0142, 106.4927}),
+            Map.entry("Đảo Cò Chi Lăng Nam", new double[]{20.7144, 106.2272})
     );
 
     private final TouristSiteRepository siteRepo;

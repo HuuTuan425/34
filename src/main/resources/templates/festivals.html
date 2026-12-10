@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lễ hội trong năm')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/du-lich}">Du lịch</a><span>Lễ hội</span></th:block></nav>
+        <h1 class="page-title">Lễ hội trong năm</h1>
+        <p class="lead">Các lễ hội truyền thống tiêu biểu của xứ Đông, xếp theo tháng âm lịch.
+            Ngày cụ thể mỗi năm có thể thay đổi – vui lòng xem thông báo của ban quản lý di tích trước khi đi.</p>
+        <p th:if="${isAdmin}"><a class="btn-link" th:href="@{/admin/le-hoi}">✏️ Quản lý lễ hội</a></p>
+
+        <p class="muted" th:if="${#maps.isEmpty(festivalsByMonth)}">Chưa có lễ hội nào.</p>
+
+        <section th:each="entry : ${festivalsByMonth}" class="festival-month">
+            <h2 th:text="${entry.key}">Tháng Giêng</h2>
+            <article class="festival" th:each="f : ${entry.value}" th:id="${'le-hoi-' + f.id}">
+                <figure class="festival-media" th:if="${f.imageUrl}">
+                    <img th:src="@{${f.imageUrl}}" th:alt="${f.name}" loading="lazy"/>
+                    <figcaption th:if="${f.imageCredit}" th:text="${f.imageCredit}">Nguồn ảnh</figcaption>
+                </figure>
+                <div class="festival-media placeholder" th:unless="${f.imageUrl}" aria-hidden="true">🏮</div>
+                <div>
+                    <h3 th:text="${f.name}">Tên lễ hội</h3>
+                    <ul class="facts">
+                        <li th:if="${f.timeLabel}"><b>Thời gian</b><span th:text="${f.timeLabel}">thời gian</span></li>
+                        <li th:if="${f.location}"><b>Địa điểm</b><span th:text="${f.location}">nơi</span></li>
+                    </ul>
+                    <p th:text="${f.description}">Mô tả</p>
+                    <p class="small">
+                        <a th:if="${f.siteUrl}" th:href="@{${f.siteUrl}}">Xem điểm di tích →</a>
+                    </p>
+                    <p class="muted small" th:if="${f.source}" th:text="${'Nguồn: ' + f.source}">Nguồn</p>
+                </div>
+            </article>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.haiduong.controller;
 
+import com.haiduong.repository.CommuneRepository;
 import com.haiduong.repository.DistrictRepository;
 import com.haiduong.service.CultureService;
 import org.springframework.http.MediaType;
@@ -16,8 +17,11 @@ public class SitemapController {
 
     private final DistrictRepository districtRepository;
     private final CultureService cultureService;
+    private final CommuneRepository communeRepository;
 
-    public SitemapController(DistrictRepository districtRepository, CultureService cultureService) {
+    public SitemapController(DistrictRepository districtRepository, CultureService cultureService,
+                             CommuneRepository communeRepository) {
+        this.communeRepository = communeRepository;
         this.districtRepository = districtRepository;
         this.cultureService = cultureService;
     }
@@ -27,7 +31,9 @@ public class SitemapController {
         String base = ServletUriComponentsBuilder.fromCurrentContextPath().toUriString();
         List<String> paths = new ArrayList<>(List.of("/", "/tong-quan", "/dia-ly", "/lich-su", "/huyen",
                 "/dac-san", "/du-lich", "/nhan-vat", "/truong-hoc",
-                "/truong-hoc?level=THCS", "/truong-hoc?level=TIEU_HOC"));
+                "/truong-hoc?level=THCS", "/truong-hoc?level=TIEU_HOC",
+                "/le-hoi", "/thu-vien-anh", "/sap-nhap", "/gop-y", "/en"));
+        communeRepository.findAll().forEach(c -> paths.add("/xa/" + c.getCode()));
         districtRepository.findAllByOrderBySortOrderAsc().forEach(d -> paths.add("/huyen/" + d.getSlug()));
         cultureService.getSpecialties().forEach(s -> paths.add("/dac-san/" + s.getId()));
         cultureService.getTouristSites().forEach(s -> paths.add("/du-lich/" + s.getId()));

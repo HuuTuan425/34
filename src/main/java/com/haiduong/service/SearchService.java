@@ -37,9 +37,14 @@ public class SearchService {
     private final CommuneRepository communeRepository;
     private final SchoolRepository schoolRepository;
     private final CultureService cultureService;
+    private final MergerService mergerService;
+    private final FestivalService festivalService;
 
     public SearchService(DistrictRepository districtRepository, CommuneRepository communeRepository,
-                         SchoolRepository schoolRepository, CultureService cultureService) {
+                         SchoolRepository schoolRepository, CultureService cultureService,
+                         MergerService mergerService, FestivalService festivalService) {
+        this.mergerService = mergerService;
+        this.festivalService = festivalService;
         this.districtRepository = districtRepository;
         this.communeRepository = communeRepository;
         this.schoolRepository = schoolRepository;
@@ -69,7 +74,13 @@ public class SearchService {
         add(groups, "Xã, phường, thị trấn",
                 communeRepository.findAll(Sort.by("district.sortOrder", "sortOrder")), q,
                 Commune::getFullName,
-                c -> new Hit(c.getFullName(), districtName(c.getDistrict()), "/huyen/" + c.getDistrict().getSlug()));
+                c -> new Hit(c.getFullName(), districtName(c.getDistrict()), "/xa/" + c.getCode()));
+        add(groups, "Xã, phường mới (từ 01/7/2025)", mergerService.getUnits(), q,
+                MergerService.NewUnit::getFullName,
+                u -> new Hit(u.getFullName(), "Thành phố Hải Phòng", "/sap-nhap#dv-" + u.code()));
+        add(groups, "Lễ hội", festivalService.getFestivals(), q,
+                f -> f.getName() + " " + f.getLocation(),
+                f -> new Hit(f.getName(), f.getTimeLabel(), "/le-hoi#le-hoi-" + f.getId()));
         add(groups, "Đặc sản", cultureService.getSpecialties(), q,
                 s -> s.getName() + " " + s.getOrigin(),
                 s -> new Hit(s.getName(), s.getOrigin(), "/dac-san/" + s.getId()));

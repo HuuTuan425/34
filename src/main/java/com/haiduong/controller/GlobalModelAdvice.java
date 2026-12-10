@@ -54,6 +54,14 @@ public class GlobalModelAdvice {
         return ServletUriComponentsBuilder.fromCurrentRequestUri().replaceQuery(null).toUriString();
     }
 
+    /** Đường dẫn trang đang xem (VD: /huyen/thanh-ha) – để form góp ý biết người xem đang ở trang nào. */
+    @ModelAttribute("currentPath")
+    public String currentPath(jakarta.servlet.http.HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        String ctx = request.getContextPath();
+        return uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
+    }
+
     @ModelAttribute("music")
     public MusicProperties music() {
         return musicAvailable ? music : null;

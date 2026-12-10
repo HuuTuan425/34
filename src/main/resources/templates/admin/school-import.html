@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Nhập danh sách trường')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/admin}">Quản trị</a><span>Nhập danh sách trường</span></th:block></nav>
+        <h1 class="page-title">Nhập danh sách trường</h1>
+
+        <div th:if="${result}" class="flash">
+            Đã thêm <strong th:text="${result.added}">0</strong> trường<span th:if="${result.duplicates > 0}">,
+            bỏ qua <strong th:text="${result.duplicates}">0</strong> trường đã có</span>.
+            <a th:href="@{/truong-hoc(level=${level})}">Xem danh sách →</a>
+        </div>
+        <div th:if="${result != null and !#lists.isEmpty(result.errors)}" class="flash error">
+            <strong>Các dòng chưa nhập được:</strong>
+            <ul><li th:each="e : ${result.errors}" th:text="${e}">lỗi</li></ul>
+        </div>
+
+        <p>Dán danh sách từ Excel / Google Sheets (chọn các cột rồi Ctrl+C, Ctrl+V) hoặc gõ dạng CSV, mỗi trường một dòng:</p>
+        <pre class="code-sample">huyện, tên trường, loại hình (không bắt buộc), ghi chú (không bắt buộc)
+Thanh Hà, Tiểu học Thanh Hồng, Công lập
+TP Hải Dương, Tiểu học Ngọc Châu
+Huyện Cẩm Giàng, Tiểu học Cẩm Điền, Công lập, Mã trường 30xxxxxx</pre>
+        <p class="muted small">Huyện viết "Thanh Hà", "Huyện Thanh Hà", "TP Hải Dương" hay "thanh-ha" đều được.
+            Trường trùng tên (cùng cấp học) sẽ được bỏ qua. Các trường nhập ở đây không bị bước đồng bộ dữ liệu tự động ghi đè.</p>
+
+        <form class="form" method="post" th:action="@{/admin/truong-hoc/nhap}">
+            <label>Cấp học
+                <select name="level">
+                    <option th:each="l : ${levels}" th:value="${l}" th:text="${l.label}" th:selected="${l == level}">Cấp</option>
+                </select>
+            </label>
+            <label>Danh sách
+                <textarea name="data" rows="14" required placeholder="Thanh Hà, Tiểu học Thanh Hồng"></textarea>
+            </label>
+            <div><button class="btn" type="submit">Nhập</button></div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

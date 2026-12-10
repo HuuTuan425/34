@@ -2,6 +2,7 @@ package com.haiduong.controller;
 
 import com.haiduong.dto.ChangePasswordForm;
 import com.haiduong.model.SchoolLevel;
+import com.haiduong.repository.FeedbackRepository;
 import com.haiduong.service.AccountService;
 import com.haiduong.service.DistrictService;
 import com.haiduong.service.SchoolService;
@@ -22,9 +23,11 @@ public class AuthController {
     private final AccountService accountService;
     private final SchoolService schoolService;
     private final DistrictService districtService;
+    private final FeedbackRepository feedbackRepository;
 
     public AuthController(AccountService accountService, SchoolService schoolService,
-                          DistrictService districtService) {
+                          DistrictService districtService, FeedbackRepository feedbackRepository) {
+        this.feedbackRepository = feedbackRepository;
         this.accountService = accountService;
         this.schoolService = schoolService;
         this.districtService = districtService;
@@ -45,6 +48,7 @@ public class AuthController {
         model.addAttribute("thcsCount", schoolService.countByLevel(SchoolLevel.THCS));
         model.addAttribute("thCount", schoolService.countByLevel(SchoolLevel.TIEU_HOC));
         model.addAttribute("communeTotal", districtService.countCommunes());
+        model.addAttribute("newFeedback", feedbackRepository.countByHandledFalse());
         return "admin/dashboard";
     }
 

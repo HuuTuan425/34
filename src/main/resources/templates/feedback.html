@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Góp ý, báo sai sót')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Góp ý</span></th:block></nav>
+        <h1 class="page-title">Góp ý, báo sai sót</h1>
+
+        <div class="flash" th:if="${sent}">Cảm ơn bạn! Góp ý đã được gửi tới quản trị viên.</div>
+        <div class="flash error" th:if="${tooMany}">Bạn đã gửi khá nhiều góp ý trong thời gian ngắn. Vui lòng thử lại sau ít phút.</div>
+
+        <p class="lead">Thấy số liệu chưa đúng, thiếu trường học, sai tên xã hay có ảnh đẹp muốn đóng góp?
+            Hãy cho chúng tôi biết. Thông tin liên hệ không bắt buộc và không hiển thị công khai.</p>
+
+        <form class="form" method="post" th:action="@{/gop-y}" th:object="${form}">
+            <label>Nội dung *
+                <textarea th:field="*{message}" rows="6" maxlength="2000" required
+                          placeholder="VD: Trang huyện Thanh Hà ghi sai diện tích, số đúng là ... (nguồn: ...)"></textarea>
+                <span class="error" th:if="${#fields.hasErrors('message')}" th:errors="*{message}"></span>
+            </label>
+            <label>Trang liên quan
+                <input type="text" th:field="*{pageUrl}" maxlength="300" placeholder="VD: /huyen/thanh-ha"/>
+                <span class="muted small">Đường dẫn trang trên website này (nếu có).</span>
+            </label>
+            <label>Tên của bạn
+                <input type="text" th:field="*{name}" maxlength="100"/>
+                <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+            </label>
+            <label>Email hoặc số điện thoại
+                <input type="text" th:field="*{contact}" maxlength="150" autocomplete="email"/>
+                <span class="muted small">Để chúng tôi hỏi thêm khi cần.</span>
+                <span class="error" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></span>
+            </label>
+            <!-- Ô chống spam: người dùng không nhìn thấy -->
+            <label class="hp" aria-hidden="true">Website <input type="text" th:field="*{website}" tabindex="-1" autocomplete="off"/></label>
+            <div><button class="btn" type="submit">Gửi góp ý</button></div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

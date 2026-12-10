@@ -30,6 +30,14 @@
                 <h3>Quản lý trường học</h3>
                 <p>Tra cứu, sửa và xoá trường (nút “Sửa”, “Xoá” chỉ hiện với quản trị viên).</p>
             </a>
+            <a class="card link" th:href="@{/admin/gop-y}">
+                <h3>Góp ý của người xem <span class="badge" th:if="${newFeedback > 0}" th:text="${newFeedback}">0</span></h3>
+                <p>Đọc góp ý, báo sai sót; đánh dấu đã xử lý.</p>
+            </a>
+            <a class="card link" th:href="@{/admin/truong-hoc/nhap}">
+                <h3>Nhập danh sách trường</h3>
+                <p>Dán danh sách từ Excel để thêm nhiều trường cùng lúc (VD: trường tiểu học).</p>
+            </a>
             <a class="card link" th:href="@{/admin/dac-san}">
                 <h3>Đặc sản</h3>
                 <p>Thêm, sửa, xoá đặc sản (tên, mô tả, ảnh).</p>
@@ -45,6 +53,10 @@
             <a class="card link" th:href="@{/admin/lich-su}">
                 <h3>Lịch sử</h3>
                 <p>Thêm, sửa, xoá các mốc lịch sử.</p>
+            </a>
+            <a class="card link" th:href="@{/admin/le-hoi}">
+                <h3>Lễ hội</h3>
+                <p>Thêm, sửa, xoá lễ hội trong năm (thời gian, địa điểm, ảnh).</p>
             </a>
             <a class="card link" th:href="@{/admin/doi-mat-khau}">
                 <h3>Đổi mật khẩu</h3>

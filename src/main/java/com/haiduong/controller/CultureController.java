@@ -1,6 +1,7 @@
 package com.haiduong.controller;
 
 import com.haiduong.service.CultureService;
+import com.haiduong.service.FestivalService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.http.HttpStatus;
@@ -13,9 +14,39 @@ import org.springframework.web.server.ResponseStatusException;
 public class CultureController {
 
     private final CultureService cultureService;
+    private final FestivalService festivalService;
 
-    public CultureController(CultureService cultureService) {
+    public CultureController(CultureService cultureService, FestivalService festivalService) {
         this.cultureService = cultureService;
+        this.festivalService = festivalService;
+    }
+
+    @GetMapping("/le-hoi")
+    public String festivals(Model model) {
+        model.addAttribute("active", "du-lich");
+        model.addAttribute("festivalsByMonth", festivalService.byMonth());
+        model.addAttribute("pageDescription",
+                "Lịch lễ hội truyền thống Hải Dương trong năm: Côn Sơn – Kiếp Bạc mùa xuân, mùa thu, đền Cao, đền Tranh, Văn Miếu Mao Điền.");
+        return "festivals";
+    }
+
+    /** Thư viện ảnh: gom ảnh của di tích, đặc sản, nhân vật. */
+    @GetMapping("/thu-vien-anh")
+    public String gallery(Model model) {
+        java.util.List<Photo> photos = new java.util.ArrayList<>();
+        cultureService.getTouristSites().stream().filter(x -> x.getImageUrl() != null).forEach(x ->
+                photos.add(new Photo(x.getImageUrl(), x.getName(), x.getImageCredit(), "/du-lich/" + x.getId(), "Du lịch")));
+        cultureService.getSpecialties().stream().filter(x -> x.getImageUrl() != null).forEach(x ->
+                photos.add(new Photo(x.getImageUrl(), x.getName(), x.getImageCredit(), "/dac-san/" + x.getId(), "Đặc sản")));
+        cultureService.getPeople().stream().filter(x -> x.getImageUrl() != null).forEach(x ->
+                photos.add(new Photo(x.getImageUrl(), x.getName(), x.getImageCredit(), "/nhan-vat/" + x.getId(), "Nhân vật")));
+        model.addAttribute("photos", photos);
+        model.addAttribute("pageDescription", "Thư viện ảnh di tích, đặc sản và nhân vật tiêu biểu của Hải Dương.");
+        return "gallery";
+    }
+
+    /** Một ảnh trong thư viện. */
+    public record Photo(String url, String title, String credit, String link, String category) {
     }
 
     @GetMapping("/dac-san")

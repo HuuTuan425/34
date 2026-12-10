@@ -8,6 +8,8 @@
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Du lịch</span></th:block></nav>
         <h1 class="page-title">Khu du lịch &amp; di tích</h1>
+        <p class="lead">Di tích, danh thắng và làng nghề của xứ Đông.
+            <a th:href="@{/le-hoi}">Xem lịch lễ hội trong năm →</a></p>
 
         <section class="map-section" th:if="${!#lists.isEmpty(mapSites)}">
             <h2>Bản đồ điểm đến</h2>

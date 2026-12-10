@@ -25,9 +25,14 @@ nếu không đặt thì mật khẩu ngẫu nhiên được in ra console ở l
 - Tìm kiếm toàn trang (`/tim-kiem`), gõ không dấu vẫn ra kết quả.
 - Danh sách trường học có phân trang (30 trường/trang).
 - Trang lỗi 404/403/500 bằng tiếng Việt; breadcrumb; nút lên đầu trang; thẻ Open Graph; `/sitemap.xml`, `/robots.txt`.
+- Đối chiếu xã/phường cũ với xã/phường mới thuộc TP Hải Phòng sau 01/7/2025 (`/sap-nhap`), trang từng xã (`/xa/{mã}`).
+- Lịch lễ hội (`/le-hoi`), thư viện ảnh (`/thu-vien-anh`), trang tiếng Anh cho khách du lịch (`/en`).
+- Form góp ý, báo sai sót (`/gop-y`, có chống spam); quản trị viên xem tại `/admin/gop-y`.
+- Nhập danh sách trường hàng loạt (dán từ Excel) tại `/admin/truong-hoc/nhap`.
+- Tải ảnh lên trong trang quản trị: ảnh lưu trong CSDL (JPG/PNG/WebP/GIF, tối đa 3 MB), phục vụ tại `/anh/{id}`.
 - Quản trị (`/admin`): thêm/sửa/xóa trường học, đặc sản, di tích, nhân vật, sự kiện lịch sử.
   Trường đã sửa/xóa qua quản trị được đánh dấu khóa nên lần khởi động sau không bị dữ liệu đồng bộ ghi đè;
-  xóa trường là ẩn đi (xóa mềm). Ô "Ảnh" nhận đường dẫn (URL) tới ảnh.
+  xóa trường là ẩn đi (xóa mềm).
 
 ## Triển khai lên Render
 
@@ -49,5 +54,8 @@ Không đặt `DB_URL` thì web dùng H2 trong bộ nhớ (dữ liệu thêm/s�
 - Trường THCS: danh mục mã trường của Bộ GD&ĐT (10/2020).
 - Ảnh đặc sản, di tích, nhân vật (`static/img/anh/`): Wikimedia Commons, giấy phép PD / CC0 / CC BY / CC BY-SA;
   tác giả và giấy phép ghi dưới từng ảnh (khai báo trong `CultureSync`).
+- Đối chiếu sáp nhập 2025 (`data/merger.csv`): bộ dữ liệu [vietnamadminunits](https://github.com/tranngocminhhieu/vietnamadminunits) (MIT),
+  tổng hợp từ sapnhap.bando.com.vn và danh mục hành chính của Cục Thống kê.
+- Thời gian lễ hội: báo Nhân Dân và báo chí địa phương (ghi nguồn dưới từng lễ hội).
 - Ranh giới bản đồ: © OpenStreetMap contributors (ODbL).
 - Nhạc nền (đang tắt): "Hát trống quân" – Đỗ Văn Thâm, 1931, public domain (Wikimedia Commons).

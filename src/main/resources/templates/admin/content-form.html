@@ -10,13 +10,19 @@
         </nav>
         <h1 class="page-title" th:text="${(editing ? 'Sửa ' : 'Thêm ') + #strings.toLowerCase(label)}">Sửa</h1>
 
-        <form class="form" method="post" th:action="@{${formAction}}" th:object="${item}">
+        <form class="form" method="post" th:action="@{${formAction}}" th:object="${item}" enctype="multipart/form-data">
             <label th:each="f : ${fields}">
                 <span><span th:text="${f.label}">Nhãn</span><span th:if="${f.required}"> *</span></span>
                 <textarea th:if="${f.type == 'textarea'}" th:field="*{__${f.name}__}" rows="6"></textarea>
                 <input th:if="${f.type == 'text' or f.type == 'url'}" type="text" th:field="*{__${f.name}__}"/>
                 <input th:if="${f.type == 'number'}" type="number" step="1" th:field="*{__${f.name}__}"/>
                 <input th:if="${f.type == 'decimal'}" type="number" step="any" th:field="*{__${f.name}__}"/>
+                <th:block th:if="${f.type == 'image'}">
+                    <img class="form-preview" th:if="*{__${f.name}__}" th:src="@{*{__${f.name}__}}" alt="Ảnh hiện tại"/>
+                    <input type="file" name="imageFile" accept="image/jpeg,image/png,image/webp,image/gif"/>
+                    <span class="muted small">Chọn ảnh từ máy (JPG, PNG, WebP, GIF, tối đa 3 MB) – hoặc dán đường dẫn ảnh vào ô dưới:</span>
+                    <input type="text" th:field="*{__${f.name}__}" placeholder="https://... hoặc /img/anh/ten-anh.jpg"/>
+                </th:block>
                 <span class="muted small" th:if="${f.hint}" th:text="${f.hint}">Gợi ý</span>
                 <span class="error" th:if="${#fields.hasErrors('__${f.name}__')}" th:errors="*{__${f.name}__}"></span>
             </label>

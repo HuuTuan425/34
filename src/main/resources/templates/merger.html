@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Đối chiếu xã, phường sau sáp nhập 2025')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><span>Sáp nhập 2025</span></th:block></nav>
+        <h1 class="page-title">Xã, phường sau sáp nhập 2025</h1>
+        <p class="lead">
+            Từ ngày 01/7/2025, tỉnh Hải Dương hợp nhất vào <strong>thành phố Hải Phòng</strong>, cấp huyện chấm dứt hoạt động.
+            <strong th:text="${oldTotal}">207</strong> xã, phường, thị trấn cũ của Hải Dương được sắp xếp lại thành
+            <strong th:text="${#lists.size(groups)}">65</strong> đơn vị mới
+            (<span th:text="${wardCount}">0</span> phường, <span th:text="${communeCount}">0</span> xã).
+        </p>
+
+        <div class="filters">
+            <input type="search" id="merger-filter" placeholder="Gõ tên xã/phường cũ hoặc mới, có dấu hoặc không dấu..."
+                   aria-label="Lọc bảng đối chiếu" autocomplete="off"/>
+        </div>
+        <p class="muted small" id="merger-count" aria-live="polite"></p>
+
+        <table class="table table-cards merger-table">
+            <thead><tr><th>Đơn vị mới (TP Hải Phòng)</th><th>Gồm các xã, phường, thị trấn cũ</th><th>Thuộc huyện cũ</th></tr></thead>
+            <tbody>
+            <tr th:each="g : ${groups}" th:id="${'dv-' + g.unit.code}" th:attr="data-search=${g.searchText}">
+                <td class="col-title"><strong th:text="${g.unit.fullName}">Phường X</strong>
+                    <div class="muted small">Mã <span th:text="${g.unit.code}">0</span><span th:if="${g.unit.areaKm2}"> · <span th:text="${#numbers.formatDecimal(g.unit.areaKm2, 1, 'POINT', 2, 'COMMA')}">0</span> km²</span></div></td>
+                <td data-label="Gồm"><div>
+                    <span th:each="l, it : ${g.parts}"><a th:href="@{/xa/{c}(c=${l.commune.code})}" th:text="${l.commune.fullName}">Xã A</a><em class="muted small" th:if="${l.partial}"> (một phần)</em><th:block th:unless="${it.last}">, </th:block></span>
+                </div></td>
+                <td data-label="Huyện cũ" class="small" th:text="${g.oldDistricts}">Huyện</td>
+            </tr>
+            </tbody>
+        </table>
+        <p class="muted small">
+            "(một phần)": xã cũ bị chia, chỉ một phần diện tích nhập vào đơn vị mới; phần còn lại thuộc đơn vị mới khác.
+            Nguồn: Nghị quyết của Ủy ban Thường vụ Quốc hội về sắp xếp đơn vị hành chính cấp xã của TP Hải Phòng năm 2025,
+            dữ liệu tổng hợp từ <a href="https://sapnhap.bando.com.vn" target="_blank" rel="noopener">sapnhap.bando.com.vn</a>
+            và danh mục hành chính của Cục Thống kê (qua bộ dữ liệu mã nguồn mở
+            <a href="https://github.com/tranngocminhhieu/vietnamadminunits" target="_blank" rel="noopener">vietnamadminunits</a>).
+            Vui lòng đối chiếu văn bản chính thức khi làm giấy tờ.
+        </p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/js/merger.js}" defer></script>
+</body>
+</html>

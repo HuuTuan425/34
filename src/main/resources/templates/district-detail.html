@@ -35,10 +35,11 @@
         <div class="commune-group" th:each="entry : ${communesByType}">
             <h3><span th:text="${entry.key}">Xã</span> (<span th:text="${#lists.size(entry.value)}">0</span>)</h3>
             <div class="chips">
-                <span class="chip" th:each="c : ${entry.value}" th:text="${c.name}"
-                      th:title="${c.fullName + ' – mã ĐVHC ' + c.code}">Tên</span>
+                <a class="chip" th:each="c : ${entry.value}" th:text="${c.name}" th:href="@{/xa/{x}(x=${c.code})}"
+                   th:title="${c.fullName + ' – mã ĐVHC ' + c.code}">Tên</a>
             </div>
         </div>
+        <p class="small"><a th:href="@{/sap-nhap}">Các xã, phường này nay thuộc đơn vị nào của TP Hải Phòng? Xem bảng đối chiếu sau sáp nhập →</a></p>
 
         <h2>Điểm nổi bật</h2>
         <div class="chips">

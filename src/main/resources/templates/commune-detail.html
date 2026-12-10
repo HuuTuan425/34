@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${commune.fullName + ' (' + commune.district.fullName + ')'})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName}">Huyện</a><span th:text="${commune.fullName}">Xã</span></th:block></nav>
+        <p class="tag" th:text="${commune.type}">Xã</p>
+        <h1 class="page-title" th:text="${commune.fullName}">Xã</h1>
+        <ul class="facts">
+            <li><b>Thuộc</b><a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName + ', tỉnh Hải Dương (cũ)'}">Huyện</a></li>
+            <li><b>Mã ĐVHC cũ</b><span th:text="${commune.code}">0</span></li>
+        </ul>
+
+        <section class="merger-box" th:unless="${#lists.isEmpty(links)}">
+            <h2>Sau sáp nhập (từ 01/7/2025)</h2>
+            <div th:each="s : ${siblings}" class="merger-item">
+                <p>
+                    <th:block th:if="${s.partial}">Một phần</th:block><th:block th:unless="${s.partial}">Toàn bộ</th:block>
+                    <span th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</span> nay thuộc
+                    <strong><a th:href="@{'/sap-nhap#dv-' + ${s.unit.code}}" th:text="${s.unit.fullName}">Phường X</a></strong>,
+                    thành phố Hải Phòng<span th:if="${s.unit.areaKm2}"> (diện tích khoảng <span th:text="${#numbers.formatDecimal(s.unit.areaKm2, 1, 'POINT', 2, 'COMMA')}">0</span> km²)</span>.
+                </p>
+                <p class="small muted" th:unless="${#lists.isEmpty(s.others)}">
+                    Cùng nhập vào <span th:text="${s.unit.fullName}">đơn vị</span>:
+                    <span th:each="o, it : ${s.others}"><a th:href="@{/xa/{c}(c=${o.commune.code})}" th:text="${o.commune.fullName}">Xã</a> (<span th:text="${o.commune.district.name}">huyện</span><th:block th:if="${o.partial}">, một phần</th:block>)<th:block th:unless="${it.last}">, </th:block></span>.
+                </p>
+            </div>
+            <p class="small"><a th:href="@{/sap-nhap}">Xem bảng đối chiếu toàn bộ →</a></p>
+        </section>
+
+        <section th:unless="${#lists.isEmpty(schools)}">
+            <h2>Trường học mang tên <span th:text="${commune.name}">xã</span></h2>
+            <ul class="plain-list">
+                <li th:each="s : ${schools}"><strong th:text="${s.name}">Trường</strong> <span class="muted small" th:text="${'· ' + s.level.label + (s.ownership != null ? ' · ' + s.ownership : '')}"></span></li>
+            </ul>
+        </section>
+
+        <h2>Các xã, phường, thị trấn khác của <span th:text="${commune.district.fullName}">huyện</span></h2>
+        <div class="chips">
+            <a class="chip" th:each="c : ${neighbours}" th:href="@{/xa/{x}(x=${c.code})}" th:text="${c.fullName}">Xã</a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
