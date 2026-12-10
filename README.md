@@ -21,19 +21,16 @@ nếu không đặt thì mật khẩu ngẫu nhiên được in ra console ở l
 
 ## Triển khai lên Render
 
-Dự án có sẵn `Dockerfile` và `render.yaml`. Render không có MySQL miễn phí, nên cần một MySQL trên mạng
-(ví dụ Aiven, TiDB Cloud, Railway…).
+Dự án có sẵn `Dockerfile` (bật profile `render`). Cần một MySQL trên mạng, ví dụ Aiven (gói Free).
 
-Biến môi trường cần đặt trên Render:
+Biến môi trường trên Render:
 
-| Biến | Ví dụ |
-|------|-------|
-| `DB_URL` | `jdbc:mysql://HOST:PORT/haiduong?sslMode=REQUIRED&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh` |
-| `DB_USERNAME` | tài khoản MySQL |
-| `DB_PASSWORD` | mật khẩu MySQL |
-| `ADMIN_PASSWORD` | mật khẩu đăng nhập quản trị (tối thiểu 8 ký tự) |
+| Biến | Giá trị |
+|------|---------|
+| `DB_URL` | Dán nguyên dòng **Service URI** của Aiven, dạng `mysql://avnadmin:...@...aivencloud.com:PORT/defaultdb?ssl-mode=REQUIRED` (tự đổi sang JDBC, không cần `DB_USERNAME` / `DB_PASSWORD`). Cũng chấp nhận dạng `jdbc:mysql://...` kèm `DB_USERNAME`, `DB_PASSWORD`. |
+| `ADMIN_PASSWORD` | Mật khẩu đăng nhập quản trị ở lần chạy đầu |
 
-`PORT` do Render tự cấp.
+Không đặt `DB_URL` thì web dùng H2 trong bộ nhớ (dữ liệu thêm/sửa sẽ mất khi khởi động lại). `PORT` do Render tự cấp.
 
 ## Nguồn dữ liệu
 

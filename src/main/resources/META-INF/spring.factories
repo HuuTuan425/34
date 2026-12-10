@@ -1,0 +1,3 @@
+# Đổi DB_URL dạng "mysql://user:pass@host:port/db" (Service URI của Aiven...) sang dạng JDBC
+org.springframework.boot.EnvironmentPostProcessor=\
+com.haiduong.config.DatabaseUrlEnvironmentPostProcessor
