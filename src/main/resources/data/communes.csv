@@ -1,0 +1,212 @@
+# Danh sách đơn vị hành chính cấp xã tỉnh Hải Dương (trước sáp nhập)
+# Nguồn: Danh mục hành chính Việt Nam - Tổng cục Thống kê; dữ liệu ngày 01/03/2025
+# Tổng hợp bởi https://github.com/daohoangson/dvhcvn (commit eaddcea82f)
+# Cột: huyen (slug), ma_dvhc, loai, ten
+huyen,ma_dvhc,loai,ten
+tp-hai-duong,10510,Phường,Bình Hàn
+tp-hai-duong,10507,Phường,Cẩm Thượng
+tp-hai-duong,10537,Phường,Hải Tân
+tp-hai-duong,10534,Phường,Lê Thanh Nghị
+tp-hai-duong,10672,Phường,Nam Đồng
+tp-hai-duong,10519,Phường,Nguyễn Trãi
+tp-hai-duong,10513,Phường,Ngọc Châu
+tp-hai-duong,10514,Phường,Nhị Châu
+tp-hai-duong,10516,Phường,Quang Trung
+tp-hai-duong,10531,Phường,Thanh Bình
+tp-hai-duong,11002,Phường,Thạch Khôi
+tp-hai-duong,10525,Phường,Trần Hưng Đạo
+tp-hai-duong,10528,Phường,Trần Phú
+tp-hai-duong,10532,Phường,Tân Bình
+tp-hai-duong,11011,Phường,Tân Hưng
+tp-hai-duong,10540,Phường,Tứ Minh
+tp-hai-duong,10543,Phường,Việt Hòa
+tp-hai-duong,10660,Phường,Ái Quốc
+tp-hai-duong,10663,Xã,An Thượng
+tp-hai-duong,11017,Xã,Gia Xuyên
+tp-hai-duong,11005,Xã,Liên Hồng
+tp-hai-duong,11077,Xã,Ngọc Sơn
+tp-hai-duong,10822,Xã,Quyết Thắng
+tp-hai-duong,10837,Xã,Tiền Tiến
+chi-linh,10594,Phường,An Lạc
+chi-linh,10552,Phường,Bến Tắm
+chi-linh,10582,Phường,Chí Minh
+chi-linh,10576,Phường,Cổ Thành
+chi-linh,10570,Phường,Cộng Hòa
+chi-linh,10567,Phường,Hòang Tiến
+chi-linh,10573,Phường,Hòang Tân
+chi-linh,10546,Phường,Phả Lại
+chi-linh,10549,Phường,Sao Đỏ
+chi-linh,10588,Phường,Thái Học
+chi-linh,10603,Phường,Tân Dân
+chi-linh,10579,Phường,Văn An
+chi-linh,10585,Phường,Văn Đức
+chi-linh,10600,Phường,Đồng Lạc
+chi-linh,10558,Xã,Bắc An
+chi-linh,10555,Xã,Hòang Hoa Thám
+chi-linh,10561,Xã,Hưng Đạo
+chi-linh,10564,Xã,Lê Lợi
+chi-linh,10591,Xã,Nhân Huệ
+nam-sach,10606,Thị trấn,Nam Sách
+nam-sach,10630,Xã,An Bình
+nam-sach,10645,Xã,An Phú
+nam-sach,10636,Xã,An Sơn
+nam-sach,10639,Xã,Cộng Hòa
+nam-sach,10618,Xã,Hiệp Cát
+nam-sach,10654,Xã,Hồng Phong
+nam-sach,10615,Xã,Hợp Tiến
+nam-sach,10666,Xã,Minh Tân
+nam-sach,10609,Xã,Nam Hưng
+nam-sach,10612,Xã,Nam Tân
+nam-sach,10621,Xã,Quốc Tuấn
+nam-sach,10642,Xã,Thái Tân
+nam-sach,10633,Xã,Trần Phú
+nam-sach,10657,Xã,Đồng Lạc
+kinh-mon,10675,Phường,An Lưu
+kinh-mon,10732,Phường,An Phụ
+kinh-mon,10723,Phường,An Sinh
+kinh-mon,10696,Phường,Duy Tân
+kinh-mon,10744,Phường,Hiến Thành
+kinh-mon,10735,Phường,Hiệp An
+kinh-mon,10726,Phường,Hiệp Sơn
+kinh-mon,10738,Phường,Long Xuyên
+kinh-mon,10702,Phường,Minh Tân
+kinh-mon,10714,Phường,Phú Thứ
+kinh-mon,10693,Phường,Phạm Thái
+kinh-mon,10741,Phường,Thái Thịnh
+kinh-mon,10681,Phường,Thất Hùng
+kinh-mon,10699,Phường,Tân Dân
+kinh-mon,10678,Xã,Bạch Đằng
+kinh-mon,10708,Xã,Hiệp Hòa
+kinh-mon,10684,Xã,Lê Ninh
+kinh-mon,10720,Xã,Lạc Long
+kinh-mon,10747,Xã,Minh Hòa
+kinh-mon,10705,Xã,Quang Thành
+kinh-mon,10717,Xã,Thăng Long
+kinh-mon,10729,Xã,Thượng Quận
+kim-thanh,10750,Thị trấn,Phú Thái
+kim-thanh,10798,Xã,Hòa Bình
+kim-thanh,10780,Xã,Kim Anh
+kim-thanh,10783,Xã,Kim Liên
+kim-thanh,10786,Xã,Kim Tân
+kim-thanh,10771,Xã,Kim Xuyên
+kim-thanh,10792,Xã,Kim Đính
+kim-thanh,10756,Xã,Lai Khê
+kim-thanh,10777,Xã,Ngũ Phúc
+kim-thanh,10801,Xã,Tam Kỳ
+kim-thanh,10768,Xã,Tuấn Việt
+kim-thanh,10762,Xã,Vũ Dũng
+kim-thanh,10810,Xã,Đại Đức
+kim-thanh,10804,Xã,Đồng Cẩm
+thanh-ha,10813,Thị trấn,Thanh Hà
+thanh-ha,10864,Xã,An Phượng
+thanh-ha,10828,Xã,Cẩm Việt
+thanh-ha,10816,Xã,Hồng Lạc
+thanh-ha,10843,Xã,Liên Mạc
+thanh-ha,10831,Xã,Thanh An
+thanh-ha,10846,Xã,Thanh Hải
+thanh-ha,10879,Xã,Thanh Hồng
+thanh-ha,10834,Xã,Thanh Lang
+thanh-ha,10876,Xã,Thanh Quang
+thanh-ha,10867,Xã,Thanh Sơn
+thanh-ha,10861,Xã,Thanh Tân
+thanh-ha,10855,Xã,Thanh Xuân
+thanh-ha,10840,Xã,Tân An
+thanh-ha,10825,Xã,Tân Việt
+thanh-ha,10882,Xã,Vĩnh Cường
+cam-giang,10888,Thị trấn,Cẩm Giang
+cam-giang,10891,Thị trấn,Lai Cách
+cam-giang,10927,Xã,Cao An
+cam-giang,10897,Xã,Cẩm Hòang
+cam-giang,10894,Xã,Cẩm Hưng
+cam-giang,10900,Xã,Cẩm Văn
+cam-giang,10909,Xã,Cẩm Vũ
+cam-giang,10942,Xã,Cẩm Đoài
+cam-giang,10939,Xã,Cẩm Đông
+cam-giang,10924,Xã,Lương Điền
+cam-giang,10903,Xã,Ngọc Liên
+cam-giang,10933,Xã,Phúc Điền
+cam-giang,10930,Xã,Tân Trường
+cam-giang,10918,Xã,Định Sơn
+cam-giang,10912,Xã,Đức Chính
+binh-giang,10945,Thị trấn,Kẻ Sặt
+binh-giang,10996,Xã,Bình Xuyên
+binh-giang,10984,Xã,Cổ Bì
+binh-giang,10954,Xã,Hùng Thắng
+binh-giang,10978,Xã,Hồng Khê
+binh-giang,10963,Xã,Long Xuyên
+binh-giang,10987,Xã,Nhân Quyền
+binh-giang,10990,Xã,Thái Dương
+binh-giang,10993,Xã,Thái Hòa
+binh-giang,10981,Xã,Thái Minh
+binh-giang,10969,Xã,Thúc Kháng
+binh-giang,10972,Xã,Tân Hồng
+binh-giang,10966,Xã,Tân Việt
+binh-giang,10951,Xã,Vĩnh Hưng
+binh-giang,10960,Xã,Vĩnh Hồng
+gia-loc,10999,Thị trấn,Gia Lộc
+gia-loc,11035,Xã,Gia Phúc
+gia-loc,11038,Xã,Gia Tiến
+gia-loc,11047,Xã,Hòang Diệu
+gia-loc,11050,Xã,Hồng Hưng
+gia-loc,11041,Xã,Lê Lợi
+gia-loc,11065,Xã,Nhật Quang
+gia-loc,11053,Xã,Phạm Trấn
+gia-loc,11071,Xã,Quang Đức
+gia-loc,11059,Xã,Thống Kênh
+gia-loc,11008,Xã,Thống Nhất
+gia-loc,11044,Xã,Toàn Thắng
+gia-loc,11020,Xã,Yết Kiêu
+gia-loc,11056,Xã,Đoàn Thượng
+tu-ky,11074,Thị trấn,Tứ Kỳ
+tu-ky,11125,Xã,An Thanh
+tu-ky,11092,Xã,Bình Lăng
+tu-ky,11095,Xã,Chí Minh
+tu-ky,11122,Xã,Dân An
+tu-ky,11149,Xã,Hà Kỳ
+tu-ky,11152,Xã,Hà Thanh
+tu-ky,11086,Xã,Hưng Đạo
+tu-ky,11098,Xã,Kỳ Sơn
+tu-ky,11140,Xã,Lạc Phượng
+tu-ky,11128,Xã,Minh Đức
+tu-ky,11146,Xã,Nguyên Giáp
+tu-ky,11116,Xã,Quang Khải
+tu-ky,11101,Xã,Quang Phục
+tu-ky,11134,Xã,Quang Trung
+tu-ky,11143,Xã,Tiên Động
+tu-ky,11113,Xã,Tân Kỳ
+tu-ky,11131,Xã,Văn Tố
+tu-ky,11119,Xã,Đại Hợp
+tu-ky,11083,Xã,Đại Sơn
+ninh-giang,11203,Thị trấn,Ninh Giang
+ninh-giang,11173,Xã,An Đức
+ninh-giang,11188,Xã,Bình Xuyên
+ninh-giang,11227,Xã,Hiệp Lực
+ninh-giang,11233,Xã,Hưng Long
+ninh-giang,11215,Xã,Hồng Dụ
+ninh-giang,11224,Xã,Hồng Phong
+ninh-giang,11230,Xã,Kiến Phúc
+ninh-giang,11164,Xã,Nghĩa An
+ninh-giang,11179,Xã,Tân Hương
+ninh-giang,11197,Xã,Tân Phong
+ninh-giang,11206,Xã,Tân Quang
+ninh-giang,11218,Xã,Văn Hội
+ninh-giang,11185,Xã,Vĩnh Hòa
+ninh-giang,11167,Xã,Đức Phúc
+ninh-giang,11161,Xã,Ứng Hòe
+thanh-mien,11239,Thị trấn,Thanh Miện
+thanh-mien,11278,Xã,Cao Thắng
+thanh-mien,11281,Xã,Chi Lăng Bắc
+thanh-mien,11284,Xã,Chi Lăng Nam
+thanh-mien,11293,Xã,Hồng Phong
+thanh-mien,11254,Xã,Hồng Quang
+thanh-mien,11260,Xã,Lam Sơn
+thanh-mien,11266,Xã,Lê Hồng
+thanh-mien,11248,Xã,Ngô Quyền
+thanh-mien,11275,Xã,Ngũ Hùng
+thanh-mien,11245,Xã,Phạm Kha
+thanh-mien,11287,Xã,Thanh Giang
+thanh-mien,11242,Xã,Thanh Tùng
+thanh-mien,11257,Xã,Tân Trào
+thanh-mien,11269,Xã,Tứ Cường
+thanh-mien,11263,Xã,Đoàn Kết
+thanh-mien,11251,Xã,Đoàn Tùng

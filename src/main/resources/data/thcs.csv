@@ -1,0 +1,265 @@
+# Danh sách trường THCS tỉnh Hải Dương (trước sáp nhập)
+# Nguồn: danh sách trường THCS kèm mã trường của Bộ GD&ĐT, cập nhật 06/10/2020
+# https://gist.github.com/ngoan98tv/b9111580b75562b45185f90d00e5b1ff
+# Cột: huyen (slug), ten_truong, ma_truong
+huyen,ten_truong,ma_truong
+binh-giang,THCS Tân Hồng,30296501
+binh-giang,Tiểu học & THCS Bình Minh,30296502
+binh-giang,Tiểu học & THCS Thái Hòa,30296503
+binh-giang,THCS Thái Dương,30296504
+binh-giang,THCS Thúc Kháng,30296505
+binh-giang,THCS Bình Xuyên,30296506
+binh-giang,THCS Thái Học,30296507
+binh-giang,THCS Hồng Khê,30296508
+binh-giang,THCS Cổ Bì,30296509
+binh-giang,THCS Tân Việt,30296510
+binh-giang,THCS Long Xuyên,30296511
+binh-giang,THCS Nhân Quyền,30296512
+binh-giang,THCS Tráng Liệt,30296513
+binh-giang,THCS Kẻ Sặt,30296514
+binh-giang,THCS Hưng Thịnh,30296515
+binh-giang,THCS Vĩnh Hưng,30296516
+binh-giang,THCS Vĩnh Hồng,30296517
+binh-giang,THCS Hùng Thắng,30296518
+binh-giang,THCS Vũ Hữu,30296519
+cam-giang,THCS Cẩm Hưng,30295501
+cam-giang,THCS Ngọc Liên,30295502
+cam-giang,THCS Lương Điền,30295503
+cam-giang,THCS Cẩm Giàng,30295504
+cam-giang,THCS Cẩm Giang,30295505
+cam-giang,THCS Thạch Lỗi,30295506
+cam-giang,THCS Cẩm Sơn,30295507
+cam-giang,THCS Cẩm Hoàng,30295508
+cam-giang,THCS Định Sơn,30295509
+cam-giang,THCS Cẩm Vũ,30295510
+cam-giang,THCS Cẩm Văn,30295511
+cam-giang,THCS Đức Chính,30295512
+cam-giang,THCS Cao An,30295513
+cam-giang,THCS Lai Cách,30295514
+cam-giang,THCS Cẩm Đoài,30295515
+cam-giang,THCS Cẩm Đông,30295516
+cam-giang,THCS Tân Trường,30295517
+cam-giang,THCS Cẩm Phúc,30295518
+cam-giang,THCS Cẩm Điền,30295519
+cam-giang,THCS Nguyễn Huệ,30295520
+chi-linh,THCS Phả Lại,30290501
+chi-linh,THCS Cổ Thành,30290502
+chi-linh,Tiểu học & THCS Nhân Huệ,30290503
+chi-linh,THCS Văn An,30290504
+chi-linh,THCS Chí Minh,30290505
+chi-linh,THCS Tân Dân,30290506
+chi-linh,THCS Đồng Lạc,30290507
+chi-linh,THCS An Lạc,30290508
+chi-linh,THCS Văn Đức,30290509
+chi-linh,Tiểu học & THCS Thái Học,30290510
+chi-linh,THCS Sao Đỏ,30290511
+chi-linh,THCS Chu Văn An,30290512
+chi-linh,THCS Cộng Hòa,30290513
+chi-linh,Tiểu học & THCS Hoàng Tân,30290514
+chi-linh,THCS Hoàng Tiến,30290515
+chi-linh,Tiểu học & THCS Hoa Thám,30290518
+chi-linh,THCS Lê Lợi,30290519
+chi-linh,THCS Hưng Đạo,30290520
+chi-linh,THCS Nguyễn Trãi,30290521
+gia-loc,THCS Đoàn Thượng,30297501
+gia-loc,THCS Đồng Quang,30297502
+gia-loc,THCS Đức Xương,30297503
+gia-loc,THCS Gia Hòa,30297504
+gia-loc,THCS Gia Tân,30297505
+gia-loc,THCS Gia Lương,30297506
+gia-loc,THCS Gia Khánh,30297507
+gia-loc,THCS Hoàng Diệu,30297509
+gia-loc,THCS Hồng Hưng,30297510
+gia-loc,THCS Lê Lợi,30297511
+gia-loc,THCS Nhật Tân,30297513
+gia-loc,THCS Phạm Trấn,30297514
+gia-loc,THCS Quang Minh,30297515
+gia-loc,THCS Phương Hưng,30297516
+gia-loc,THCS Thị trấn Gia Lộc,30297517
+gia-loc,THCS Tân Tiến,30297519
+gia-loc,THCS Trùng Khánh,30297520
+gia-loc,THCS Toàn Thắng,30297521
+gia-loc,THCS Thống Nhất,30297523
+gia-loc,THCS Thống Kênh,30297524
+gia-loc,THCS Yết Kiêu,30297525
+gia-loc,THCS Lê Thanh Nghị,30297526
+kim-thanh,THCS Lai Vu,30293501
+kim-thanh,THCS Cộng Hòa,30293502
+kim-thanh,THCS Thượng Vũ,30293503
+kim-thanh,THCS Cổ Dũng,30293504
+kim-thanh,THCS Tuấn Việt,30293505
+kim-thanh,THCS Kim Xuyên,30293507
+kim-thanh,THCS Phúc Thành,30293508
+kim-thanh,THCS Kim Liên,30293509
+kim-thanh,THCS Phú Thái,30293511
+kim-thanh,THCS Kim Anh,30293512
+kim-thanh,THCS Ngũ Phúc,30293513
+kim-thanh,THCS Kim Đính,30293514
+kim-thanh,THCS Kim Tân,30293515
+kim-thanh,THCS Bình Dân,30293517
+kim-thanh,THCS Liên Hòa,30293518
+kim-thanh,THCS Đồng Cẩm,30293519
+kim-thanh,THCS Đại Đức,30293521
+kim-thanh,THCS Tam Kỳ,30293522
+kinh-mon,THCS Long Xuyên,30292501
+kinh-mon,THCS Hiệp An,30292502
+kinh-mon,THCS An Lưu,30292503
+kinh-mon,THCS Thái Thịnh,30292504
+kinh-mon,THCS Hiến Thành,30292505
+kinh-mon,THCS Minh Hòa,30292506
+kinh-mon,THCS Lạc Long,30292507
+kinh-mon,THCS Thăng Long,30292508
+kinh-mon,THCS Quang Thành,30292509
+kinh-mon,THCS Hiệp Hòa,30292511
+kinh-mon,THCS Thượng Quận,30292512
+kinh-mon,THCS An Phụ,30292513
+kinh-mon,THCS Hiệp Sơn,30292514
+kinh-mon,THCS An Sinh,30292515
+kinh-mon,THCS Phạm Thái,30292516
+kinh-mon,THCS Thất Hùng,30292518
+kinh-mon,THCS Bạch Đằng,30292519
+kinh-mon,THCS Lê Ninh,30292520
+kinh-mon,THCS Minh Tân,30292521
+kinh-mon,THCS Phú Thứ,30292523
+kinh-mon,THCS Tân Dân,30292524
+kinh-mon,THCS Duy Tân,30292525
+kinh-mon,THCS Hoành Sơn,30292526
+kinh-mon,THCS Phạm Sư Mạnh,30292527
+nam-sach,THCS Mạc Thị Bưởi,30291501
+nam-sach,THCS Nam Hưng,30291502
+nam-sach,THCS Quốc Tuấn,30291503
+nam-sach,THCS Hợp Tiến,30291504
+nam-sach,THCS Nam Trung,30291505
+nam-sach,Tiểu học & THCS Thanh Quang,30291506
+nam-sach,Tiểu học & THCS Nam Chính,30291507
+nam-sach,THCS Hiệp Cát,30291508
+nam-sach,THCS Thái Tân,30291509
+nam-sach,Tiểu học & THCS Nguyễn Đức Sáu,30291510
+nam-sach,THCS Nam Hồng,30291511
+nam-sach,Tiểu học & THCS Hồng Phong,30291512
+nam-sach,THCS An Sơn,30291513
+nam-sach,THCS Thị trấn Nam Sách,30291516
+nam-sach,THCS Đồng Lạc,30291517
+nam-sach,Tiểu học & THCS Phú Điền,30291520
+nam-sach,THCS An Lâm,30291521
+nam-sach,THCS Cộng Hòa,30291522
+nam-sach,THCS An Bình,30291523
+nam-sach,THCS Nguyễn Trãi,30291524
+ninh-giang,THCS Thị trấn Ninh Giang,30299501
+ninh-giang,THCS Hiệp Lực,30299502
+ninh-giang,THCS Đồng Tâm,30299503
+ninh-giang,THCS Vĩnh Hòa,30299504
+ninh-giang,THCS Ninh Thành,30299505
+ninh-giang,THCS Tân Hương,30299506
+ninh-giang,THCS Đông Xuyên,30299507
+ninh-giang,THCS Ninh Hải,30299508
+ninh-giang,THCS Hồng Dụ,30299509
+ninh-giang,THCS Hồng Thái,30299510
+ninh-giang,THCS Hồng Phong,30299511
+ninh-giang,THCS Kiến Quốc,30299512
+ninh-giang,THCS Hồng Phúc,30299513
+ninh-giang,THCS Tân Phong,30299514
+ninh-giang,THCS Hưng Long,30299515
+ninh-giang,THCS Hưng Thái,30299516
+ninh-giang,THCS Văn Giang,30299517
+ninh-giang,THCS Văn Hội,30299518
+ninh-giang,THCS Tân Quang,30299519
+ninh-giang,THCS Quang Hưng,30299520
+ninh-giang,THCS Hoàng Hanh,30299521
+ninh-giang,THCS An Đức,30299522
+ninh-giang,THCS Hồng Đức,30299523
+ninh-giang,THCS Vạn Phúc,30299524
+ninh-giang,THCS Ninh Hòa,30299525
+ninh-giang,THCS Nghĩa An,30299526
+ninh-giang,THCS Ứng Hòe,30299527
+ninh-giang,THCS Quyết Thắng,30299528
+ninh-giang,THCS Thành Nhân,30299529
+thanh-ha,THCS Việt Hồng,30294501
+thanh-ha,THCS Cẩm Chế,30294502
+thanh-ha,THCS Liên Mạc,30294503
+thanh-ha,THCS Thanh Lang,30294504
+thanh-ha,THCS Thanh An,30294505
+thanh-ha,THCS Tân Việt,30294506
+thanh-ha,THCS Hồng Lạc,30294507
+thanh-ha,THCS Thanh Hà,30294508
+thanh-ha,THCS Thanh Xá,30294509
+thanh-ha,THCS Thanh Thuỷ,30294510
+thanh-ha,THCS Thanh Xuân,30294511
+thanh-ha,THCS Thanh Sơn,30294512
+thanh-ha,THCS Thanh Khê,30294513
+thanh-ha,THCS Thanh Quang,30294516
+thanh-ha,THCS Thanh Hồng,30294517
+thanh-ha,THCS Thanh Cường,30294518
+thanh-ha,THCS Vĩnh Lập,30294519
+thanh-ha,THCS Tân An,30294520
+thanh-ha,THCS Thanh Hải,30294524
+thanh-ha,THCS An Phượng,30294525
+thanh-ha,THCS Chu Văn An,30294526
+thanh-mien,THCS Hồng Phong,30300501
+thanh-mien,THCS Thanh Giang,30300503
+thanh-mien,THCS Chi Lăng Nam,30300504
+thanh-mien,THCS Chi Lăng Bắc,30300505
+thanh-mien,THCS Ngũ Hùng,30300506
+thanh-mien,THCS Cao Thắng,30300507
+thanh-mien,THCS Tứ Cường,30300508
+thanh-mien,THCS Thị trấn Thanh Miện,30300510
+thanh-mien,THCS Lê Hồng,30300511
+thanh-mien,THCS Đoàn Kết,30300512
+thanh-mien,THCS Tân Trào,30300513
+thanh-mien,THCS Ngô Quyền,30300514
+thanh-mien,THCS Hồng Quang,30300515
+thanh-mien,THCS Đoàn Tùng,30300516
+thanh-mien,THCS Thanh Tùng,30300517
+thanh-mien,THCS Phạm Kha,30300518
+thanh-mien,THCS Lam Sơn,30300519
+thanh-mien,THCS Nguyễn Lương Bằng,30300520
+tp-hai-duong,THCS Ngọc Châu,30288501
+tp-hai-duong,THCS Võ Thị Sáu,30288502
+tp-hai-duong,THCS Việt Hòa,30288503
+tp-hai-duong,THCS Lê Hồng Phong,30288504
+tp-hai-duong,THCS Cẩm Thượng,30288505
+tp-hai-duong,THCS Bình Minh,30288506
+tp-hai-duong,THCS Ngô Gia Tự,30288507
+tp-hai-duong,THCS Hải Tân,30288508
+tp-hai-duong,THCS Trần Phú,30288509
+tp-hai-duong,THCS Bình Hàn,30288510
+tp-hai-duong,THCS Lê Quý Đôn,30288511
+tp-hai-duong,THCS Tứ Minh,30288512
+tp-hai-duong,THCS Tân Bình,30288513
+tp-hai-duong,THCS Trần Hưng Đạo,30288514
+tp-hai-duong,THCS Chu Văn An,30288520
+tp-hai-duong,THCS An Thượng,30291515
+tp-hai-duong,THCS Ái Quốc,30291518
+tp-hai-duong,THCS Nam Đồng,30291519
+tp-hai-duong,THCS Tiền Tiến,30294521
+tp-hai-duong,THCS Quyết Thắng,30294522
+tp-hai-duong,THCS Gia Xuyên,30297508
+tp-hai-duong,THCS Liên Hồng,30297512
+tp-hai-duong,THCS Tân Hưng,30297518
+tp-hai-duong,THCS Thạch Khôi,30297522
+tp-hai-duong,THCS Ngọc Sơn,30298513
+tu-ky,THCS An Thanh,30298501
+tu-ky,THCS Bình Lãng,30298502
+tu-ky,THCS Cộng Lạc,30298503
+tu-ky,THCS Dân Chủ,30298504
+tu-ky,THCS Đại Hợp,30298505
+tu-ky,THCS Đại Đồng,30298506
+tu-ky,THCS Hưng Đạo,30298508
+tu-ky,THCS Hà Kỳ,30298509
+tu-ky,THCS Hà Thanh,30298510
+tu-ky,THCS Kỳ Sơn,30298511
+tu-ky,THCS Minh Đức,30298512
+tu-ky,THCS Ngọc Kỳ,30298514
+tu-ky,THCS Nguyên Giáp,30298515
+tu-ky,THCS Phượng Kỳ,30298516
+tu-ky,THCS Quảng Nghiệp,30298517
+tu-ky,THCS Quang Khải,30298518
+tu-ky,THCS Quang Phục,30298519
+tu-ky,THCS Quang Trung,30298520
+tu-ky,THCS Tân Kỳ,30298521
+tu-ky,THCS Tái Sơn,30298522
+tu-ky,THCS Thị trấn Tứ Kỳ,30298523
+tu-ky,THCS Chí Minh,30298524
+tu-ky,THCS Tiên Động,30298525
+tu-ky,THCS Phan Bội Châu,30298526
+tu-ky,THCS Văn Tố,30298527
