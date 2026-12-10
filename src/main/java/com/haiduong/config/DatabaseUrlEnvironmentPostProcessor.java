@@ -21,6 +21,8 @@ import java.util.Map;
  */
 public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProcessor {
 
+    static final String MYSQL_DIALECT = "org.hibernate.dialect.MySQLDialect";
+
     static final String JDBC_OPTIONS =
             "useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh";
 
@@ -30,7 +32,13 @@ public class DatabaseUrlEnvironmentPostProcessor implements EnvironmentPostProce
         if (raw == null || raw.isBlank()) {
             return;
         }
-        Map<String, Object> props = toDataSourceProperties(raw);
+        Map<String, Object> props = new LinkedHashMap<>(toDataSourceProperties(raw));
+        // Chỉ định sẵn dialect MySQL: TiDB (tương thích MySQL) thiếu bảng information_schema.KEYWORDS
+        // nên Hibernate không tự dò được loại CSDL và báo "Unable to determine Dialect".
+        String finalUrl = (String) props.getOrDefault("spring.datasource.url", raw.strip());
+        if (finalUrl.startsWith("jdbc:mysql:")) {
+            props.putIfAbsent("spring.jpa.database-platform", MYSQL_DIALECT);
+        }
         if (!props.isEmpty()) {
             environment.getPropertySources().addFirst(new MapPropertySource("dbUrlFromServiceUri", props));
         }
