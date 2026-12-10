@@ -22,15 +22,15 @@
         <h2>Đơn vị hành chính</h2>
         <p class="muted">12 đơn vị cấp huyện, <strong th:text="${communeTotal}">0</strong> đơn vị cấp xã
             (theo danh mục hành chính ngày 01/03/2025). Bấm vào tên để xem danh sách xã, phường.</p>
-        <table class="table">
+        <table class="table table-cards">
             <thead><tr><th>#</th><th>Tên</th><th>Loại</th><th>Trung tâm hành chính</th><th>Đơn vị cấp xã</th></tr></thead>
             <tbody>
             <tr th:each="dt, it : ${districts}">
-                <td th:text="${it.count}">1</td>
-                <td><a th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.name}">Tên</a></td>
-                <td th:text="${dt.type}">Loại</td>
-                <td th:text="${dt.center}">Trung tâm</td>
-                <td th:text="${communeSummary[dt.slug]}">...</td>
+                <td class="col-num" th:text="${it.count}">1</td>
+                <td class="col-title"><a th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.name}">Tên</a></td>
+                <td data-label="Loại" th:text="${dt.type}">Loại</td>
+                <td data-label="Trung tâm" th:text="${dt.center}">Trung tâm</td>
+                <td data-label="Cấp xã" th:text="${communeSummary[dt.slug]}">...</td>
             </tr>
             </tbody>
         </table>

@@ -18,7 +18,7 @@
     <description>Website giới thiệu tỉnh Hải Dương (Spring Boot MVC)</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
     </properties>
 
     <dependencies>
@@ -52,7 +52,8 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <scope>test</scope>
+            <!-- dùng cho test và khi chạy trên Render không có MySQL (profile "render") -->
+            <scope>runtime</scope>
         </dependency>
 
         <dependency>

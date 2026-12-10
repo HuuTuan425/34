@@ -4,11 +4,11 @@ Website Spring Boot (mô hình MVC) giới thiệu tỉnh Hải Dương (trướ
 (bản đồ tỉnh và từng huyện), lịch sử, 12 huyện/thị xã/thành phố cùng các xã/phường, trường học
 (THPT, THCS, tiểu học), đặc sản, du lịch, nhân vật tiêu biểu.
 
-**Công nghệ:** Java 21, Spring Boot 4 (Web MVC, Thymeleaf, Data JPA, Security), MySQL 8, Leaflet + OpenStreetMap.
+**Công nghệ:** Java 25, Spring Boot 4 (Web MVC, Thymeleaf, Data JPA, Security), MySQL 8, Leaflet + OpenStreetMap.
 
 ## Chạy trên máy
 
-1. Cài JDK 21+, Maven và MySQL 8.
+1. Cài JDK 25+, Maven và MySQL 8.
 2. Tạo file `local.properties` ở thư mục gốc dự án (file này **không** đưa lên GitHub):
    ```properties
    spring.datasource.password=MAT_KHAU_MYSQL_CUA_BAN
