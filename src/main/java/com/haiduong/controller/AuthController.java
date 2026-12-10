@@ -1,5 +1,6 @@
 package com.haiduong.controller;
 
+import com.haiduong.config.AdminInitializer;
 import com.haiduong.dto.ChangePasswordForm;
 import com.haiduong.model.SchoolLevel;
 import com.haiduong.repository.FeedbackRepository;
@@ -53,8 +54,9 @@ public class AuthController {
     }
 
     @GetMapping("/admin/doi-mat-khau")
-    public String changePasswordForm(Model model) {
+    public String changePasswordForm(Model model, Authentication auth) {
         model.addAttribute("active", "admin");
+        model.addAttribute("mustChange", accountService.mustChangePassword(auth.getName()));
         model.addAttribute("form", new ChangePasswordForm());
         return "admin/change-password";
     }
@@ -63,6 +65,12 @@ public class AuthController {
     public String changePassword(@Valid @ModelAttribute("form") ChangePasswordForm form, BindingResult result,
                                  Authentication auth, Model model, RedirectAttributes redirect) {
         model.addAttribute("active", "admin");
+        model.addAttribute("mustChange", accountService.mustChangePassword(auth.getName()));
+        if (AdminInitializer.DEFAULT_PASSWORD.equals(form.getNewPassword())) {
+            result.rejectValue("newPassword", "default", "Không được dùng lại mật khẩu mặc định");
+        } else if (form.getNewPassword() != null && form.getNewPassword().equals(form.getCurrentPassword())) {
+            result.rejectValue("newPassword", "same", "Mật khẩu mới phải khác mật khẩu hiện tại");
+        }
         if (result.hasErrors()) {
             return "admin/change-password";
         }

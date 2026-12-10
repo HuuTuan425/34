@@ -16,8 +16,14 @@ Website Spring Boot (mô hình MVC) giới thiệu tỉnh Hải Dương (trướ
 3. Chạy `mvn spring-boot:run` rồi mở http://localhost:8080.
    CSDL `haiduong` được tự tạo và nạp dữ liệu ở lần chạy đầu.
 
-Tài khoản quản trị (`/dang-nhap`): tên `admin`; mật khẩu lấy từ biến môi trường `ADMIN_PASSWORD`,
-nếu không đặt thì mật khẩu ngẫu nhiên được in ra console ở lần chạy đầu.
+Tài khoản quản trị (`/dang-nhap`): tên `admin`.
+
+- Mật khẩu lần chạy đầu: giá trị biến môi trường `ADMIN_PASSWORD`; nếu không đặt thì là mật khẩu mặc định
+  **`HaiDuong@2025`** – web **bắt buộc đổi mật khẩu** ngay sau khi đăng nhập bằng mật khẩu này.
+- Đổi mật khẩu bất cứ lúc nào tại `/admin/doi-mat-khau`.
+- Quên mật khẩu: đặt biến `ADMIN_RESET_PASSWORD=<mật khẩu tạm>` (trên Render: Environment; trên máy: dòng
+  `app.admin.reset-password=...` trong `local.properties`), khởi động lại, đăng nhập bằng mật khẩu tạm, đổi mật khẩu,
+  rồi **xoá biến đó** (nếu không, mỗi lần khởi động lại mật khẩu sẽ bị đặt lại).
 
 ## Chức năng
 
@@ -43,7 +49,8 @@ Biến môi trường trên Render:
 | Biến | Giá trị |
 |------|---------|
 | `DB_URL` | Dán nguyên chuỗi kết nối: dạng `mysql://user:pass@host:port/db` hoặc JDBC có sẵn `user=...&password=...` (TiDB Cloud) (tự đổi sang JDBC, không cần `DB_USERNAME` / `DB_PASSWORD`). Cũng chấp nhận dạng `jdbc:mysql://...` kèm `DB_USERNAME`, `DB_PASSWORD`. |
-| `ADMIN_PASSWORD` | Mật khẩu đăng nhập quản trị ở lần chạy đầu |
+| `ADMIN_PASSWORD` | Mật khẩu đăng nhập quản trị ở lần chạy đầu (không đặt thì dùng mật khẩu mặc định, buộc đổi khi đăng nhập) |
+| `ADMIN_RESET_PASSWORD` | Chỉ đặt khi quên mật khẩu (xem trên), đổi xong thì xoá |
 
 Không đặt `DB_URL` thì web dùng H2 trong bộ nhớ (dữ liệu thêm/sửa sẽ mất khi khởi động lại). `PORT` do Render tự cấp.
 

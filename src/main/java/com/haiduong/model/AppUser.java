@@ -23,6 +23,9 @@ public class AppUser {
 
     private boolean enabled = true;
 
+    /** Phải đổi mật khẩu ở lần đăng nhập tới (đang dùng mật khẩu mặc định hoặc vừa được đặt lại). */
+    private Boolean mustChangePassword;
+
     protected AppUser() {
     }
 
@@ -32,9 +35,19 @@ public class AppUser {
         this.role = role;
     }
 
+    /** Người dùng tự đổi mật khẩu: bỏ yêu cầu đổi mật khẩu. */
     public void changePassword(String newHash) {
         this.passwordHash = newHash;
+        this.mustChangePassword = false;
     }
+
+    /** Đặt mật khẩu tạm (mặc định / đặt lại): bắt buộc đổi ở lần đăng nhập tới. */
+    public void setTemporaryPassword(String newHash) {
+        this.passwordHash = newHash;
+        this.mustChangePassword = true;
+    }
+
+    public boolean isMustChangePassword() { return Boolean.TRUE.equals(mustChangePassword); }
 
     public Long getId() { return id; }
     public String getUsername() { return username; }

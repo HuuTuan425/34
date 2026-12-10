@@ -48,4 +48,10 @@ public class AccountService implements UserDetailsService {
         u.changePassword(passwordEncoder.encode(newPassword));
         return true;
     }
+
+    /** Tài khoản có đang bị yêu cầu đổi mật khẩu không. */
+    @Transactional(readOnly = true)
+    public boolean mustChangePassword(String username) {
+        return userRepository.findByUsername(username).map(AppUser::isMustChangePassword).orElse(false);
+    }
 }
