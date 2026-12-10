@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tìm kiếm')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Tìm kiếm</span></th:block></nav>
+        <h1 class="page-title">Tìm kiếm</h1>
+        <form class="search-big" method="get" th:action="@{/tim-kiem}" role="search">
+            <input type="search" name="q" th:value="${q}" placeholder="Tên huyện, xã, trường, đặc sản, di tích, nhân vật..." autofocus/>
+            <button class="btn" type="submit">Tìm</button>
+        </form>
+
+        <p class="muted" th:if="${#strings.length(q) > 0 and #strings.length(q) < 2}">Vui lòng nhập ít nhất 2 ký tự.</p>
+        <p class="muted" th:if="${#strings.length(q) >= 2 and total == 0}">
+            Không tìm thấy kết quả cho “<strong th:text="${q}">q</strong>”. Thử từ khoá ngắn hơn hoặc gõ không dấu.
+        </p>
+        <p class="muted" th:if="${total > 0}">Tìm thấy <strong th:text="${total}">0</strong> kết quả cho “<strong th:text="${q}">q</strong>”.</p>
+
+        <section class="result-group" th:each="g : ${groups}">
+            <h2><span th:text="${g.name}">Nhóm</span> <span class="muted small">(<span th:text="${g.total}">0</span>)</span></h2>
+            <ul class="result-list">
+                <li th:each="h : ${g.hits}">
+                    <a th:href="@{${h.url}}"><strong th:text="${h.title}">Tên</strong>
+                        <span class="muted" th:if="${h.subtitle}" th:text="${#strings.abbreviate(h.subtitle, 140)}">Mô tả</span></a>
+                </li>
+            </ul>
+            <p class="small muted" th:if="${g.total > #lists.size(g.hits)}">
+                … và <span th:text="${g.total - #lists.size(g.hits)}">0</span> kết quả khác. Hãy gõ cụ thể hơn.
+            </p>
+        </section>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

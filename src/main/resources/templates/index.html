@@ -64,11 +64,12 @@
                 <a th:href="@{/dac-san}">Xem tất cả →</a>
             </div>
             <div class="cards">
-                <article class="card" th:each="s : ${specialties}">
-                    <div class="card-icon" th:text="${s.icon}">🍒</div>
+                <a class="card link" th:each="s : ${specialties}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                    <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                    <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
                     <h3 th:text="${s.name}">Tên</h3>
                     <p class="tag" th:text="${s.origin}">Nơi</p>
-                </article>
+                </a>
             </div>
         </div>
     </section>
@@ -80,12 +81,14 @@
                 <a th:href="@{/du-lich}">Xem tất cả →</a>
             </div>
             <div class="cards">
-                <article class="card" th:each="s : ${sites}">
+                <a class="card link" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                    <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                    <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
                     <p class="tag" th:text="${s.category}">Loại</p>
                     <h3 th:text="${s.name}">Tên</h3>
                     <p class="muted" th:text="${s.location}">Nơi</p>
-                    <p th:text="${s.description}">Mô tả</p>
-                </article>
+                    <p th:text="${#strings.abbreviate(s.description, 140)}">Mô tả</p>
+                </a>
             </div>
         </div>
     </section>

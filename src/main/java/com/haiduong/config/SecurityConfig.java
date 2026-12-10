@@ -24,7 +24,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // Chức năng quản trị
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers("/truong-hoc/them").hasRole("ADMIN")
+                        .requestMatchers("/truong-hoc/them", "/truong-hoc/*/sua").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/truong-hoc/**").hasRole("ADMIN")
                         // Mọi trang còn lại: ai cũng xem được
                         .anyRequest().permitAll())

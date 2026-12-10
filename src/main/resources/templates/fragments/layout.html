@@ -5,7 +5,18 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title th:text="${title} + ' | Hải Dương – Xứ Đông'">Hải Dương</title>
-    <meta name="description" content="Giới thiệu tỉnh Hải Dương: tổng quan, địa lý, lịch sử, đặc sản, du lịch, trường học và nhân vật tiêu biểu."/>
+    <meta name="description" th:with="d=${pageDescription ?: 'Giới thiệu tỉnh Hải Dương: tổng quan, địa lý, lịch sử, đặc sản, du lịch, trường học và nhân vật tiêu biểu.'}"
+          th:content="${#strings.abbreviate(d, 200)}"/>
+    <!-- Thẻ chia sẻ Facebook / Zalo (Open Graph) -->
+    <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="vi_VN"/>
+    <meta property="og:site_name" content="Hải Dương – Xứ Đông"/>
+    <meta property="og:title" th:content="${title} + ' | Hải Dương – Xứ Đông'"/>
+    <meta property="og:description" th:with="d=${pageDescription ?: 'Giới thiệu tỉnh Hải Dương: tổng quan, địa lý, lịch sử, đặc sản, du lịch, trường học và nhân vật tiêu biểu.'}"
+          th:content="${#strings.abbreviate(d, 200)}"/>
+    <meta property="og:url" th:content="${currentUrl}"/>
+    <meta property="og:image" th:content="${pageImage != null and #strings.startsWith(pageImage, 'http')} ? ${pageImage} : ${baseUrl + (pageImage ?: '/img/og-image.png')}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/logo.svg}"/>
     <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
@@ -32,6 +43,9 @@
         <input type="checkbox" id="nav-toggle" class="nav-toggle"/>
         <label for="nav-toggle" class="nav-toggle-label" aria-label="Mở menu">☰</label>
         <nav class="menu">
+            <form class="nav-search" method="get" th:action="@{/tim-kiem}" role="search">
+                <input type="search" name="q" placeholder="Tìm kiếm..." aria-label="Tìm kiếm trên trang" th:value="${searchQuery}"/>
+            </form>
             <a th:href="@{/tong-quan}" th:classappend="${active == 'tong-quan'} ? 'active'">Tổng quan</a>
             <a th:href="@{/dia-ly}" th:classappend="${active == 'dia-ly'} ? 'active'">Địa lý</a>
             <a th:href="@{/lich-su}" th:classappend="${active == 'lich-su'} ? 'active'">Lịch sử</a>
@@ -50,6 +64,11 @@
         Thông tin trên website là của tỉnh Hải Dương <em>trước khi sáp nhập</em>.
     </div>
 </div>
+
+<!-- Thanh "Trang chủ › ... ›": truyền các liên kết qua tham số crumbs -->
+<nav th:fragment="breadcrumb(crumbs)" class="breadcrumb" aria-label="Đường dẫn">
+    <a th:href="@{/}">Trang chủ</a><th:block th:replace="${crumbs}"></th:block>
+</nav>
 
 <div th:fragment="flash" th:if="${message}" class="container">
     <div class="flash" th:text="${message}">Thông báo</div>
@@ -80,6 +99,10 @@
         </div>
     </div>
     <script th:if="${music}" th:src="@{/js/music.js}" defer></script>
+
+    <!-- Nút lên đầu trang -->
+    <button type="button" class="to-top" id="to-top" aria-label="Lên đầu trang" hidden>↑</button>
+    <script th:src="@{/js/site.js}" defer></script>
 </footer>
 
 </body>

@@ -6,6 +6,7 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Tổng quan</span></th:block></nav>
         <h1 class="page-title">Tổng quan tỉnh Hải Dương</h1>
         <p class="section-intro">Hải Dương là tỉnh thuộc vùng đồng bằng sông Hồng, nằm giữa Hà Nội và Hải Phòng. Xưa kia là trấn Hải Dương, một trong
             “tứ trấn” bao quanh kinh thành Thăng Long, còn gọi là <strong>Xứ Đông</strong>. Đây là vùng đất giàu truyền thống

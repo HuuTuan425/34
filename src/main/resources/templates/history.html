@@ -6,6 +6,7 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container narrow">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Lịch sử</span></th:block></nav>
         <h1 class="page-title">Lịch sử tỉnh Hải Dương</h1>
         <ol class="timeline">
             <li th:each="e : ${events}">

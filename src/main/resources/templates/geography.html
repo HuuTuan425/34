@@ -6,6 +6,7 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Địa lý</span></th:block></nav>
         <h1 class="page-title">Địa lý</h1>
 
         <section class="map-section" aria-labelledby="map-title">

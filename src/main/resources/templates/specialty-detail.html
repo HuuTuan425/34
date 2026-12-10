@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${item.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/dac-san}">Đặc sản</a><span th:text="${item.name}">Tên</span></th:block></nav>
+        <div class="detail-hero">
+            <figure th:if="${item.imageUrl}">
+                <img th:src="@{${item.imageUrl}}" th:alt="${item.name}"/>
+                <figcaption th:if="${item.imageCredit}" th:text="${item.imageCredit}">Nguồn ảnh</figcaption>
+            </figure>
+            <div class="placeholder-big" th:unless="${item.imageUrl}" th:text="${item.icon}" aria-hidden="true">🍒</div>
+            <div>
+                <p class="tag">Đặc sản</p>
+                <h1 class="page-title" th:text="${item.name}">Tên</h1>
+                <ul class="facts"><li th:if="${item.origin}"><b>Nơi sản xuất</b><span th:text="${item.origin}">Huyện</span></li></ul>
+                <p class="detail-body" th:text="${item.description}">Mô tả</p>
+                <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/dac-san/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+            </div>
+        </div>
+        <h2>Đặc sản khác</h2>
+        <div class="cards">
+            <a class="card link" th:each="s : ${others}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
+                <h3 th:text="${s.name}">Tên</h3>
+                <p class="tag" th:text="${s.origin}">Nơi</p>
+            </a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

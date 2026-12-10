@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Thêm trường học')}"></head>
+<head th:replace="~{fragments/layout :: head(${schoolId != null} ? 'Sửa trường học' : 'Thêm trường học')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container narrow">
-        <p><a th:href="@{/truong-hoc}">← Danh sách trường học</a></p>
-        <h1 class="page-title">Thêm trường học</h1>
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/truong-hoc}">Trường học</a><span th:text="${schoolId != null} ? 'Sửa' : 'Thêm mới'">Thêm</span></th:block></nav>
+        <h1 class="page-title" th:text="${schoolId != null} ? 'Sửa trường học' : 'Thêm trường học'">Thêm trường học</h1>
 
-        <form class="form" method="post" th:action="@{/truong-hoc/them}" th:object="${schoolForm}">
+        <form class="form" method="post" th:action="${schoolId != null} ? @{/truong-hoc/{id}/sua(id=${schoolId})} : @{/truong-hoc/them}" th:object="${schoolForm}">
             <label>Tên trường *
                 <input type="text" th:field="*{name}" placeholder="VD: THCS Lê Quý Đôn"/>
                 <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
@@ -36,6 +36,7 @@
                     <option value="Công lập">Công lập</option>
                     <option value="Tư thục">Tư thục</option>
                     <option value="Chuyên">Chuyên</option>
+                    <option value="Chưa rõ">Chưa rõ</option>
                 </select>
             </label>
 

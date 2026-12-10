@@ -52,7 +52,7 @@ public class ThcsSchoolSync {
         Map<String, Map<String, School>> existing = new HashMap<>();
         for (District d : districtRepository.findAll()) {
             Map<String, School> byName = new HashMap<>();
-            for (School s : schoolRepository.findByDistrictAndLevelOrderByNameAsc(d, SchoolLevel.THCS)) {
+            for (School s : schoolRepository.findAllByDistrictAndLevel(d, SchoolLevel.THCS)) {
                 byName.put(key(s.getName()), s);
             }
             existing.put(d.getSlug(), byName);
@@ -60,7 +60,7 @@ public class ThcsSchoolSync {
 
         for (String[] r : REMOVE) {
             School s = existing.getOrDefault(r[0], Map.of()).get(key(r[1]));
-            if (s != null) {
+            if (s != null && !s.isLocked()) {
                 schoolRepository.delete(s);
             }
         }
@@ -71,7 +71,9 @@ public class ThcsSchoolSync {
             String note = "Mã trường: " + row.code();
             School s = existing.get(row.district()).get(key(row.name()));
             if (s != null) {
-                s.update(row.name(), district, "Công lập", note);
+                if (!s.isLocked()) {
+                    s.update(row.name(), district, "Công lập", note);
+                }
             } else {
                 schoolRepository.save(new School(row.name(), SchoolLevel.THCS, district, "Công lập", null, note));
             }

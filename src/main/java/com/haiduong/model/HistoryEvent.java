@@ -36,4 +36,9 @@ public class HistoryEvent {
     public String getTitle() { return title; }
     public String getContent() { return content; }
     public int getSortOrder() { return sortOrder; }
+
+    public void setPeriod(String period) { this.period = period; }
+    public void setTitle(String title) { this.title = title; }
+    public void setContent(String content) { this.content = content; }
+    public void setSortOrder(int sortOrder) { this.sortOrder = sortOrder; }
 }

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Chi tiết')}"></head>
+<head th:replace="~{fragments/layout :: head(${district.fullName})}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container narrow">
-        <p><a th:href="@{/huyen}">← Tất cả huyện, thị, thành</a></p>
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><span th:text="${district.fullName}">Tên</span></th:block></nav>
         <p class="tag" th:text="${district.type}">Loại</p>
         <h1 class="page-title" th:text="${district.fullName}">Tên</h1>
         <p class="lead-dark" th:text="${district.summary}">Tóm tắt</p>

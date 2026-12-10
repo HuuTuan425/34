@@ -6,15 +6,18 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Nhân vật</span></th:block></nav>
         <h1 class="page-title">Nhân vật tiêu biểu</h1>
         <div class="cards">
-            <article class="card person" th:each="p : ${people}">
-                <div class="avatar" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
+            <a class="card link person" th:each="p : ${people}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
+                <div class="card-media" th:if="${p.imageUrl}"><img th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/></div>
+                <div class="avatar" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
                 <h3 th:text="${p.name}">Tên</h3>
                 <p class="tag" th:text="${p.title}">Danh hiệu</p>
                 <p class="muted small"><span th:text="${p.lifespan}">năm</span> · <span th:text="${p.hometown}">quê</span></p>
-                <p th:text="${p.biography}">Tiểu sử</p>
-            </article>
+                <p th:text="${#strings.abbreviate(p.biography, 120)}">Tiểu sử</p>
+                <span class="more">Xem chi tiết →</span>
+            </a>
         </div>
     </div>
 </main>

@@ -19,6 +19,16 @@ Website Spring Boot (mô hình MVC) giới thiệu tỉnh Hải Dương (trướ
 Tài khoản quản trị (`/dang-nhap`): tên `admin`; mật khẩu lấy từ biến môi trường `ADMIN_PASSWORD`,
 nếu không đặt thì mật khẩu ngẫu nhiên được in ra console ở lần chạy đầu.
 
+## Chức năng
+
+- Trang chi tiết đặc sản (`/dac-san/{id}`), di tích (`/du-lich/{id}`, có bản đồ vị trí) và nhân vật (`/nhan-vat/{id}`).
+- Tìm kiếm toàn trang (`/tim-kiem`), gõ không dấu vẫn ra kết quả.
+- Danh sách trường học có phân trang (30 trường/trang).
+- Trang lỗi 404/403/500 bằng tiếng Việt; breadcrumb; nút lên đầu trang; thẻ Open Graph; `/sitemap.xml`, `/robots.txt`.
+- Quản trị (`/admin`): thêm/sửa/xóa trường học, đặc sản, di tích, nhân vật, sự kiện lịch sử.
+  Trường đã sửa/xóa qua quản trị được đánh dấu khóa nên lần khởi động sau không bị dữ liệu đồng bộ ghi đè;
+  xóa trường là ẩn đi (xóa mềm). Ô "Ảnh" nhận đường dẫn (URL) tới ảnh.
+
 ## Triển khai lên Render
 
 Dự án có sẵn `Dockerfile` (bật profile `render`). Cần một MySQL trên mạng, ví dụ TiDB Cloud Starter (miễn phí, tương thích MySQL).
@@ -37,5 +47,7 @@ Không đặt `DB_URL` thì web dùng H2 trong bộ nhớ (dữ liệu thêm/s�
 - Danh sách xã/phường: Tổng cục Thống kê (qua `daohoangson/dvhcvn`, dữ liệu 01/03/2025).
 - Trường THPT: quyết định điểm chuẩn tuyển sinh lớp 10 của Sở GD&ĐT Hải Dương 2024–2025.
 - Trường THCS: danh mục mã trường của Bộ GD&ĐT (10/2020).
+- Ảnh đặc sản, di tích, nhân vật (`static/img/anh/`): Wikimedia Commons, giấy phép PD / CC0 / CC BY / CC BY-SA;
+  tác giả và giấy phép ghi dưới từng ảnh (khai báo trong `CultureSync`).
 - Ranh giới bản đồ: © OpenStreetMap contributors (ODbL).
 - Nhạc nền (đang tắt): "Hát trống quân" – Đỗ Văn Thâm, 1931, public domain (Wikimedia Commons).

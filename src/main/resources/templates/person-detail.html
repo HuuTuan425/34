@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${item.name})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<div th:replace="~{fragments/layout :: notice}"></div>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/nhan-vat}">Nhân vật</a><span th:text="${item.name}">Tên</span></th:block></nav>
+        <div class="detail-hero">
+            <figure th:if="${item.imageUrl}">
+                <img th:src="@{${item.imageUrl}}" th:alt="${item.name}"/>
+                <figcaption th:if="${item.imageCredit}" th:text="${item.imageCredit}">Nguồn ảnh</figcaption>
+            </figure>
+            <div class="placeholder-big" th:unless="${item.imageUrl}" th:text="${#strings.substring(item.name, 0, 1)}" aria-hidden="true">A</div>
+            <div>
+                <p class="tag" th:text="${item.title}">Danh hiệu</p>
+                <h1 class="page-title" th:text="${item.name}">Tên</h1>
+                <ul class="facts">
+                    <li th:if="${item.lifespan}"><b>Năm sinh – mất</b><span th:text="${item.lifespan}">năm</span></li>
+                    <li th:if="${item.hometown}"><b>Quê quán</b><span th:text="${item.hometown}">quê</span></li>
+                </ul>
+                <p class="detail-body" th:text="${item.biography}">Tiểu sử</p>
+                <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/nhan-vat/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+            </div>
+        </div>
+        <h2>Nhân vật khác</h2>
+        <div class="cards">
+            <a class="card link person" th:each="p : ${others}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
+                <div class="card-media" th:if="${p.imageUrl}"><img th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/></div>
+                <div class="avatar" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
+                <h3 th:text="${p.name}">Tên</h3>
+                <p class="tag" th:text="${p.title}">Danh hiệu</p>
+            </a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

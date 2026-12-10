@@ -27,6 +27,7 @@ public class DataInitializer implements CommandLineRunner {
     private final ThptSchoolSync thptSchoolSync;
     private final ThcsSchoolSync thcsSchoolSync;
     private final CommuneSync communeSync;
+    private final CultureSync cultureSync;
 
     private final Map<String, District> d = new HashMap<>();
 
@@ -35,7 +36,7 @@ public class DataInitializer implements CommandLineRunner {
                            PersonRepository personRepo, HistoryEventRepository historyRepo,
                            ProvinceFactRepository factRepo, GeographySectionRepository geoRepo,
                            ThptSchoolSync thptSchoolSync, ThcsSchoolSync thcsSchoolSync,
-                           CommuneSync communeSync) {
+                           CommuneSync communeSync, CultureSync cultureSync) {
         this.districtRepo = districtRepo;
         this.schoolRepo = schoolRepo;
         this.specialtyRepo = specialtyRepo;
@@ -47,6 +48,7 @@ public class DataInitializer implements CommandLineRunner {
         this.thptSchoolSync = thptSchoolSync;
         this.thcsSchoolSync = thcsSchoolSync;
         this.communeSync = communeSync;
+        this.cultureSync = cultureSync;
     }
 
     @Override
@@ -57,6 +59,7 @@ public class DataInitializer implements CommandLineRunner {
         }
         // Luôn đồng bộ xã/phường và danh sách THPT, THCS (thêm mới / cập nhật), kể cả khi CSDL đã có dữ liệu
         communeSync.sync();
+        cultureSync.sync();
         thptSchoolSync.sync();
         thcsSchoolSync.sync();
     }

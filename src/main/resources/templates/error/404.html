@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Không tìm thấy trang')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow error-page">
+        <p class="error-code">404</p>
+        <h1>Không tìm thấy trang</h1>
+        <p class="muted">Trang bạn tìm không tồn tại hoặc đã được chuyển đi. Hãy kiểm tra lại địa chỉ, hoặc tìm kiếm:</p>
+        <form class="search-big" method="get" th:action="@{/tim-kiem}" role="search">
+            <input type="search" name="q" placeholder="Tìm huyện, trường học, di tích..."/>
+            <button class="btn" type="submit">Tìm</button>
+        </form>
+        <a class="btn" th:href="@{/}">Về trang chủ</a>
+        <a class="btn" th:href="@{/huyen}">Các huyện, thị, thành</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

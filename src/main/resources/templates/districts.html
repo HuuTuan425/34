@@ -6,6 +6,7 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Huyện, thị, thành</span></th:block></nav>
         <h1 class="page-title">Các huyện, thị xã, thành phố</h1>
         <p class="section-intro">Trước khi sáp nhập, Hải Dương có 12 đơn vị hành chính cấp huyện: 2 thành phố, 1 thị xã và 9 huyện,
             với tổng cộng <strong th:text="${communeTotal}">0</strong> xã, phường, thị trấn.</p>

@@ -113,7 +113,10 @@ class SecurityTest {
                 schoolRepository.findAll().getFirst().getDistrict(), "Công lập", null, null));
         mvc.perform(post("/truong-hoc/{id}/xoa", s.getId()).with(csrf()))
                 .andExpect(status().is3xxRedirection());
-        assertThat(schoolRepository.findById(s.getId())).isEmpty();
+        // Xoá = ẩn (giữ lại để bước đồng bộ dữ liệu không thêm lại), không còn hiện trên trang
+        assertThat(schoolRepository.findById(s.getId())).get().matches(School::isHidden);
+        mvc.perform(get("/truong-hoc").param("level", "TIEU_HOC").param("q", "Để Xoá"))
+                .andExpect(content().string(not(containsString("Tiểu học Để Xoá"))));
     }
 
     @Test

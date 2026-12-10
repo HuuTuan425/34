@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Có lỗi xảy ra')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow error-page">
+        <p class="error-code" th:text="${status} ?: 'Lỗi'">500</p>
+        <h1>Xin lỗi, đã có lỗi xảy ra</h1>
+        <p class="muted">Hệ thống đang gặp sự cố tạm thời. Bạn vui lòng thử lại sau ít phút.</p>
+        <a class="btn" th:href="@{/}">Về trang chủ</a>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

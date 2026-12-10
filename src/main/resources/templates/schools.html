@@ -6,6 +6,7 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Trường học</span></th:block></nav>
         <div class="section-head">
             <h1 class="page-title">Trường học</h1>
             <a class="btn" th:if="${isAdmin}" th:href="@{/truong-hoc/them(level=${level})}">+ Thêm trường</a>
@@ -28,19 +29,20 @@
             <button class="btn" type="submit">Tìm</button>
         </form>
 
-        <p class="muted">Tìm thấy <strong th:text="${#lists.size(schools)}">0</strong> trường.</p>
+        <p class="muted">Tìm thấy <strong th:text="${pageData.totalElements}">0</strong> trường<span th:if="${pageData.totalPages > 1}"> · trang <span th:text="${page}">1</span>/<span th:text="${pageData.totalPages}">1</span></span>.</p>
 
         <table class="table table-cards" th:unless="${#lists.isEmpty(schools)}">
             <thead><tr><th>#</th><th>Tên trường</th><th>Huyện / thị / thành</th><th>Loại hình</th><th>Ghi chú</th><th th:if="${isAdmin}"></th></tr></thead>
             <tbody>
             <tr th:each="s, it : ${schools}">
-                <td class="col-num" th:text="${it.count}">1</td>
+                <td class="col-num" th:text="${firstIndex + it.count}">1</td>
                 <td class="col-title"><strong th:text="${s.name}">Tên</strong>
                     <div class="muted small" th:if="${s.address}" th:text="${s.address}"></div></td>
                 <td data-label="Địa bàn"><a th:href="@{/huyen/{x}(x=${s.district.slug})}" th:text="${s.district.fullName}">Huyện</a></td>
                 <td data-label="Loại hình" th:text="${s.ownership}">Công lập</td>
                 <td class="small" data-label="Ghi chú" th:text="${s.note}" th:if="${!#strings.isEmpty(s.note)}"></td><td class="small empty-cell" th:if="${#strings.isEmpty(s.note)}"></td>
                 <td class="col-actions" th:if="${isAdmin}">
+                    <a class="btn-link" th:href="@{/truong-hoc/{id}/sua(id=${s.id})}">Sửa</a>
                     <form method="post" th:action="@{/truong-hoc/{id}/xoa(id=${s.id})}"
                           onsubmit="return confirm('Xoá trường này?')">
                         <input type="hidden" name="level" th:value="${level}"/>
@@ -50,6 +52,19 @@
             </tr>
             </tbody>
         </table>
+
+        <nav class="pagination" th:if="${pageData.totalPages > 1}" aria-label="Phân trang">
+            <a class="page-link" th:if="${pageData.hasPrevious()}"
+               th:href="@{/truong-hoc(level=${level}, huyen=${huyen}, q=${q}, page=${page - 1})}">‹ Trước</a>
+            <th:block th:each="p : ${#numbers.sequence(1, pageData.totalPages)}">
+                <a class="page-link" th:if="${p == 1 or p == pageData.totalPages or (p >= page - 2 and p <= page + 2)}"
+                   th:classappend="${p == page} ? 'active'" th:attr="aria-current=${p == page} ? 'page' : null"
+                   th:href="@{/truong-hoc(level=${level}, huyen=${huyen}, q=${q}, page=${p})}" th:text="${p}">1</a>
+                <span class="page-gap" th:if="${(p == 2 and page > 4) or (p == pageData.totalPages - 1 and page < pageData.totalPages - 3)}">…</span>
+            </th:block>
+            <a class="page-link" th:if="${pageData.hasNext()}"
+               th:href="@{/truong-hoc(level=${level}, huyen=${huyen}, q=${q}, page=${page + 1})}">Sau ›</a>
+        </nav>
 
         <p class="muted small" th:if="${level.name() == 'THPT'}">
             Nguồn: bảng điểm chuẩn các trường công lập tuyển sinh lớp 10 năm 2024, 2025 của Sở GD&amp;ĐT Hải Dương;

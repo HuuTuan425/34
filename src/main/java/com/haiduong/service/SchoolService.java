@@ -10,6 +10,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 @Service
 public class SchoolService {
@@ -22,12 +25,14 @@ public class SchoolService {
         this.districtRepository = districtRepository;
     }
 
-    public List<School> search(SchoolLevel level, String districtSlug, String keyword) {
+    public static final int PAGE_SIZE = 30;
+
+    public Page<School> search(SchoolLevel level, String districtSlug, String keyword, int page) {
         District district = (districtSlug == null || districtSlug.isBlank())
                 ? null
                 : districtRepository.findBySlug(districtSlug).orElse(null);
         String kw = (keyword == null || keyword.isBlank()) ? null : keyword.trim();
-        return schoolRepository.search(level, district, kw);
+        return schoolRepository.search(level, district, kw, PageRequest.of(Math.max(page, 0), PAGE_SIZE));
     }
 
     public long countByLevel(SchoolLevel level) {
@@ -47,8 +52,23 @@ public class SchoolService {
         return schoolRepository.save(school);
     }
 
+    public Optional<School> findById(Long id) {
+        return schoolRepository.findById(id).filter(s -> !s.isHidden());
+    }
+
+    @Transactional
+    public School update(Long id, SchoolForm form) {
+        School school = findById(id).orElseThrow(() -> new IllegalArgumentException("Không tìm thấy trường"));
+        District district = districtRepository.findById(form.getDistrictId())
+                .orElseThrow(() -> new IllegalArgumentException("Không tìm thấy huyện/thị/thành"));
+        school.edit(form.getName().trim(), form.getLevel(), district, form.getOwnership(),
+                form.getAddress(), form.getNote());
+        return school;
+    }
+
+    /** Xoá = ẩn khỏi trang web (để bước đồng bộ dữ liệu không thêm lại). */
     @Transactional
     public void delete(Long id) {
-        schoolRepository.deleteById(id);
+        schoolRepository.findById(id).ifPresent(School::hide);
     }
 }

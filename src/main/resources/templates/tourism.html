@@ -6,17 +6,36 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Du lịch</span></th:block></nav>
         <h1 class="page-title">Khu du lịch &amp; di tích</h1>
+
+        <section class="map-section" th:if="${!#lists.isEmpty(mapSites)}">
+            <h2>Bản đồ điểm đến</h2>
+            <div id="sites-map" class="map" th:attr="data-province=@{/data/hai-duong.geojson}"
+                 role="region" aria-label="Bản đồ các điểm du lịch"></div>
+            <ul hidden id="sites-points">
+                <li th:each="s : ${mapSites}"
+                    th:attr="data-lat=${s.lat},data-lng=${s.lng},data-name=${s.name},data-category=${s.category},data-url=@{/du-lich/{id}(id=${s.id})}"></li>
+            </ul>
+            <p class="small muted">Một số điểm chưa có toạ độ chính xác nên chưa được đặt lên bản đồ.</p>
+        </section>
+
         <div class="cards">
-            <article class="card" th:each="s : ${sites}">
+            <a class="card link" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
                 <p class="tag" th:text="${s.category}">Loại</p>
                 <h3 th:text="${s.name}">Tên</h3>
                 <p class="muted" th:text="'📍 ' + ${s.location}">Nơi</p>
-                <p th:text="${s.description}">Mô tả</p>
-            </article>
+                <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
+                <span class="more">Xem chi tiết →</span>
+            </a>
         </div>
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}"/>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/sites-map.js}"></script>
 </body>
 </html>

@@ -6,14 +6,17 @@
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Đặc sản</span></th:block></nav>
         <h1 class="page-title">Đặc sản Hải Dương</h1>
         <div class="cards">
-            <article class="card" th:each="s : ${specialties}">
-                <div class="card-icon" th:text="${s.icon}">🍒</div>
+            <a class="card link" th:each="s : ${specialties}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
                 <h3 th:text="${s.name}">Tên</h3>
                 <p class="tag" th:text="${s.origin}">Nơi</p>
-                <p th:text="${s.description}">Mô tả</p>
-            </article>
+                <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
+                <span class="more">Xem chi tiết →</span>
+            </a>
         </div>
     </div>
 </main>

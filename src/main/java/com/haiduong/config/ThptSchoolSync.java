@@ -142,7 +142,7 @@ public class ThptSchoolSync {
     public void sync() {
         RENAMES.forEach((oldName, newName) ->
                 schoolRepository.findFirstByNameAndLevel(oldName, SchoolLevel.THPT).ifPresent(s -> {
-                    if (schoolRepository.findFirstByNameAndLevel(newName, SchoolLevel.THPT).isEmpty()) {
+                    if (!s.isLocked() && schoolRepository.findFirstByNameAndLevel(newName, SchoolLevel.THPT).isEmpty()) {
                         s.update(newName, s.getDistrict(), s.getOwnership(), s.getNote());
                     }
                 }));
@@ -151,7 +151,7 @@ public class ThptSchoolSync {
             District district = districtRepository.findBySlug(row.district())
                     .orElseThrow(() -> new IllegalStateException("Thiếu huyện: " + row.district()));
             schoolRepository.findFirstByNameAndLevel(row.name(), SchoolLevel.THPT).ifPresentOrElse(
-                    s -> s.update(row.name(), district, row.ownership(), row.note()),
+                    s -> { if (!s.isLocked()) s.update(row.name(), district, row.ownership(), row.note()); },
                     () -> schoolRepository.save(new School(row.name(), SchoolLevel.THPT, district,
                             row.ownership(), null, row.note())));
         }

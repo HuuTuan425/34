@@ -26,6 +26,17 @@ public class SchoolForm {
     @Size(max = 1000)
     private String note;
 
+    public static SchoolForm from(com.haiduong.model.School s) {
+        SchoolForm f = new SchoolForm();
+        f.name = s.getName();
+        f.level = s.getLevel();
+        f.districtId = s.getDistrict().getId();
+        f.ownership = s.getOwnership();
+        f.address = s.getAddress();
+        f.note = s.getNote();
+        return f;
+    }
+
     public String getName() { return name; }
     public void setName(String name) { this.name = name; }
     public SchoolLevel getLevel() { return level; }

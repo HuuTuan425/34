@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${'Quản trị ' + label})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}">
+            <th:block th:fragment="crumbs"><a th:href="@{/admin}">Quản trị</a><span th:text="${label}">Mục</span></th:block>
+        </nav>
+        <div class="section-head">
+            <h1 class="page-title" th:text="${label}">Mục</h1>
+            <a class="btn" th:href="@{${basePath} + '/moi'}">+ Thêm mới</a>
+        </div>
+        <div th:replace="~{fragments/layout :: flash}"></div>
+
+        <p class="muted" th:if="${#lists.isEmpty(rows)}">Chưa có mục nào.</p>
+        <table class="table table-cards" th:unless="${#lists.isEmpty(rows)}">
+            <thead><tr><th>#</th><th>Tên</th><th>Thông tin</th><th></th></tr></thead>
+            <tbody>
+            <tr th:each="r, it : ${rows}">
+                <td class="col-num" th:text="${it.count}">1</td>
+                <td class="col-title"><a th:href="@{${r.publicUrl}}" th:text="${r.title}">Tên</a></td>
+                <td data-label="Thông tin" th:text="${r.subtitle}">...</td>
+                <td class="col-actions">
+                    <a class="btn-link" th:href="@{${basePath} + '/' + ${r.id} + '/sua'}">Sửa</a>
+                    <form method="post" th:action="@{${basePath} + '/' + ${r.id} + '/xoa'}"
+                          th:attr="onsubmit=|return confirm('Xoá &quot;${r.title}&quot;?')|">
+                        <button class="btn-link danger" type="submit">Xoá</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

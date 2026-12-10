@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${(editing ? 'Sửa ' : 'Thêm ') + label})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section">
+    <div class="container narrow">
+        <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}">
+            <th:block th:fragment="crumbs"><a th:href="@{/admin}">Quản trị</a><a th:href="@{${basePath}}" th:text="${label}">Mục</a><span th:text="${editing} ? 'Sửa' : 'Thêm mới'">Sửa</span></th:block>
+        </nav>
+        <h1 class="page-title" th:text="${(editing ? 'Sửa ' : 'Thêm ') + #strings.toLowerCase(label)}">Sửa</h1>
+
+        <form class="form" method="post" th:action="@{${formAction}}" th:object="${item}">
+            <label th:each="f : ${fields}">
+                <span><span th:text="${f.label}">Nhãn</span><span th:if="${f.required}"> *</span></span>
+                <textarea th:if="${f.type == 'textarea'}" th:field="*{__${f.name}__}" rows="6"></textarea>
+                <input th:if="${f.type == 'text' or f.type == 'url'}" type="text" th:field="*{__${f.name}__}"/>
+                <input th:if="${f.type == 'number'}" type="number" step="1" th:field="*{__${f.name}__}"/>
+                <input th:if="${f.type == 'decimal'}" type="number" step="any" th:field="*{__${f.name}__}"/>
+                <span class="muted small" th:if="${f.hint}" th:text="${f.hint}">Gợi ý</span>
+                <span class="error" th:if="${#fields.hasErrors('__${f.name}__')}" th:errors="*{__${f.name}__}"></span>
+            </label>
+            <div>
+                <button class="btn" type="submit">Lưu</button>
+                <a class="btn-link" th:href="@{${basePath}}" style="margin-left:12px">Huỷ</a>
+            </div>
+        </form>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

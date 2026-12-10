@@ -7,6 +7,7 @@ import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 /** Thêm dữ liệu dùng chung cho mọi trang (quyền quản trị, nhạc nền, video bài hát). */
 @ControllerAdvice
@@ -39,6 +40,18 @@ public class GlobalModelAdvice {
     @ModelAttribute("video")
     public VideoProperties video() {
         return video.youtubeId() != null ? video : null;
+    }
+
+    /** Địa chỉ gốc của web (https://...) – dùng cho thẻ chia sẻ Facebook/Zalo (Open Graph). */
+    @ModelAttribute("baseUrl")
+    public String baseUrl() {
+        return ServletUriComponentsBuilder.fromCurrentContextPath().toUriString();
+    }
+
+    /** Địa chỉ đầy đủ của trang đang xem (không kèm tham số). */
+    @ModelAttribute("currentUrl")
+    public String currentUrl() {
+        return ServletUriComponentsBuilder.fromCurrentRequestUri().replaceQuery(null).toUriString();
     }
 
     @ModelAttribute("music")

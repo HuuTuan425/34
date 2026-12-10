@@ -3,7 +3,10 @@ package com.haiduong.controller;
 import com.haiduong.service.CultureService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.server.ResponseStatusException;
 
 /** Đặc sản, du lịch, nhân vật tiêu biểu. */
 @Controller
@@ -25,8 +28,50 @@ public class CultureController {
     @GetMapping("/du-lich")
     public String tourism(Model model) {
         model.addAttribute("active", "du-lich");
-        model.addAttribute("sites", cultureService.getTouristSites());
+        var sites = cultureService.getTouristSites();
+        model.addAttribute("sites", sites);
+        model.addAttribute("mapSites", sites.stream().filter(x -> x.getLat() != null && x.getLng() != null).toList());
         return "tourism";
+    }
+
+    @GetMapping("/dac-san/{id}")
+    public String specialty(@PathVariable Long id, Model model) {
+        var item = cultureService.findSpecialty(id).orElseThrow(CultureController::notFound);
+        model.addAttribute("active", "dac-san");
+        model.addAttribute("item", item);
+        model.addAttribute("pageDescription", item.getDescription());
+        model.addAttribute("pageImage", item.getImageUrl());
+        model.addAttribute("others", cultureService.getSpecialties().stream()
+                .filter(x -> !x.getId().equals(id)).limit(4).toList());
+        return "specialty-detail";
+    }
+
+    @GetMapping("/du-lich/{id}")
+    public String site(@PathVariable Long id, Model model) {
+        var item = cultureService.findSite(id).orElseThrow(CultureController::notFound);
+        model.addAttribute("active", "du-lich");
+        model.addAttribute("item", item);
+        model.addAttribute("pageDescription", item.getDescription());
+        model.addAttribute("pageImage", item.getImageUrl());
+        model.addAttribute("others", cultureService.getTouristSites().stream()
+                .filter(x -> !x.getId().equals(id)).limit(3).toList());
+        return "site-detail";
+    }
+
+    @GetMapping("/nhan-vat/{id}")
+    public String person(@PathVariable Long id, Model model) {
+        var item = cultureService.findPerson(id).orElseThrow(CultureController::notFound);
+        model.addAttribute("active", "nhan-vat");
+        model.addAttribute("item", item);
+        model.addAttribute("pageDescription", item.getBiography());
+        model.addAttribute("pageImage", item.getImageUrl());
+        model.addAttribute("others", cultureService.getPeople().stream()
+                .filter(x -> !x.getId().equals(id)).limit(4).toList());
+        return "person-detail";
+    }
+
+    private static ResponseStatusException notFound() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND);
     }
 
     @GetMapping("/nhan-vat")
