@@ -967,3 +967,9 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
 @media (max-width: 420px) {
     .footer-col a { font-size: .92rem; }
 }
+
+/* ---------- Lịch sử – văn hoá huyện ---------- */
+.culture-list { display: grid; gap: 14px; margin: 8px 0 12px; }
+.culture-item { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 14px; padding: 16px 20px; }
+.culture-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--red-dark); }
+.culture-item p { margin: 0; line-height: 1.7; }

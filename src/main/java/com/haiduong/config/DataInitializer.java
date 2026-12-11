@@ -29,6 +29,7 @@ public class DataInitializer implements CommandLineRunner {
     private final CommuneSync communeSync;
     private final CultureSync cultureSync;
     private final FestivalSync festivalSync;
+    private final DistrictCultureSync districtCultureSync;
 
     private final Map<String, District> d = new HashMap<>();
 
@@ -37,7 +38,8 @@ public class DataInitializer implements CommandLineRunner {
                            PersonRepository personRepo, HistoryEventRepository historyRepo,
                            ProvinceFactRepository factRepo, GeographySectionRepository geoRepo,
                            ThptSchoolSync thptSchoolSync, ThcsSchoolSync thcsSchoolSync,
-                           CommuneSync communeSync, CultureSync cultureSync, FestivalSync festivalSync) {
+                           CommuneSync communeSync, CultureSync cultureSync, FestivalSync festivalSync,
+                           DistrictCultureSync districtCultureSync) {
         this.districtRepo = districtRepo;
         this.schoolRepo = schoolRepo;
         this.specialtyRepo = specialtyRepo;
@@ -51,6 +53,7 @@ public class DataInitializer implements CommandLineRunner {
         this.communeSync = communeSync;
         this.cultureSync = cultureSync;
         this.festivalSync = festivalSync;
+        this.districtCultureSync = districtCultureSync;
     }
 
     @Override
@@ -63,6 +66,7 @@ public class DataInitializer implements CommandLineRunner {
         communeSync.sync();
         cultureSync.sync();
         festivalSync.sync();
+        districtCultureSync.sync();
         thptSchoolSync.sync();
         thcsSchoolSync.sync();
     }

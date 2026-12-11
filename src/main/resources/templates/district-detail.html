@@ -38,8 +38,18 @@
 
         <div class="with-aside">
             <div>
-                <h2>Lịch sử</h2>
-                <p th:text="${district.history}">Lịch sử</p>
+                <h2>Lịch sử – văn hoá</h2>
+                <p class="lead-text" th:text="${district.history}">Lịch sử</p>
+
+                <th:block th:unless="${#lists.isEmpty(district.cultureSections)}">
+                    <div class="culture-list">
+                        <article class="culture-item" th:each="c : ${district.cultureSections}">
+                            <h3 th:text="${c.title}">Tiêu đề</h3>
+                            <p th:text="${c.body}">Nội dung</p>
+                        </article>
+                    </div>
+                    <p class="small muted">Nội dung tổng hợp từ sách địa chí, báo chí và tư liệu phổ biến; nếu phát hiện sai sót, mời bạn <a href="/gop-y">góp ý</a>.</p>
+                </th:block>
 
                 <h2>Đơn vị hành chính cấp xã</h2>
                 <p class="muted" th:if="${communeSummary}">

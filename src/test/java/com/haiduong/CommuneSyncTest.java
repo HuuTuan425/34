@@ -53,4 +53,14 @@ class CommuneSyncTest {
         mvc.perform(get("/tong-quan"))
                 .andExpect(content().string(containsString("18 phường, 6 xã")));
     }
+
+    @Test
+    void districtPageShowsHistoryAndCulture() throws Exception {
+        mvc.perform(get("/huyen/nam-sach"))
+                .andExpect(content().string(containsString("Lịch sử – văn hoá")))
+                .andExpect(content().string(containsString("Lưỡng quốc Trạng nguyên")))
+                .andExpect(content().string(containsString("Gốm Chu Đậu")));
+        mvc.perform(get("/huyen/ninh-giang"))
+                .andExpect(content().string(containsString("Khúc Thừa Dụ")));
+    }
 }

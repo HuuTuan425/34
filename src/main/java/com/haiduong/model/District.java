@@ -32,6 +32,12 @@ public class District {
     @Column(length = 2000)
     private String highlights;
 
+    /**
+     * Lịch sử – văn hoá: mỗi mục một dòng, dạng "Tiêu đề :: nội dung".
+     */
+    @Lob
+    private String culture;
+
     private int sortOrder;
 
     protected District() {
@@ -62,4 +68,21 @@ public class District {
     public String getHistory() { return history; }
     public String getHighlights() { return highlights; }
     public int getSortOrder() { return sortOrder; }
+    public String getCulture() { return culture; }
+    public void setCulture(String culture) { this.culture = culture; }
+
+    /** Một mục trong phần lịch sử – văn hoá. */
+    public record CultureSection(String title, String body) {}
+
+    public java.util.List<CultureSection> getCultureSections() {
+        if (culture == null || culture.isBlank()) {
+            return java.util.List.of();
+        }
+        return culture.lines()
+                .map(String::strip)
+                .filter(l -> l.contains("::"))
+                .map(l -> new CultureSection(l.substring(0, l.indexOf("::")).strip(),
+                        l.substring(l.indexOf("::") + 2).strip()))
+                .toList();
+    }
 }
