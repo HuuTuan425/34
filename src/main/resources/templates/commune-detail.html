@@ -3,7 +3,6 @@
 <head th:replace="~{fragments/layout :: head(${commune.fullName + ' (' + commune.district.fullName + ')'})}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
-<div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName}">Huyện</a><span th:text="${commune.fullName}">Xã</span></th:block></nav>

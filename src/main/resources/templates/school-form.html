@@ -3,7 +3,6 @@
 <head th:replace="~{fragments/layout :: head(${schoolId != null} ? 'Sửa trường học' : 'Thêm trường học')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
-<div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container narrow">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/truong-hoc}">Trường học</a><span th:text="${schoolId != null} ? 'Sửa' : 'Thêm mới'">Thêm</span></th:block></nav>

@@ -133,9 +133,6 @@ h3 { font-weight: 700; }
 .admin-links a, .btn-link.light { color: #fcd9a0; font-size: .86rem; }
 .inline-form { display: inline; margin: 0; }
 
-/* Dải lưu ý sáp nhập */
-.notice { background: #fdf6e7; border-bottom: 1px solid #f1e2bd; color: #6e5212; font-size: .88rem; padding: 9px 0; line-height: 1.5; }
-.notice a { font-weight: 600; margin-left: 4px; }
 
 /* =====================================================================
    Trang chủ – ảnh lớn tràn viền
@@ -800,8 +797,7 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
     .brand .logo { width: 36px; height: 36px; }
     .topbar .brand span { display: none; }
     .menu { left: -14px; right: -14px; padding-left: 14px; padding-right: 14px; }
-    .notice { font-size: .8rem; padding: 7px 0; line-height: 1.45; }
-    .admin-bar-inner { font-size: .8rem; }
+        .admin-bar-inner { font-size: .8rem; }
     .admin-links { gap: 12px; }
 
     .hero { min-height: 0; }

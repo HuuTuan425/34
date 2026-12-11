@@ -3,7 +3,6 @@
 <head th:replace="~{fragments/layout :: head(${item.name})}"></head>
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
-<div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/du-lich}">Du lịch</a><span th:text="${item.name}">Tên</span></th:block></nav>
