@@ -8,15 +8,22 @@
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Nhân vật</span></th:block></nav>
         <h1 class="page-title">Nhân vật tiêu biểu</h1>
-        <div class="cards">
-            <a class="card link person" th:each="p : ${people}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
-                <div class="card-media" th:if="${p.imageUrl}"><img th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/></div>
-                <div class="avatar" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
-                <h3 th:text="${p.name}">Tên</h3>
-                <p class="tag" th:text="${p.title}">Danh hiệu</p>
-                <p class="muted small"><span th:text="${p.lifespan}">năm</span> · <span th:text="${p.hometown}">quê</span></p>
-                <p th:text="${#strings.abbreviate(p.biography, 120)}">Tiểu sử</p>
-                <span class="more">Xem chi tiết →</span>
+        <p class="section-intro">Những danh nhân gắn bó với đất Hải Dương – từ người mở đầu nền tự chủ, danh tướng thời Trần,
+            các bậc thầy, trạng nguyên, danh y đến những nhà cách mạng thời hiện đại. Xếp theo thứ tự thời gian.</p>
+        <div class="people-grid">
+            <a class="person-card" th:each="p, it : ${people}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
+                <div class="person-photo">
+                    <img th:if="${p.imageUrl}" th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/>
+                    <span class="person-initial" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}" aria-hidden="true">A</span>
+                    <span class="person-years" th:if="${p.lifespan}" th:text="${p.lifespan}">năm</span>
+                </div>
+                <div class="person-body">
+                    <p class="tag" th:text="${p.title}">Danh hiệu</p>
+                    <h3 th:text="${p.name}">Tên</h3>
+                    <p class="person-home" th:if="${p.hometown}">📍 <span th:text="${p.hometown}">quê</span></p>
+                    <p class="person-bio" th:text="${p.biography}">Tiểu sử</p>
+                    <span class="more">Xem chi tiết →</span>
+                </div>
             </a>
         </div>
     </div>

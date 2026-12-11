@@ -442,6 +442,64 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
     .school-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 
+/* ---------- Nhân vật ---------- */
+.people-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; margin-top: 8px; }
+.person-card {
+    display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); color: var(--ink-2); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.person-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(179, 38, 30, .25); text-decoration: none; }
+.person-card:hover h3 { color: var(--red); }
+.person-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, #9b1f18, var(--red) 55%, #c9971c); }
+.person-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s; }
+.person-card:hover .person-photo img { transform: scale(1.05); }
+.person-initial {
+    position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, .92);
+    font-size: 4.2rem; font-weight: 800; letter-spacing: -.02em;
+}
+.person-years {
+    position: absolute; left: 12px; bottom: 12px; background: rgba(20, 10, 6, .72); color: #fff; backdrop-filter: blur(4px);
+    font-size: .76rem; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+}
+.person-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.person-body .tag { align-self: flex-start; }
+.person-body h3 { font-size: 1.12rem; margin: 0 0 4px; transition: color .15s; }
+.person-home { color: var(--muted); font-size: .86rem; margin: 0 0 8px; }
+.person-bio {
+    margin: 0 0 12px; font-size: .93rem; line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.person-body .more { margin-top: auto; }
+
+.person-hero { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 44px; align-items: start; margin-bottom: 44px; }
+.person-portrait { margin: 0; }
+.person-portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-radius: 22px; box-shadow: var(--shadow-lg); display: block; }
+.person-portrait figcaption { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+.person-portrait.no-photo {
+    position: relative; aspect-ratio: 1 / 1; border-radius: 22px; box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, #9b1f18, var(--red) 55%, #c9971c);
+}
+.person-portrait.no-photo .person-initial { font-size: 8rem; }
+.person-portrait.no-photo small { position: absolute; left: 0; right: 0; bottom: 16px; text-align: center; color: rgba(255, 255, 255, .8); font-size: .8rem; }
+.person-hero .mini-stats { margin-top: 6px; }
+.person-hero .aside-title { margin-top: 8px; }
+.person-links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-weight: 500; }
+@media (max-width: 860px) {
+    .person-hero { grid-template-columns: 1fr; gap: 22px; }
+    .person-portrait, .person-portrait.no-photo { max-width: 320px; }
+    .person-portrait.no-photo { aspect-ratio: 4 / 3; max-width: none; }
+    .person-portrait.no-photo .person-initial { font-size: 5rem; }
+}
+@media (max-width: 640px) {
+    .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .person-body { padding: 12px; }
+    .person-body h3 { font-size: .98rem; }
+    .person-body .tag { font-size: .62rem; padding: 2px 8px; letter-spacing: .3px; }
+    .person-bio, .person-body .more, .person-home { display: none; }
+    .person-initial { font-size: 3rem; }
+    .person-years { left: 8px; bottom: 8px; font-size: .68rem; padding: 2px 8px; }
+}
+
 /* ---------- Phân trang ---------- */
 .pagination { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 24px 0 10px; }
 .page-link {

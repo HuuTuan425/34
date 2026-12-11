@@ -7,30 +7,47 @@
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/nhan-vat}">Nhân vật</a><span th:text="${item.name}">Tên</span></th:block></nav>
-        <div class="detail-hero">
-            <figure th:if="${item.imageUrl}">
+        <div class="person-hero">
+            <figure class="person-portrait" th:if="${item.imageUrl}">
                 <img th:src="@{${item.imageUrl}}" th:alt="${item.name}"/>
                 <figcaption th:if="${item.imageCredit}" th:text="${item.imageCredit}">Nguồn ảnh</figcaption>
             </figure>
-            <div class="placeholder-big" th:unless="${item.imageUrl}" th:text="${#strings.substring(item.name, 0, 1)}" aria-hidden="true">A</div>
+            <div class="person-portrait no-photo" th:unless="${item.imageUrl}">
+                <span class="person-initial" th:text="${#strings.substring(item.name, 0, 1)}" aria-hidden="true">A</span>
+                <small>Chưa có ảnh tư liệu</small>
+            </div>
             <div>
                 <p class="tag" th:text="${item.title}">Danh hiệu</p>
                 <h1 class="page-title" th:text="${item.name}">Tên</h1>
-                <ul class="facts">
-                    <li th:if="${item.lifespan}"><b>Năm sinh – mất</b><span th:text="${item.lifespan}">năm</span></li>
-                    <li th:if="${item.hometown}"><b>Quê quán</b><span th:text="${item.hometown}">quê</span></li>
+                <ul class="mini-stats">
+                    <li th:if="${item.lifespan}"><b th:text="${item.lifespan}">năm</b><span>Năm sinh – mất</span></li>
+                    <li th:if="${item.hometown}"><b th:text="${item.hometown}">quê</b><span>Quê quán / nơi gắn bó</span></li>
                 </ul>
+                <h2 class="aside-title">Tiểu sử</h2>
                 <p class="detail-body" th:text="${item.biography}">Tiểu sử</p>
-                <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/nhan-vat/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+                <p class="person-links">
+                    <a th:href="@{/nhan-vat}">← Tất cả nhân vật</a>
+                    <a th:href="@{/du-lich}">Di tích liên quan →</a>
+                    <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/nhan-vat/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+                </p>
             </div>
         </div>
-        <h2>Nhân vật khác</h2>
-        <div class="cards">
-            <a class="card link person" th:each="p : ${others}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
-                <div class="card-media" th:if="${p.imageUrl}"><img th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/></div>
-                <div class="avatar" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}">A</div>
-                <h3 th:text="${p.name}">Tên</h3>
-                <p class="tag" th:text="${p.title}">Danh hiệu</p>
+
+        <div class="section-head">
+            <h2>Nhân vật khác</h2>
+            <a class="see-all" th:href="@{/nhan-vat}">Xem tất cả →</a>
+        </div>
+        <div class="people-grid">
+            <a class="person-card" th:each="p : ${others}" th:href="@{/nhan-vat/{id}(id=${p.id})}">
+                <div class="person-photo">
+                    <img th:if="${p.imageUrl}" th:src="@{${p.imageUrl}}" th:alt="${p.name}" loading="lazy"/>
+                    <span class="person-initial" th:unless="${p.imageUrl}" th:text="${#strings.substring(p.name, 0, 1)}" aria-hidden="true">A</span>
+                    <span class="person-years" th:if="${p.lifespan}" th:text="${p.lifespan}">năm</span>
+                </div>
+                <div class="person-body">
+                    <p class="tag" th:text="${p.title}">Danh hiệu</p>
+                    <h3 th:text="${p.name}">Tên</h3>
+                </div>
             </a>
         </div>
     </div>
