@@ -6,39 +6,58 @@
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/du-lich}">Du lịch</a><span th:text="${item.name}">Tên</span></th:block></nav>
-        <div class="detail-hero">
-            <figure th:if="${item.imageUrl}">
+        <div class="food-hero">
+            <figure class="food-hero-media" th:if="${item.imageUrl}">
                 <img th:src="@{${item.imageUrl}}" th:alt="${item.name}"/>
                 <figcaption th:if="${item.imageCredit}" th:text="${item.imageCredit}">Nguồn ảnh</figcaption>
             </figure>
-            <div class="placeholder-big" th:unless="${item.imageUrl}" aria-hidden="true">🏯</div>
+            <div class="food-hero-media no-photo" th:unless="${item.imageUrl}">
+                <span class="food-icon" aria-hidden="true">🏯</span>
+            </div>
             <div>
                 <p class="tag" th:text="${item.category}">Loại</p>
                 <h1 class="page-title" th:text="${item.name}">Tên</h1>
-                <ul class="facts"><li th:if="${item.location}"><b>Địa điểm</b><span th:text="${item.location}">Nơi</span></li></ul>
+                <ul class="mini-stats">
+                    <li th:if="${item.location}"><b th:text="${item.location}">Nơi</b><span>Địa điểm</span></li>
+                    <li th:if="${item.category}"><b th:text="${item.category}">Loại</b><span>Loại hình</span></li>
+                </ul>
+                <h2 class="aside-title">Giới thiệu</h2>
                 <p class="detail-body" th:text="${item.description}">Mô tả</p>
+                <p class="site-actions">
+                    <a class="btn" th:if="${item.lat != null and item.lng != null}" target="_blank" rel="noopener"
+                       th:href="|https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}|">Chỉ đường ↗</a>
+                    <a class="see-all" th:href="@{/le-hoi}">Lịch lễ hội</a>
+                    <a class="see-all" th:href="@{/du-lich}">← Tất cả điểm đến</a>
+                </p>
                 <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/du-lich/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
             </div>
         </div>
 
-        <section th:if="${item.lat != null and item.lng != null}">
+        <section class="site-location" th:if="${item.lat != null and item.lng != null}">
             <h2>Vị trí</h2>
             <div id="sites-map" class="map map-small" th:attr="data-province=@{/data/hai-duong.geojson},data-zoom=13"
                  role="region" th:aria-label="${'Bản đồ ' + item.name}"></div>
             <ul hidden id="sites-points">
                 <li th:attr="data-lat=${item.lat},data-lng=${item.lng},data-name=${item.name},data-category=${item.category}"></li>
             </ul>
-            <p class="small"><a target="_blank" rel="noopener"
-                th:href="|https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lng}|">Chỉ đường bằng Google Maps ↗</a></p>
         </section>
 
-        <h2>Điểm đến khác</h2>
-        <div class="cards">
-            <a class="card link" th:each="s : ${others}" th:href="@{/du-lich/{id}(id=${s.id})}">
-                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
-                <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
-                <p class="tag" th:text="${s.category}">Loại</p>
-                <h3 th:text="${s.name}">Tên</h3>
+        <div class="section-head">
+            <h2>Điểm đến khác</h2>
+            <a class="see-all" th:href="@{/du-lich}">Xem tất cả →</a>
+        </div>
+        <div class="site-grid site-grid-4">
+            <a class="site-card" th:each="s : ${others}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                <div class="site-photo">
+                    <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
+                    <span class="site-ph" th:unless="${s.imageUrl}" aria-hidden="true">🏯</span>
+                    <span class="site-cat" th:text="${s.category}">Loại</span>
+                </div>
+                <div class="site-body">
+                    <h3 th:text="${s.name}">Tên</h3>
+                    <p class="site-loc" th:text="'📍 ' + ${s.location}">Nơi</p>
+                    
+                </div>
             </a>
         </div>
     </div>

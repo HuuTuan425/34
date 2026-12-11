@@ -6,38 +6,54 @@
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Du lịch</span></th:block></nav>
-        <h1 class="page-title">Khu du lịch &amp; di tích</h1>
-        <p class="lead">Di tích, danh thắng và làng nghề của xứ Đông.
-            <a th:href="@{/le-hoi}">Xem lịch lễ hội trong năm →</a></p>
-
-        <section class="map-section" th:if="${!#lists.isEmpty(mapSites)}">
-            <h2>Bản đồ điểm đến</h2>
-            <div id="sites-map" class="map" th:attr="data-province=@{/data/hai-duong.geojson}"
-                 role="region" aria-label="Bản đồ các điểm du lịch"></div>
-            <ul hidden id="sites-points">
-                <li th:each="s : ${mapSites}"
-                    th:attr="data-lat=${s.lat},data-lng=${s.lng},data-name=${s.name},data-category=${s.category},data-url=@{/du-lich/{id}(id=${s.id})}"></li>
-            </ul>
-            <p class="small muted">Một số điểm chưa có toạ độ chính xác nên chưa được đặt lên bản đồ.</p>
-        </section>
-
-        <h2 id="danh-sach">Điểm đến</h2>
-        <nav class="tabs" aria-label="Lọc theo loại hình">
-            <a class="tab" th:classappend="${loai == null} ? 'active'" th:href="@{/du-lich}">Tất cả</a>
-            <a class="tab" th:each="g : ${groups}" th:classappend="${g.slug() == loai} ? 'active'"
-               th:href="@{/du-lich(loai=${g.slug()})}" th:text="${g.label()}">Nhóm</a>
-        </nav>
-        <p class="muted" th:if="${#lists.isEmpty(sites)}">Chưa có điểm đến nào thuộc nhóm này.</p>
-        <div class="cards">
-            <a class="card link" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
-                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
-                <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
-                <p class="tag" th:text="${s.category}">Loại</p>
-                <h3 th:text="${s.name}">Tên</h3>
-                <p class="muted" th:text="'📍 ' + ${s.location}">Nơi</p>
-                <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
-                <span class="more">Xem chi tiết →</span>
+        <div class="tour-head">
+            <div>
+                <h1 class="page-title">Du lịch &amp; di tích</h1>
+                <p class="section-intro">Di tích lịch sử, đền chùa, làng nghề và danh thắng của xứ Đông –
+                    từ quần thể Côn Sơn – Kiếp Bạc đến làng gốm Chu Đậu, đảo cò Chi Lăng Nam.</p>
+            </div>
+            <a class="tour-cta" th:href="@{/le-hoi}">
+                <span class="tour-cta-icon" aria-hidden="true">🏮</span>
+                <span><b>Lịch lễ hội trong năm</b><small>Côn Sơn – Kiếp Bạc, đền Cao, đền Tranh…</small></span>
+                <span aria-hidden="true">→</span>
             </a>
+        </div>
+
+        <nav class="chip-filter" aria-label="Lọc theo loại hình" id="danh-sach">
+            <a th:classappend="${loai == null} ? 'active'" th:href="@{/du-lich}">Tất cả <span th:text="${totalSites}">0</span></a>
+            <a th:each="g : ${groups}" th:classappend="${g.slug() == loai} ? 'active'"
+               th:href="@{/du-lich(loai=${g.slug()})}">
+                <th:block th:text="${g.label()}">Nhóm</th:block> <span th:text="${groupCounts.get(g.slug())}">0</span></a>
+        </nav>
+
+        <div class="tour-layout">
+            <div>
+                <p class="muted" th:if="${#lists.isEmpty(sites)}">Chưa có điểm đến nào thuộc nhóm này.</p>
+                <div class="site-grid">
+                <a class="site-card" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                    <div class="site-photo">
+                        <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
+                        <span class="site-ph" th:unless="${s.imageUrl}" aria-hidden="true">🏯</span>
+                        <span class="site-cat" th:text="${s.category}">Loại</span>
+                    </div>
+                    <div class="site-body">
+                        <h3 th:text="${s.name}">Tên</h3>
+                        <p class="site-loc" th:text="'📍 ' + ${s.location}">Nơi</p>
+                        <p class="site-desc" th:text="${s.description}">Mô tả</p>
+                    </div>
+                </a>
+                </div>
+            </div>
+
+            <aside class="tour-map" th:if="${!#lists.isEmpty(mapSites)}">
+                <div id="sites-map" class="map" th:attr="data-province=@{/data/hai-duong.geojson}"
+                     role="region" aria-label="Bản đồ các điểm du lịch"></div>
+                <ul hidden id="sites-points">
+                    <li th:each="s : ${mapSites}"
+                        th:attr="data-lat=${s.lat},data-lng=${s.lng},data-name=${s.name},data-category=${s.category},data-url=@{/du-lich/{id}(id=${s.id})}"></li>
+                </ul>
+                <p class="small muted">Bấm vào điểm đánh dấu để xem chi tiết. Một số điểm chưa có toạ độ chính xác nên chưa hiện trên bản đồ.</p>
+            </aside>
         </div>
     </div>
 </main>

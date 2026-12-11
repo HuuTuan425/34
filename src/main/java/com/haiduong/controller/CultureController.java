@@ -70,7 +70,14 @@ public class CultureController {
     public String tourism(@org.springframework.web.bind.annotation.RequestParam(required = false) String loai, Model model) {
         model.addAttribute("active", "du-lich");
         var group = SITE_GROUPS.stream().filter(g -> g.slug().equals(loai)).findFirst().orElse(null);
-        var sites = cultureService.getTouristSites().stream()
+        var all = cultureService.getTouristSites();
+        java.util.Map<String, Long> groupCounts = new java.util.HashMap<>();
+        for (SiteGroup g : SITE_GROUPS) {
+            groupCounts.put(g.slug(), all.stream().filter(x -> g.categories().contains(x.getCategory())).count());
+        }
+        model.addAttribute("groupCounts", groupCounts);
+        model.addAttribute("totalSites", all.size());
+        var sites = all.stream()
                 .filter(x -> group == null || group.categories().contains(x.getCategory()))
                 .toList();
         model.addAttribute("groups", SITE_GROUPS);
