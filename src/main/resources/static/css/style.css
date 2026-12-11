@@ -194,9 +194,12 @@ h3 { font-weight: 700; }
 }
 .topic:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: rgba(179, 38, 30, .35); }
 .topic-icon {
-    width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem;
-    background: var(--red-soft); margin-bottom: 8px;
+    width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 1.6rem;
+    background: linear-gradient(145deg, #fff8ec, #fdeeec); border: 1px solid #f3e1cf; margin-bottom: 10px;
+    transition: transform .2s;
 }
+.topic-icon svg { width: 34px; height: 34px; display: block; }
+.topic:hover .topic-icon { transform: rotate(-6deg) scale(1.06); }
 .topic b { font-size: 1.02rem; }
 .topic small { color: var(--muted); font-size: .84rem; line-height: 1.45; }
 
@@ -829,7 +832,8 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
 
     .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .topic { padding: 14px; }
-    .topic-icon { width: 42px; height: 42px; font-size: 1.35rem; margin-bottom: 4px; }
+    .topic-icon { width: 46px; height: 46px; font-size: 1.35rem; margin-bottom: 4px; border-radius: 14px; }
+    .topic-icon svg { width: 28px; height: 28px; }
     .topic b { font-size: .95rem; }
     .topic small { font-size: .78rem; }
 
