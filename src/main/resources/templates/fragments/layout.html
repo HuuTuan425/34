@@ -18,6 +18,9 @@
     <meta property="og:image" th:content="${pageImage != null and #strings.startsWith(pageImage, 'http')} ? ${pageImage} : ${baseUrl + (pageImage ?: '/img/og-image.png')}"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <link rel="icon" type="image/svg+xml" th:href="@{/img/logo.svg}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&amp;display=swap"/>
     <link rel="stylesheet" th:href="@{/css/style.css}"/>
 </head>
 

@@ -4,55 +4,78 @@
 <body>
 <header th:replace="~{fragments/layout :: header}"></header>
 <div th:replace="~{fragments/layout :: notice}"></div>
+
+<!-- Ảnh lớn tràn viền: ghép 3 ảnh di tích -->
 <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">Đồng bằng sông Hồng</p>
-        <h1>Hải Dương</h1>
-        <p class="lead">Xứ Đông – vùng đất văn hiến, quê hương của Côn Sơn – Kiếp Bạc, vải thiều Thanh Hà và bánh đậu xanh nổi tiếng.</p>
-        <a class="btn" th:href="@{/tong-quan}">Khám phá tổng quan</a>
-        <a class="btn btn-ghost" th:href="@{/lich-su}">Lịch sử</a>
-      </div>
-      <img class="hero-logo" th:src="@{/img/logo.svg}" alt="Logo Hải Dương – Xứ Đông" width="260" height="260"/>
+    <div class="hero-bg" aria-hidden="true">
+        <img th:src="@{/img/anh/site-con-son.jpg}" alt=""/>
+        <img th:src="@{/img/anh/site-den-chu-van-an.jpg}" alt=""/>
+        <img th:src="@{/img/anh/site-chua-thanh-mai.jpg}" alt=""/>
     </div>
+    <div class="container hero-content">
+        <p class="eyebrow">Đồng bằng sông Hồng · Xứ Đông</p>
+        <h1>Hải Dương</h1>
+        <p class="lead">Vùng đất văn hiến – quê hương của Côn Sơn – Kiếp Bạc, vải thiều Thanh Hà và bánh đậu xanh nổi tiếng.</p>
+        <form class="hero-search" method="get" th:action="@{/tim-kiem}" role="search">
+            <input type="search" name="q" placeholder="Tìm huyện, xã, di tích, đặc sản, trường học..." aria-label="Tìm kiếm trên trang"/>
+            <button class="btn" type="submit">Tìm kiếm</button>
+        </form>
+        <div class="hero-actions">
+            <a class="btn" th:href="@{/tong-quan}">Khám phá →</a>
+            <a class="btn btn-ghost" th:href="@{/du-lich}">Điểm du lịch</a>
+        </div>
+    </div>
+    <p class="hero-credit">Ảnh: Côn Sơn (Chitto, CC BY-SA 3.0), đền Chu Văn An (Hoangkid, CC BY 3.0), chùa Thanh Mai (Đặng Thái Hoàng, CC BY-SA 3.0) – Wikimedia Commons</p>
 </section>
 
 <main>
+    <!-- Dải số liệu nổi bật, đè lên mép dưới ảnh lớn -->
+    <div class="container">
+        <div class="stats stats-strip">
+            <div class="stat" th:each="f, it : ${facts}" th:if="${it.index < 4}">
+                <div class="stat-value" th:text="${f.value}">0</div>
+                <div class="stat-label" th:text="${f.label}">Nhãn</div>
+            </div>
+        </div>
+    </div>
+
     <section class="section">
         <div class="container">
-            <h2>Số liệu nổi bật</h2>
-            <div class="stats">
-                <div class="stat" th:each="f, it : ${facts}" th:if="${it.index < 4}">
-                    <div class="stat-value" th:text="${f.value}">0</div>
-                    <div class="stat-label" th:text="${f.label}">Nhãn</div>
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Bắt đầu từ đâu?</p>
+                    <h2>Khám phá theo chủ đề</h2>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Video bài hát (chỉ hiện khi đã cấu hình app.video.url trong music.properties) -->
-    <section class="section video-section" th:if="${video}">
-        <div class="container narrow">
-            <h2>Nghe bài hát về Hải Dương</h2>
-            <p class="muted" th:text="${video.title}">Tên bài hát</p>
-            <div class="video-frame">
-                <div id="yt-player" th:attr="data-video-id=${video.youtubeId()},data-title=${video.title}"></div>
+            <div class="topics">
+                <a class="topic" th:href="@{/lich-su}"><span class="topic-icon" aria-hidden="true">📜</span><b>Lịch sử</b><small>Từ trấn Hải Dương đến nay</small></a>
+                <a class="topic" th:href="@{/du-lich}"><span class="topic-icon" aria-hidden="true">🏯</span><b>Du lịch, di tích</b><small>Côn Sơn, Kiếp Bạc, Chu Đậu…</small></a>
+                <a class="topic" th:href="@{/dac-san}"><span class="topic-icon" aria-hidden="true">🍒</span><b>Đặc sản</b><small>Vải thiều, bánh đậu xanh…</small></a>
+                <a class="topic" th:href="@{/le-hoi}"><span class="topic-icon" aria-hidden="true">🏮</span><b>Lễ hội</b><small>Lịch lễ hội trong năm</small></a>
+                <a class="topic" th:href="@{/truong-hoc}"><span class="topic-icon" aria-hidden="true">🎓</span><b>Trường học</b><small>Tra cứu THPT, THCS, tiểu học</small></a>
+                <a class="topic" th:href="@{/sap-nhap}"><span class="topic-icon" aria-hidden="true">🗺️</span><b>Xã, phường mới</b><small>Sau sáp nhập 01/7/2025</small></a>
             </div>
-            <noscript>
-                <p><a th:href="'https://www.youtube.com/watch?v=' + ${video.youtubeId()}" target="_blank" rel="noopener">Xem video trên YouTube</a></p>
-            </noscript>
         </div>
-        <script th:src="@{/js/video.js}" defer></script>
     </section>
 
     <section class="section alt">
         <div class="container">
             <div class="section-head">
-                <h2>12 đơn vị hành chính</h2>
-                <a th:href="@{/huyen}">Xem tất cả →</a>
+                <div>
+                    <p class="kicker">Đi đâu, xem gì</p>
+                    <h2>Điểm đến tiêu biểu</h2>
+                </div>
+                <a class="see-all" th:href="@{/du-lich}">Xem tất cả →</a>
             </div>
-            <div class="chips">
-                <a class="chip" th:each="dt : ${districts}" th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.fullName}">Huyện</a>
+            <div class="cards">
+                <a class="card link" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                    <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                    <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
+                    <p class="tag" th:text="${s.category}">Loại</p>
+                    <h3 th:text="${s.name}">Tên</h3>
+                    <p class="muted small" th:text="${s.location}">Nơi</p>
+                    <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
+                </a>
             </div>
         </div>
     </section>
@@ -60,8 +83,11 @@
     <section class="section">
         <div class="container">
             <div class="section-head">
-                <h2>Đặc sản</h2>
-                <a th:href="@{/dac-san}">Xem tất cả →</a>
+                <div>
+                    <p class="kicker">Ăn gì, mua gì</p>
+                    <h2>Đặc sản</h2>
+                </div>
+                <a class="see-all" th:href="@{/dac-san}">Xem tất cả →</a>
             </div>
             <div class="cards">
                 <a class="card link" th:each="s : ${specialties}" th:href="@{/dac-san/{id}(id=${s.id})}">
@@ -74,28 +100,46 @@
         </div>
     </section>
 
-    <section class="section alt">
+    <!-- Video bài hát (chỉ hiện khi đã cấu hình app.video.url trong music.properties) -->
+    <section class="section alt video-section" th:if="${video}">
+        <div class="container narrow">
+            <p class="kicker">Âm nhạc</p>
+            <h2>Nghe bài hát về Hải Dương</h2>
+            <p class="muted" th:text="${video.title}">Tên bài hát</p>
+            <div class="video-frame">
+                <div id="yt-player" th:attr="data-video-id=${video.youtubeId()},data-title=${video.title}"></div>
+            </div>
+            <noscript>
+                <p><a th:href="'https://www.youtube.com/watch?v=' + ${video.youtubeId()}" target="_blank" rel="noopener">Xem video trên YouTube</a></p>
+            </noscript>
+        </div>
+        <script th:src="@{/js/video.js}" defer></script>
+    </section>
+
+    <section class="section" th:classappend="${video} ? '' : 'alt'">
         <div class="container">
             <div class="section-head">
-                <h2>Điểm đến tiêu biểu</h2>
-                <a th:href="@{/du-lich}">Xem tất cả →</a>
+                <div>
+                    <p class="kicker">Hành chính</p>
+                    <h2>12 đơn vị hành chính</h2>
+                </div>
+                <a class="see-all" th:href="@{/huyen}">Xem tất cả →</a>
             </div>
-            <div class="cards">
-                <a class="card link" th:each="s : ${sites}" th:href="@{/du-lich/{id}(id=${s.id})}">
-                    <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
-                    <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏯</div>
-                    <p class="tag" th:text="${s.category}">Loại</p>
-                    <h3 th:text="${s.name}">Tên</h3>
-                    <p class="muted" th:text="${s.location}">Nơi</p>
-                    <p th:text="${#strings.abbreviate(s.description, 140)}">Mô tả</p>
-                </a>
+            <div class="chips">
+                <a class="chip" th:each="dt : ${districts}" th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.fullName}">Huyện</a>
             </div>
         </div>
     </section>
 
-    <section class="section">
+    <section class="section" th:classappend="${video} ? 'alt' : ''">
         <div class="container">
-            <h2>Trường học</h2>
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Giáo dục</p>
+                    <h2>Trường học</h2>
+                </div>
+                <a class="see-all" th:href="@{/truong-hoc}">Tra cứu →</a>
+            </div>
             <div class="stats">
                 <a class="stat link" th:href="@{/truong-hoc(level='THPT')}">
                     <div class="stat-value" th:text="${thptCount}">0</div><div class="stat-label">Trường THPT</div></a>

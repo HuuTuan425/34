@@ -31,7 +31,7 @@ public class HomeController {
         model.addAttribute("facts", provinceService.getFacts());
         model.addAttribute("districts", districtService.findAll());
         model.addAttribute("specialties", cultureService.getSpecialties().stream().limit(4).toList());
-        model.addAttribute("sites", cultureService.getTouristSites().stream().limit(3).toList());
+        model.addAttribute("sites", cultureService.getTouristSites().stream().limit(4).toList());
         model.addAttribute("thptCount", schoolService.countByLevel(SchoolLevel.THPT));
         model.addAttribute("thcsCount", schoolService.countByLevel(SchoolLevel.THCS));
         model.addAttribute("thCount", schoolService.countByLevel(SchoolLevel.TIEU_HOC));
