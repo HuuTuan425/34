@@ -55,11 +55,22 @@
             <a th:href="@{/truong-hoc}" th:classappend="${active == 'truong-hoc'} ? 'active'">Trường học</a>
             <a th:href="@{/nhan-vat}" th:classappend="${active == 'nhan-vat'} ? 'active'">Nhân vật</a>
         </nav>
-        <!-- Chuyển ngôn ngữ: luôn hiện (kể cả trên điện thoại, ngoài menu ☰) -->
-        <a class="lang-switch" th:if="${lang == 'en'}" th:href="@{/}" lang="vi" hreflang="vi"
-           title="Xem bằng tiếng Việt" aria-label="Chuyển sang tiếng Việt">VI</a>
-        <a class="lang-switch" th:unless="${lang == 'en'}" th:href="@{/en}" lang="en" hreflang="en"
-           title="English version" aria-label="Switch to English">EN</a>
+        <!-- Nhóm bên phải: tìm kiếm + chuyển ngôn ngữ (luôn hiện, kể cả trên điện thoại) -->
+        <div class="nav-actions">
+            <a class="icon-btn search-toggle" th:href="@{/tim-kiem}" aria-label="Tìm kiếm" title="Tìm kiếm" aria-controls="search-pop" aria-expanded="false">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </a>
+            <a class="lang-switch" th:if="${lang == 'en'}" th:href="@{/}" lang="vi" hreflang="vi"
+               title="Xem bằng tiếng Việt" aria-label="Chuyển sang tiếng Việt">VI</a>
+            <a class="lang-switch" th:unless="${lang == 'en'}" th:href="@{/en}" lang="en" hreflang="en"
+               title="English version" aria-label="Switch to English">EN</a>
+        </div>
+    </div>
+    <div class="search-pop" id="search-pop" hidden>
+        <form class="container search-pop-form" method="get" th:action="@{/tim-kiem}" role="search">
+            <input type="search" name="q" placeholder="Tìm huyện, xã, trường học, di tích, đặc sản..." aria-label="Tìm kiếm trên trang" th:value="${searchQuery}"/>
+            <button class="btn" type="submit">Tìm</button>
+        </form>
     </div>
 </header>
 
