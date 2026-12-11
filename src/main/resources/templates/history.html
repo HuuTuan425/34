@@ -5,17 +5,40 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
-    <div class="container narrow">
+    <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Lịch sử</span></th:block></nav>
         <h1 class="page-title">Lịch sử tỉnh Hải Dương</h1>
-        <ol class="timeline">
-            <li th:each="e : ${events}">
-                <span class="period" th:text="${e.period}">Năm</span>
-                <h3 th:text="${e.title}">Tiêu đề</h3>
-                <p th:text="${e.content}">Nội dung</p>
-            </li>
-        </ol>
-        <p>Xem thêm <a th:href="@{/huyen}">lịch sử từng huyện, thị xã, thành phố →</a></p>
+        <p class="section-intro">Từ bộ Dương Tuyền thời Hùng Vương, trấn Hải Dương – “xứ Đông” của kinh thành Thăng Long,
+            đến khi hợp nhất vào thành phố Hải Phòng ngày 01/7/2025.</p>
+
+        <div class="with-aside">
+            <ol class="timeline">
+                <li th:each="e, it : ${events}" th:id="'moc-' + ${it.count}">
+                    <span class="period" th:text="${e.period}">Năm</span>
+                    <h3 th:text="${e.title}">Tiêu đề</h3>
+                    <p th:text="${e.content}">Nội dung</p>
+                </li>
+            </ol>
+
+            <aside class="aside">
+                <div class="aside-box toc-box">
+                    <h2 class="aside-title">Các mốc chính</h2>
+                    <ol class="aside-toc">
+                        <li th:each="e, it : ${events}"><a th:href="'#moc-' + ${it.count}">
+                            <small th:text="${e.period}">Năm</small><span th:text="${e.title}">Tiêu đề</span></a></li>
+                    </ol>
+                </div>
+                <div class="aside-box">
+                    <h2 class="aside-title">Tìm hiểu thêm</h2>
+                    <ul class="aside-links">
+                        <li><a th:href="@{/huyen}">Lịch sử từng huyện, thị xã, thành phố →</a></li>
+                        <li><a th:href="@{/nhan-vat}">Nhân vật tiêu biểu →</a></li>
+                        <li><a th:href="@{/du-lich}">Di tích lịch sử →</a></li>
+                        <li><a th:href="@{/sap-nhap}">Xã, phường sau sáp nhập 2025 →</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>

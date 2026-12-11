@@ -5,63 +5,86 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 <div th:replace="~{fragments/layout :: notice}"></div>
 <main class="section">
-    <div class="container narrow">
+    <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><span th:text="${district.fullName}">Tên</span></th:block></nav>
-        <p class="tag" th:text="${district.type}">Loại</p>
-        <h1 class="page-title" th:text="${district.fullName}">Tên</h1>
-        <p class="lead-dark" th:text="${district.summary}">Tóm tắt</p>
-        <p class="muted">Trung tâm hành chính: <strong th:text="${district.center}">...</strong></p>
 
-        <h2>Bản đồ</h2>
-        <div id="district-map" class="map map-district"
-             th:attr="data-geojson=@{/data/huyen/{slug}.geojson(slug=${district.slug})},
-                      data-province=@{/data/hai-duong.geojson},
-                      data-name=${district.fullName},
-                      data-center=${district.center},
-                      data-lat=${mapCenter != null ? mapCenter[0] : ''},
-                      data-lng=${mapCenter != null ? mapCenter[1] : ''}"
-             role="region" th:aria-label="${'Bản đồ ' + district.fullName}"></div>
-        <p class="small muted">Viền đỏ đậm: ranh giới <span th:text="${district.fullName}">huyện</span>;
-            viền mờ: ranh giới tỉnh Hải Dương (trước 1/7/2025). Dữ liệu © OpenStreetMap.</p>
-
-        <h2>Lịch sử</h2>
-        <p th:text="${district.history}">Lịch sử</p>
-
-        <h2>Đơn vị hành chính cấp xã</h2>
-        <p class="muted" th:if="${communeSummary}">
-            Gồm <strong th:text="${communeSummary}">...</strong>
-            <span class="small">(theo danh mục hành chính ngày 01/03/2025, trước sáp nhập)</span>
-        </p>
-        <div class="commune-group" th:each="entry : ${communesByType}">
-            <h3><span th:text="${entry.key}">Xã</span> (<span th:text="${#lists.size(entry.value)}">0</span>)</h3>
-            <div class="chips">
-                <a class="chip" th:each="c : ${entry.value}" th:text="${c.name}" th:href="@{/xa/{x}(x=${c.code})}"
-                   th:title="${c.fullName + ' – mã ĐVHC ' + c.code}">Tên</a>
-            </div>
-        </div>
-        <p class="small"><a th:href="@{/sap-nhap}">Các xã, phường này nay thuộc đơn vị nào của TP Hải Phòng? Xem bảng đối chiếu sau sáp nhập →</a></p>
-
-        <h2>Điểm nổi bật</h2>
-        <div class="chips">
-            <span class="chip" th:each="h : ${#strings.arraySplit(district.highlights, ';')}" th:text="${#strings.trim(h)}">x</span>
-        </div>
-
-        <h2>Trường học trên địa bàn</h2>
-        <div class="grid-3">
+        <!-- Phần đầu: giới thiệu + bản đồ -->
+        <div class="district-head">
             <div>
-                <h3>THPT (<span th:text="${#lists.size(thpt)}">0</span>)</h3>
-                <ul class="list"><li th:each="s : ${thpt}" th:text="${s.name}">x</li></ul>
+                <p class="tag" th:text="${district.type}">Loại</p>
+                <h1 class="page-title" th:text="${district.fullName}">Tên</h1>
+                <p class="lead-dark" th:text="${district.summary}">Tóm tắt</p>
+                <ul class="mini-stats">
+                    <li><b th:text="${district.center}">...</b><span>Trung tâm hành chính</span></li>
+                    <li th:if="${communeSummary}"><b th:text="${communeSummary}">...</b><span>Đơn vị cấp xã (trước sáp nhập)</span></li>
+                    <li><b th:text="${#lists.size(thpt)} + ' THPT · ' + ${#lists.size(thcs)} + ' THCS'">0</b><span>Trường học có dữ liệu</span></li>
+                </ul>
+                <div class="chips">
+                    <span class="chip" th:each="h : ${#strings.arraySplit(district.highlights, ';')}" th:text="${#strings.trim(h)}">x</span>
+                </div>
             </div>
             <div>
-                <h3>THCS (<span th:text="${#lists.size(thcs)}">0</span>)</h3>
-                <ul class="list"><li th:each="s : ${thcs}" th:text="${s.name}">x</li></ul>
-            </div>
-            <div>
-                <h3>Tiểu học (<span th:text="${#lists.size(tieuHoc)}">0</span>)</h3>
-                <ul class="list"><li th:each="s : ${tieuHoc}" th:text="${s.name}">x</li></ul>
+                <div id="district-map" class="map map-district"
+                     th:attr="data-geojson=@{/data/huyen/{slug}.geojson(slug=${district.slug})},
+                              data-province=@{/data/hai-duong.geojson},
+                              data-name=${district.fullName},
+                              data-center=${district.center},
+                              data-lat=${mapCenter != null ? mapCenter[0] : ''},
+                              data-lng=${mapCenter != null ? mapCenter[1] : ''}"
+                     role="region" th:aria-label="${'Bản đồ ' + district.fullName}"></div>
+                <p class="small muted">Viền đỏ đậm: ranh giới <span th:text="${district.fullName}">huyện</span>;
+                    viền mờ: ranh giới tỉnh Hải Dương (trước 1/7/2025). Dữ liệu © OpenStreetMap.</p>
             </div>
         </div>
-        <p><a class="btn" th:href="@{/truong-hoc(huyen=${district.slug})}">Tra cứu trường học</a></p>
+
+        <div class="with-aside">
+            <div>
+                <h2>Lịch sử</h2>
+                <p th:text="${district.history}">Lịch sử</p>
+
+                <h2>Đơn vị hành chính cấp xã</h2>
+                <p class="muted" th:if="${communeSummary}">
+                    Gồm <strong th:text="${communeSummary}">...</strong>
+                    <span class="small">(theo danh mục hành chính ngày 01/03/2025, trước sáp nhập)</span>
+                </p>
+                <div class="commune-group" th:each="entry : ${communesByType}">
+                    <h3><span th:text="${entry.key}">Xã</span> (<span th:text="${#lists.size(entry.value)}">0</span>)</h3>
+                    <div class="chips">
+                        <a class="chip" th:each="c : ${entry.value}" th:text="${c.name}" th:href="@{/xa/{x}(x=${c.code})}"
+                           th:title="${c.fullName + ' – mã ĐVHC ' + c.code}">Tên</a>
+                    </div>
+                </div>
+                <p class="notice-inline small">Các xã, phường này nay thuộc đơn vị nào của TP Hải Phòng?
+                    <a th:href="@{/sap-nhap}">Xem bảng đối chiếu sau sáp nhập →</a></p>
+            </div>
+
+            <aside class="aside">
+                <div class="aside-box">
+                    <h2 class="aside-title">Trường học trên địa bàn</h2>
+                    <details class="school-group" open="open">
+                        <summary>THPT <span class="badge" th:text="${#lists.size(thpt)}">0</span></summary>
+                        <ul class="list"><li th:each="s : ${thpt}" th:text="${s.name}">x</li></ul>
+                    </details>
+                    <details class="school-group">
+                        <summary>THCS <span class="badge" th:text="${#lists.size(thcs)}">0</span></summary>
+                        <ul class="list"><li th:each="s : ${thcs}" th:text="${s.name}">x</li></ul>
+                    </details>
+                    <details class="school-group" th:unless="${#lists.isEmpty(tieuHoc)}">
+                        <summary>Tiểu học <span class="badge" th:text="${#lists.size(tieuHoc)}">0</span></summary>
+                        <ul class="list"><li th:each="s : ${tieuHoc}" th:text="${s.name}">x</li></ul>
+                    </details>
+                    <a class="btn btn-block" th:href="@{/truong-hoc(huyen=${district.slug})}">Tra cứu trường học</a>
+                </div>
+                <div class="aside-box">
+                    <h2 class="aside-title">Xem thêm</h2>
+                    <ul class="aside-links">
+                        <li><a th:href="@{/huyen}">Tất cả 12 huyện, thị, thành →</a></li>
+                        <li><a th:href="@{/du-lich}">Di tích, điểm du lịch →</a></li>
+                        <li><a th:href="@{/dac-san}">Đặc sản các vùng →</a></li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
