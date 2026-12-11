@@ -988,3 +988,6 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
 .festival-district { position: static; display: inline-block; margin: 0 0 10px; text-decoration: none; }
 @media (max-width: 860px) { .month-cal { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 420px) { .month-cal { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Trang tiếng Anh ---------- */
+.en-nav { margin: 6px 0 22px; }

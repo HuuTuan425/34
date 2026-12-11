@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Districts of Hải Dương')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section english-page">
+    <div class="container">
+        <p class="lang-bar"><a th:href="@{${viUrl}}" lang="vi">← Xem bằng tiếng Việt</a> <span aria-current="page">· English</span></p>
+        <nav th:replace="~{fragments/layout :: en-nav('districts')}"></nav>
+        <h1 class="page-title">Cities, town and districts</h1>
+        <p class="lead">Before the 2025 merger, Hải Dương province had 12 district-level units: 2 cities, 1 town and 9 rural districts.
+            Each has its own history, festivals, craft villages and famous people.</p>
+        <div class="cards">
+            <a class="card link" th:each="c : ${districts}" th:href="@{/en/districts/{s}(s=${c.en().slug()})}">
+                <p class="tag" th:text="${c.en().type()}">Type</p>
+                <h3 th:text="${c.en().name()}">Name</h3>
+                <p class="muted small" lang="vi" th:text="${c.viName()}">Tên</p>
+                <p th:text="${c.en().summary()}">Summary</p>
+                <span class="more">History &amp; culture →</span>
+            </a>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

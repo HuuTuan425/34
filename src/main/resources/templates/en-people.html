@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notable people of Hải Dương')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section english-page">
+    <div class="container">
+        <p class="lang-bar"><a th:href="@{${viUrl}}" lang="vi">← Xem bằng tiếng Việt</a> <span aria-current="page">· English</span></p>
+        <nav th:replace="~{fragments/layout :: en-nav('people')}"></nav>
+        <h1 class="page-title">Notable people</h1>
+        <p class="lead">Generals, scholars, teachers and physicians from the Eastern Land – in chronological order.</p>
+        <div class="people-grid">
+            <a class="person-card" th:each="c : ${people}" th:href="@{${c.viUrl()}}">
+                <div class="person-photo">
+                    <img th:if="${c.imageUrl()}" th:src="@{${c.imageUrl()}}" th:alt="${c.en().name()}" loading="lazy"/>
+                    <span class="person-initial" th:unless="${c.imageUrl()}" th:text="${#strings.substring(c.en().name(), 0, 1)}" aria-hidden="true">A</span>
+                    <span class="person-years" th:text="${c.en().years()}">years</span>
+                </div>
+                <div class="person-body">
+                    <p class="tag" th:text="${c.en().title()}">Title</p>
+                    <h3 th:text="${c.en().name()}">Name</h3>
+                    <p class="person-home">📍 <span th:text="${c.en().hometown()}">home</span></p>
+                    <p class="person-bio" th:text="${c.en().bio()}">Bio</p>
+                    <span class="more" lang="vi">Chi tiết (tiếng Việt) →</span>
+                </div>
+            </a>
+        </div>
+        <p class="muted small">Photos: Wikimedia Commons and other free sources; credits are shown on each Vietnamese detail page.</p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

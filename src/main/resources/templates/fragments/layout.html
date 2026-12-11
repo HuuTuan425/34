@@ -63,9 +63,9 @@
             <a class="icon-btn search-toggle" th:href="@{/tim-kiem}" aria-label="Tìm kiếm" title="Tìm kiếm" aria-controls="search-pop" aria-expanded="false">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </a>
-            <a class="lang-switch" th:if="${lang == 'en'}" th:href="@{/}" lang="vi" hreflang="vi"
+            <a class="lang-switch" th:if="${lang == 'en'}" th:href="@{${viUrl ?: '/'}}" lang="vi" hreflang="vi"
                title="Xem bằng tiếng Việt" aria-label="Chuyển sang tiếng Việt">VI</a>
-            <a class="lang-switch" th:unless="${lang == 'en'}" th:href="@{/en}" lang="en" hreflang="en"
+            <a class="lang-switch" th:unless="${lang == 'en'}" th:href="@{${enUrl ?: '/en'}}" lang="en" hreflang="en"
                title="English version" aria-label="Switch to English">EN</a>
         </div>
     </div>
@@ -79,6 +79,14 @@
 
 
 <!-- Thanh "Trang chủ › ... ›": truyền các liên kết qua tham số crumbs -->
+<!-- Thanh điều hướng cho các trang tiếng Anh -->
+<nav th:fragment="en-nav(current)" class="chip-filter en-nav" aria-label="English pages">
+    <a th:classappend="${current == 'guide'} ? 'active'" th:href="@{/en}">Travel guide</a>
+    <a th:classappend="${current == 'districts'} ? 'active'" th:href="@{/en/districts}">Districts</a>
+    <a th:classappend="${current == 'people'} ? 'active'" th:href="@{/en/people}">Notable people</a>
+    <a th:classappend="${current == 'history'} ? 'active'" th:href="@{/en/history}">History</a>
+</nav>
+
 <nav th:fragment="breadcrumb(crumbs)" class="breadcrumb" aria-label="Đường dẫn">
     <a th:href="@{/}">Trang chủ</a><th:block th:replace="${crumbs}"></th:block>
 </nav>

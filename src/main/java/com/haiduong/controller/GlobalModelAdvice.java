@@ -96,6 +96,26 @@ public class GlobalModelAdvice {
         return s != null ? s.image() : null;
     }
 
+    /** Trang tiếng Anh tương ứng với trang đang xem (nút EN trên thanh menu). */
+    @ModelAttribute("enUrl")
+    public String enUrl(jakarta.servlet.http.HttpServletRequest request) {
+        String path = currentPath(request);
+        if (path.equals("/huyen")) {
+            return "/en/districts";
+        }
+        if (path.startsWith("/huyen/")) {
+            String slug = path.substring("/huyen/".length());
+            return EnglishContent.district(slug).isPresent() ? "/en/districts/" + slug : "/en/districts";
+        }
+        if (path.equals("/nhan-vat") || path.startsWith("/nhan-vat/")) {
+            return "/en/people";
+        }
+        if (path.equals("/lich-su")) {
+            return "/en/history";
+        }
+        return "/en";
+    }
+
     @ModelAttribute("music")
     public MusicProperties music() {
         return musicAvailable ? music : null;

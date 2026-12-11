@@ -187,4 +187,21 @@ class NewFeaturesTest {
                 .andExpect(content().string(containsString("Lễ hội truyền thống đình Trịnh Xuyên")))
                 .andExpect(content().string(org.hamcrest.Matchers.not(containsString("Lễ hội chùa Thanh Mai"))));
     }
+
+    @Test
+    void englishPagesForDistrictsPeopleAndHistory() throws Exception {
+        mvc.perform(get("/en/districts")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chí Linh City")))
+                .andExpect(content().string(containsString("href=\"/en/districts/nam-sach\"")));
+        mvc.perform(get("/en/districts/nam-sach")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Chu Đậu ceramics")))
+                .andExpect(content().string(containsString("href=\"/huyen/nam-sach\"")));
+        mvc.perform(get("/en/districts/khong-co")).andExpect(status().isNotFound());
+        mvc.perform(get("/en/people")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Teacher of all ages")));
+        mvc.perform(get("/en/history")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("The name Hải Dương appears")));
+        // Nút EN trên trang huyện tiếng Việt dẫn tới đúng trang tiếng Anh
+        mvc.perform(get("/huyen/nam-sach")).andExpect(content().string(containsString("href=\"/en/districts/nam-sach\"")));
+    }
 }

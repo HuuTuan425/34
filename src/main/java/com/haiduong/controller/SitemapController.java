@@ -32,7 +32,9 @@ public class SitemapController {
         List<String> paths = new ArrayList<>(List.of("/", "/tong-quan", "/dia-ly", "/lich-su", "/huyen",
                 "/dac-san", "/du-lich", "/nhan-vat", "/truong-hoc",
                 "/truong-hoc?level=THCS", "/truong-hoc?level=TIEU_HOC",
-                "/le-hoi", "/thu-vien-anh", "/sap-nhap", "/gop-y", "/en"));
+                "/le-hoi", "/thu-vien-anh", "/sap-nhap", "/gop-y", "/en",
+                "/en/districts", "/en/people", "/en/history"));
+        EnglishContent.DISTRICTS.forEach(d -> paths.add("/en/districts/" + d.slug()));
         communeRepository.findAll().forEach(c -> paths.add("/xa/" + c.getCode()));
         districtRepository.findAllByOrderBySortOrderAsc().forEach(d -> paths.add("/huyen/" + d.getSlug()));
         cultureService.getSpecialties().forEach(s -> paths.add("/dac-san/" + s.getId()));

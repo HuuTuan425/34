@@ -79,9 +79,11 @@ public class EnglishController {
     }
 
     private final CultureService cultureService;
+    private final com.haiduong.repository.DistrictRepository districtRepository;
 
-    public EnglishController(CultureService cultureService) {
+    public EnglishController(CultureService cultureService, com.haiduong.repository.DistrictRepository districtRepository) {
         this.cultureService = cultureService;
+        this.districtRepository = districtRepository;
     }
 
     @GetMapping("/en")
@@ -115,5 +117,62 @@ public class EnglishController {
         model.addAttribute("pageDescription",
                 "Visit Hải Dương, Vietnam: Côn Sơn – Kiếp Bạc, temples, craft villages, festivals and local food. A travel guide in English.");
         return "en";
+    }
+
+    /** Huyện kèm số liệu từ CSDL (trung tâm, ảnh chia sẻ). */
+    public record DistrictCard(EnglishContent.DistrictEn en, String viName) {}
+
+    /** Nhân vật kèm ảnh từ CSDL. */
+    public record PersonCard(EnglishContent.PersonEn en, String imageUrl, String imageCredit, String viUrl) {}
+
+    @GetMapping("/en/districts")
+    public String districts(Model model) {
+        Map<String, com.haiduong.model.District> bySlug = districtRepository.findAll().stream()
+                .collect(Collectors.toMap(com.haiduong.model.District::getSlug, Function.identity()));
+        model.addAttribute("lang", "en");
+        model.addAttribute("viUrl", "/huyen");
+        model.addAttribute("districts", EnglishContent.DISTRICTS.stream()
+                .map(d -> new DistrictCard(d, bySlug.containsKey(d.slug()) ? bySlug.get(d.slug()).getFullName() : ""))
+                .toList());
+        model.addAttribute("pageDescription",
+                "The 12 cities, town and districts of former Hải Dương province: history, culture, festivals and craft villages.");
+        return "en-districts";
+    }
+
+    @GetMapping("/en/districts/{slug}")
+    public String district(@org.springframework.web.bind.annotation.PathVariable String slug, Model model) {
+        EnglishContent.DistrictEn d = EnglishContent.district(slug)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND));
+        model.addAttribute("lang", "en");
+        model.addAttribute("viUrl", "/huyen/" + slug);
+        model.addAttribute("d", d);
+        model.addAttribute("others", EnglishContent.DISTRICTS.stream().filter(x -> !x.slug().equals(slug)).toList());
+        model.addAttribute("pageDescription", d.summary());
+        return "en-district";
+    }
+
+    @GetMapping("/en/people")
+    public String people(Model model) {
+        Map<String, com.haiduong.model.Person> byName = cultureService.getPeople().stream()
+                .collect(Collectors.toMap(com.haiduong.model.Person::getName, Function.identity(), (a, b) -> a));
+        model.addAttribute("lang", "en");
+        model.addAttribute("viUrl", "/nhan-vat");
+        model.addAttribute("people", EnglishContent.PEOPLE.stream().map(p -> {
+            com.haiduong.model.Person x = byName.get(p.viName());
+            return new PersonCard(p, x != null ? x.getImageUrl() : null, x != null ? x.getImageCredit() : null,
+                    x != null ? "/nhan-vat/" + x.getId() : "/nhan-vat");
+        }).toList());
+        model.addAttribute("pageDescription",
+                "Notable people of Hải Dương: Trần Hưng Đạo, Chu Văn An, Nguyễn Trãi, Mạc Đĩnh Chi, Tuệ Tĩnh and more.");
+        return "en-people";
+    }
+
+    @GetMapping("/en/history")
+    public String history(Model model) {
+        model.addAttribute("lang", "en");
+        model.addAttribute("viUrl", "/lich-su");
+        model.addAttribute("events", EnglishContent.HISTORY);
+        model.addAttribute("pageDescription", "A short history of Hải Dương – the Eastern Land – from the Hùng kings to 2025.");
+        return "en-history";
     }
 }

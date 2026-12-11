@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${d.name()})}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section english-page">
+    <div class="container">
+        <p class="lang-bar"><a th:href="@{${viUrl}}" lang="vi">← Xem bằng tiếng Việt</a> <span aria-current="page">· English</span></p>
+        <nav th:replace="~{fragments/layout :: en-nav('districts')}"></nav>
+        <p class="tag" th:text="${d.type()}">Type</p>
+        <h1 class="page-title" th:text="${d.name()}">Name</h1>
+        <p class="lead" th:text="${d.summary()}">Summary</p>
+
+        <h2>History and culture</h2>
+        <p th:text="${d.history()}">History</p>
+        <div class="culture-list">
+            <article class="culture-item" th:each="c : ${d.culture()}">
+                <h3 th:text="${c.title()}">Title</h3>
+                <p th:text="${c.body()}">Body</p>
+            </article>
+        </div>
+        <p class="small muted">Translated from the Vietnamese page, which also lists communes, schools and a map:
+            <a th:href="@{${viUrl}}" lang="vi">Xem bản tiếng Việt →</a></p>
+
+        <h2>Other districts</h2>
+        <p class="chips">
+            <a class="chip" th:each="o : ${others}" th:href="@{/en/districts/{s}(s=${o.slug()})}" th:text="${o.name()}">Name</a>
+        </p>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

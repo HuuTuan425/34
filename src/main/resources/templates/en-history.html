@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('History of Hải Dương')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main class="section english-page">
+    <div class="container">
+        <p class="lang-bar"><a th:href="@{${viUrl}}" lang="vi">← Xem bằng tiếng Việt</a> <span aria-current="page">· English</span></p>
+        <nav th:replace="~{fragments/layout :: en-nav('history')}"></nav>
+        <h1 class="page-title">A short history</h1>
+        <p class="lead">Key moments in the history of Hải Dương – the Eastern Land (Xứ Đông) – one of the four historic regions around the old capital Thăng Long.</p>
+        <ol class="timeline">
+            <li th:each="e : ${events}">
+                <span class="period" th:text="${e.period()}">Period</span>
+                <h3 th:text="${e.title()}">Title</h3>
+                <p th:text="${e.text()}">Text</p>
+            </li>
+        </ol>
+    </div>
+</main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
