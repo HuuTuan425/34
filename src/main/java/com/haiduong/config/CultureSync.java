@@ -83,6 +83,9 @@ public class CultureSync {
             if (img != null && s.getImageUrl() == null) {
                 s.setImageUrl(img.url());
                 s.setImageCredit(img.credit());
+            } else if (img != null && img.url().equals(s.getImageUrl()) && s.getImageCredit() == null) {
+                // Ảnh đã gán từ bản cũ nhưng thiếu ghi nguồn → bổ sung
+                s.setImageCredit(img.credit());
             }
             double[] c = SITE_COORDS.get(s.getName());
             if (c != null && s.getLat() == null && s.getLng() == null) {
@@ -99,12 +102,18 @@ public class CultureSync {
             if (img != null && s.getImageUrl() == null) {
                 s.setImageUrl(img.url());
                 s.setImageCredit(img.credit());
+            } else if (img != null && img.url().equals(s.getImageUrl()) && s.getImageCredit() == null) {
+                // Ảnh đã gán từ bản cũ nhưng thiếu ghi nguồn → bổ sung
+                s.setImageCredit(img.credit());
             }
         }
         for (var p : personRepo.findAll()) {
             Img img = PERSON_IMAGES.get(p.getName());
             if (img != null && p.getImageUrl() == null) {
                 p.setImageUrl(img.url());
+                p.setImageCredit(img.credit());
+            } else if (img != null && img.url().equals(p.getImageUrl()) && p.getImageCredit() == null) {
+                // Ảnh đã gán từ bản cũ nhưng thiếu ghi nguồn → bổ sung
                 p.setImageCredit(img.credit());
             }
         }
