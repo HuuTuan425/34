@@ -168,10 +168,6 @@ h3 { font-weight: 700; }
 .hero-search input:focus { outline: none; }
 .hero-search .btn { box-shadow: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.hero-credit {
-    position: absolute; top: 8px; right: 14px; margin: 0; font-size: .68rem; color: rgba(255, 255, 255, .6);
-    max-width: 60%; text-align: right; line-height: 1.4;
-}
 
 /* Dải số liệu đè lên mép dưới ảnh lớn */
 .stats-strip {
@@ -807,15 +803,14 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
     .hero-bg { grid-template-columns: 1fr; }
     .hero-bg img:nth-child(1) { display: none; }
     .hero::before { background: linear-gradient(180deg, rgba(22, 9, 6, .55) 0%, rgba(22, 9, 6, .8) 100%); }
-    .hero-content { padding: 48px 0 132px; }
+    .hero-content { padding: 48px 0 104px; }
     .hero h1 { font-size: 3rem; }
     .eyebrow { font-size: .72rem; letter-spacing: 2px; }
     .hero .lead { font-size: 1.02rem; margin: 12px 0 20px; }
     .hero-search { padding: 5px; }
     .hero-search input { padding: 8px 12px; font-size: 16px; }
     .hero-search .btn { padding: 10px 16px; }
-    .hero-credit { top: auto; bottom: 70px; left: 14px; right: 14px; max-width: none; text-align: left; font-size: .6rem; }
-    .stats-strip { margin-top: -60px !important; border-radius: 18px; }
+        .stats-strip { margin-top: -60px !important; border-radius: 18px; }
     .stats-strip .stat { padding: 16px 14px; }
     .stats-strip .stat-value { font-size: 1.12rem; }
 
