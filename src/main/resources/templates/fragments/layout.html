@@ -81,23 +81,46 @@
 </div>
 
 <footer th:fragment="footer" class="footer">
-    <div class="container footer-grid">
-        <div>
-            <div class="brand"><img class="logo" th:src="@{/img/logo.svg}" alt="" width="40" height="40"/>Hải Dương<span>Xứ Đông</span></div>
-            <p>Website giới thiệu vùng đất, con người và văn hóa Hải Dương.</p>
+    <div class="container footer-main">
+        <div class="footer-about">
+            <a class="brand" th:href="@{/}"><img class="logo" th:src="@{/img/logo.svg}" alt="" width="44" height="44"/>Hải Dương<span>Xứ Đông</span></a>
+            <p>Website giới thiệu vùng đất, con người và văn hóa Hải Dương – xứ Đông văn hiến của đồng bằng sông Hồng.</p>
+            <a class="footer-cta" th:href="@{/gop-y(trang=${currentPath})}">✉ Góp ý, báo sai sót</a>
         </div>
-        <div>
-            <p class="muted small">Dữ liệu tổng hợp mang tính tham khảo. Vui lòng đối chiếu với nguồn chính thức
-                (Cổng thông tin điện tử, Cục Thống kê, Sở/Phòng GD&amp;ĐT).</p>
-            <p class="footer-links small">
-                <a class="footer-link" th:href="@{/le-hoi}">Lễ hội</a>
-                <a class="footer-link" th:href="@{/thu-vien-anh}">Thư viện ảnh</a>
-                <a class="footer-link" th:href="@{/sap-nhap}">Xã, phường sau sáp nhập</a>
-                <a class="footer-link" th:href="@{/gop-y(trang=${currentPath})}">Góp ý, báo sai sót</a>
-                <a class="footer-link" th:href="@{/en}" lang="en">English</a>
-            </p>
-            <p class="small" th:unless="${isAdmin}"><a class="footer-link" th:href="@{/dang-nhap}">Quản trị</a></p>
-        </div>
+        <nav class="footer-col" aria-label="Khám phá">
+            <h3>Khám phá</h3>
+            <ul>
+                <li><a th:href="@{/tong-quan}">Tổng quan</a></li>
+                <li><a th:href="@{/dia-ly}">Địa lý</a></li>
+                <li><a th:href="@{/lich-su}">Lịch sử</a></li>
+                <li><a th:href="@{/huyen}">Huyện, thị, thành</a></li>
+                <li><a th:href="@{/nhan-vat}">Nhân vật tiêu biểu</a></li>
+            </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Văn hóa và du lịch">
+            <h3>Văn hóa &amp; du lịch</h3>
+            <ul>
+                <li><a th:href="@{/du-lich}">Du lịch, di tích</a></li>
+                <li><a th:href="@{/dac-san}">Đặc sản</a></li>
+                <li><a th:href="@{/le-hoi}">Lễ hội</a></li>
+                <li><a th:href="@{/thu-vien-anh}">Thư viện ảnh</a></li>
+            </ul>
+        </nav>
+        <nav class="footer-col" aria-label="Tra cứu">
+            <h3>Tra cứu</h3>
+            <ul>
+                <li><a th:href="@{/truong-hoc}">Trường học</a></li>
+                <li><a th:href="@{/sap-nhap}">Xã, phường sau sáp nhập</a></li>
+                <li><a th:href="@{/tim-kiem}">Tìm kiếm</a></li>
+                <li><a th:href="@{/en}" lang="en">English</a></li>
+                <li th:unless="${isAdmin}"><a th:href="@{/dang-nhap}">Quản trị</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+        <p>© <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Hải Dương – Xứ Đông.
+            Dữ liệu tổng hợp mang tính tham khảo, vui lòng đối chiếu nguồn chính thức.</p>
+        <p>Bản đồ © OpenStreetMap · Ảnh: Wikimedia Commons</p>
     </div>
 
     <!-- Nhạc nền: chỉ hiện khi đã cấu hình file nhạc (app.music.src) -->
