@@ -500,6 +500,57 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
     .person-years { left: 8px; bottom: 8px; font-size: .68rem; padding: 2px 8px; }
 }
 
+/* ---------- Đặc sản ---------- */
+.food-feature {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin: 10px 0 28px; color: var(--ink-2);
+    background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow-lg);
+    transition: transform .2s, box-shadow .2s;
+}
+.food-feature:hover { text-decoration: none; transform: translateY(-3px); }
+.food-feature .food-photo { aspect-ratio: auto; min-height: 340px; }
+.food-feature .food-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; }
+.food-feature h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; }
+.food-feature .btn { align-self: flex-start; margin-top: 10px; }
+
+.food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+.food-card {
+    display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); color: var(--ink-2); transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.food-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: rgba(179, 38, 30, .25); text-decoration: none; }
+.food-card:hover h3 { color: var(--red); }
+.food-photo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: linear-gradient(135deg, #fdeeec, #fff3d6); }
+.food-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.food-card:hover .food-photo img, .food-feature:hover .food-photo img { transform: scale(1.05); }
+.food-icon { position: absolute; inset: 0; display: grid; place-items: center; font-size: 4rem; }
+.food-body { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; }
+.food-body h3 { font-size: 1.12rem; margin: 0 0 6px; transition: color .15s; }
+.food-origin { margin: 0 0 6px; font-size: .78rem; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: .5px; }
+.food-desc { margin: 0 0 12px; font-size: .93rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.food-body .more { margin-top: auto; }
+
+.food-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 44px; align-items: start; margin-bottom: 44px; }
+.food-hero-media { margin: 0; }
+.food-hero-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow-lg); display: block; }
+.food-hero-media figcaption { font-size: .76rem; color: var(--muted); margin-top: 8px; }
+.food-hero-media.no-photo { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; box-shadow: var(--shadow-lg); background: linear-gradient(135deg, #fdeeec, #fff3d6); }
+.food-hero-media.no-photo .food-icon { font-size: 7rem; }
+.food-hero .mini-stats { margin-top: 6px; }
+@media (max-width: 860px) {
+    .food-feature, .food-hero { grid-template-columns: 1fr; gap: 0; }
+    .food-hero { gap: 22px; }
+    .food-feature .food-photo { min-height: 0; aspect-ratio: 16 / 10; }
+    .food-feature .food-body { padding: 22px; }
+}
+@media (max-width: 640px) {
+    .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .food-body { padding: 12px; }
+    .food-body h3 { font-size: .98rem; }
+    .food-desc, .food-body .more { display: none; }
+    .food-origin { font-size: .66rem; }
+    .food-icon { font-size: 3rem; }
+}
+
 /* ---------- Phân trang ---------- */
 .pagination { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 24px 0 10px; }
 .page-link {

@@ -7,27 +7,45 @@
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/dac-san}">Đặc sản</a><span th:text="${item.name}">Tên</span></th:block></nav>
-        <div class="detail-hero">
-            <figure th:if="${item.imageUrl}">
+        <div class="food-hero">
+            <figure class="food-hero-media" th:if="${item.imageUrl}">
                 <img th:src="@{${item.imageUrl}}" th:alt="${item.name}"/>
                 <figcaption th:if="${item.imageCredit}" th:text="${item.imageCredit}">Nguồn ảnh</figcaption>
             </figure>
-            <div class="placeholder-big" th:unless="${item.imageUrl}" th:text="${item.icon}" aria-hidden="true">🍒</div>
+            <div class="food-hero-media no-photo" th:unless="${item.imageUrl}">
+                <span class="food-icon" th:text="${item.icon}" aria-hidden="true">🍒</span>
+            </div>
             <div>
                 <p class="tag">Đặc sản</p>
                 <h1 class="page-title" th:text="${item.name}">Tên</h1>
-                <ul class="facts"><li th:if="${item.origin}"><b>Nơi sản xuất</b><span th:text="${item.origin}">Huyện</span></li></ul>
+                <ul class="mini-stats" th:if="${item.origin}">
+                    <li><b th:text="${item.origin}">Huyện</b><span>Nơi sản xuất</span></li>
+                </ul>
+                <h2 class="aside-title">Giới thiệu</h2>
                 <p class="detail-body" th:text="${item.description}">Mô tả</p>
-                <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/dac-san/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+                <p class="person-links">
+                    <a th:href="@{/dac-san}">← Tất cả đặc sản</a>
+                    <a th:href="@{/du-lich}">Điểm du lịch →</a>
+                    <a class="btn-link" th:if="${isAdmin}" th:href="@{/admin/dac-san/{id}/sua(id=${item.id})}">✏️ Sửa mục này</a>
+                </p>
             </div>
         </div>
-        <h2>Đặc sản khác</h2>
-        <div class="cards">
-            <a class="card link" th:each="s : ${others}" th:href="@{/dac-san/{id}(id=${s.id})}">
-                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
-                <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
-                <h3 th:text="${s.name}">Tên</h3>
-                <p class="tag" th:text="${s.origin}">Nơi</p>
+
+        <div class="section-head">
+            <h2>Đặc sản khác</h2>
+            <a class="see-all" th:href="@{/dac-san}">Xem tất cả →</a>
+        </div>
+        <div class="food-grid">
+            <a class="food-card" th:each="s : ${others}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                <div class="food-photo">
+                    <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
+                    <span class="food-icon" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</span>
+                </div>
+                <div class="food-body">
+                    <p class="food-origin" th:if="${s.origin}">📍 <span th:text="${s.origin}">Nơi</span></p>
+                    <h3 th:text="${s.name}">Tên</h3>
+                    
+                </div>
             </a>
         </div>
     </div>

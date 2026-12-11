@@ -8,14 +8,36 @@
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Đặc sản</span></th:block></nav>
         <h1 class="page-title">Đặc sản Hải Dương</h1>
-        <div class="cards">
-            <a class="card link" th:each="s : ${specialties}" th:href="@{/dac-san/{id}(id=${s.id})}">
-                <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
-                <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
-                <h3 th:text="${s.name}">Tên</h3>
-                <p class="tag" th:text="${s.origin}">Nơi</p>
-                <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
-                <span class="more">Xem chi tiết →</span>
+        <p class="section-intro">Những sản vật làm nên tên tuổi xứ Đông – từ vải thiều Thanh Hà, bánh đậu xanh, bánh gai Ninh Giang
+            đến chả rươi Tứ Kỳ. Bấm vào từng món để xem nguồn gốc và cách thưởng thức.</p>
+
+        <!-- Món nổi bật: thẻ lớn -->
+        <a class="food-feature" th:with="f=${specialties[0]}" th:if="${!#lists.isEmpty(specialties)}" th:href="@{/dac-san/{id}(id=${f.id})}">
+            <div class="food-photo">
+                <img th:if="${f.imageUrl}" th:src="@{${f.imageUrl}}" th:alt="${f.name}"/>
+                <span class="food-icon" th:unless="${f.imageUrl}" th:text="${f.icon}" aria-hidden="true">🍒</span>
+            </div>
+            <div class="food-body">
+                <p class="kicker">Nổi tiếng nhất</p>
+                <h2 th:text="${f.name}">Tên</h2>
+                <p class="food-origin" th:if="${f.origin}">📍 <span th:text="${f.origin}">Nơi</span></p>
+                <p th:text="${#strings.abbreviate(f.description, 260)}">Mô tả</p>
+                <span class="btn">Tìm hiểu thêm →</span>
+            </div>
+        </a>
+
+        <div class="food-grid">
+            <a class="food-card" th:each="s, it : ${specialties}" th:unless="${it.first}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                <div class="food-photo">
+                    <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
+                    <span class="food-icon" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</span>
+                </div>
+                <div class="food-body">
+                    <p class="food-origin" th:if="${s.origin}">📍 <span th:text="${s.origin}">Nơi</span></p>
+                    <h3 th:text="${s.name}">Tên</h3>
+                    <p class="food-desc" th:text="${s.description}">Mô tả</p>
+                    <span class="more">Xem chi tiết →</span>
+                </div>
             </a>
         </div>
     </div>
