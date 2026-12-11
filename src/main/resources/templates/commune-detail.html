@@ -6,36 +6,111 @@
 <main class="section">
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><a th:href="@{/huyen}">Huyện, thị, thành</a><a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName}">Huyện</a><span th:text="${commune.fullName}">Xã</span></th:block></nav>
-        <p class="tag" th:text="${commune.type}">Xã</p>
-        <h1 class="page-title" th:text="${commune.fullName}">Xã</h1>
-        <ul class="facts">
-            <li><b>Thuộc</b><a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName + ', tỉnh Hải Dương (cũ)'}">Huyện</a></li>
-            <li><b>Mã ĐVHC cũ</b><span th:text="${commune.code}">0</span></li>
-        </ul>
-
-        <section class="merger-box" th:unless="${#lists.isEmpty(links)}">
-            <h2>Sau sáp nhập (từ 01/7/2025)</h2>
-            <div th:each="s : ${siblings}" class="merger-item">
-                <p>
-                    <th:block th:if="${s.partial}">Một phần</th:block><th:block th:unless="${s.partial}">Toàn bộ</th:block>
-                    <span th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</span> nay thuộc
-                    <strong><a th:href="@{'/sap-nhap#dv-' + ${s.unit.code}}" th:text="${s.unit.fullName}">Phường X</a></strong>,
-                    thành phố Hải Phòng<span th:if="${s.unit.areaKm2}"> (diện tích khoảng <span th:text="${#numbers.formatDecimal(s.unit.areaKm2, 1, 'POINT', 2, 'COMMA')}">0</span> km²)</span>.
+        <!-- Phần đầu: số liệu + bản đồ -->
+        <div class="district-head">
+            <div>
+                <p class="tag" th:text="${commune.type}">Xã</p>
+                <h1 class="page-title" th:text="${commune.fullName}">Xã</h1>
+                <p class="lead-dark">
+                    <th:block th:text="${commune.type}">Xã</th:block> thuộc
+                    <a th:href="@{/huyen/{s}(s=${commune.district.slug})}" th:text="${commune.district.fullName}">Huyện</a>,
+                    tỉnh Hải Dương (cũ) – mã đơn vị hành chính <th:block th:text="${commune.code}">0</th:block>.
                 </p>
-                <p class="small muted" th:unless="${#lists.isEmpty(s.others)}">
-                    Cùng nhập vào <span th:text="${s.unit.fullName}">đơn vị</span>:
-                    <span th:each="o, it : ${s.others}"><a th:href="@{/xa/{c}(c=${o.commune.code})}" th:text="${o.commune.fullName}">Xã</a> (<span th:text="${o.commune.district.name}">huyện</span><th:block th:if="${o.partial}">, một phần</th:block>)<th:block th:unless="${it.last}">, </th:block></span>.
-                </p>
+                <ul class="mini-stats">
+                    <li th:if="${commune.areaKm2}">
+                        <b th:text="${#numbers.formatDecimal(commune.areaKm2, 1, 'POINT', 2, 'COMMA') + ' km²'}">0 km²</b>
+                        <span>Diện tích</span></li>
+                    <li th:if="${commune.population}">
+                        <b th:text="${#numbers.formatInteger(commune.population, 1, 'POINT') + ' người'}">0</b>
+                        <span th:text="${'Dân số' + (commune.populationYear != null ? ' (năm ' + commune.populationYear + ')' : '')}">Dân số</span></li>
+                    <li th:if="${commune.density}">
+                        <b th:text="${#numbers.formatInteger(commune.density, 1, 'POINT') + ' người/km²'}">0</b>
+                        <span>Mật độ dân số</span></li>
+                    <li th:each="s : ${siblings}">
+                        <b th:text="${s.unit.fullName}">Phường X</b>
+                        <span>Đơn vị mới từ 01/7/2025</span></li>
+                </ul>
+                <p class="small muted" th:if="${commune.areaKm2 != null or commune.population != null}">
+                    Số liệu diện tích, dân số trước sáp nhập, theo nghị quyết điều chỉnh địa giới được dẫn trên Wikipedia tiếng Việt.</p>
             </div>
-            <p class="small"><a th:href="@{/sap-nhap}">Xem bảng đối chiếu toàn bộ →</a></p>
-        </section>
+            <div>
+                <div id="district-map" class="map map-district"
+                     th:attr="data-geojson=@{/data/huyen/{slug}.geojson(slug=${commune.district.slug})},
+                              data-province=@{/data/hai-duong.geojson},
+                              data-name=${commune.fullName},
+                              data-center='',
+                              data-lat=${commune.lat != null ? commune.lat : ''},
+                              data-lng=${commune.lng != null ? commune.lng : ''},
+                              data-zoom=${commune.lat != null ? 13 : ''}"
+                     role="region" th:aria-label="${'Bản đồ ' + commune.fullName}"></div>
+                <p class="small muted">
+                    <th:block th:if="${commune.lat}">Ghim đỏ: vị trí <span th:text="${commune.fullName}">xã</span> (gần đúng); </th:block>
+                    viền đỏ: ranh giới <span th:text="${commune.district.fullName}">huyện</span> trước 1/7/2025. Dữ liệu © OpenStreetMap, Wikidata.</p>
+            </div>
+        </div>
 
-        <section th:unless="${#lists.isEmpty(schools)}">
-            <h2>Trường học mang tên <span th:text="${commune.name}">xã</span></h2>
-            <ul class="plain-list">
-                <li th:each="s : ${schools}"><strong th:text="${s.name}">Trường</strong> <span class="muted small" th:text="${'· ' + s.level.label + (s.ownership != null ? ' · ' + s.ownership : '')}"></span></li>
-            </ul>
-        </section>
+        <div class="with-aside">
+            <div>
+                <h2>Lịch sử</h2>
+                <th:block th:unless="${#lists.isEmpty(commune.historyParagraphs)}">
+                    <p th:each="para : ${commune.historyParagraphs}" th:text="${para}"
+                       th:classappend="${#strings.startsWith(para, '–')} ? 'list-line'">Đoạn</p>
+                </th:block>
+                <p class="muted" th:if="${#lists.isEmpty(commune.historyParagraphs)}">Chưa có thông tin về lịch sử của
+                    <th:block th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</th:block>.</p>
+
+                <h2>Văn hoá</h2>
+                <th:block th:unless="${#lists.isEmpty(commune.cultureParagraphs)}">
+                    <p th:each="para : ${commune.cultureParagraphs}" th:text="${para}"
+                       th:classappend="${#strings.startsWith(para, '–')} ? 'list-line'">Đoạn</p>
+                </th:block>
+                <p class="muted" th:if="${#lists.isEmpty(commune.cultureParagraphs)}">Chưa có thông tin về di tích, lễ hội, văn hoá của
+                    <th:block th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</th:block>.</p>
+
+                <h2>Kinh tế</h2>
+                <th:block th:unless="${#lists.isEmpty(commune.economyParagraphs)}">
+                    <p th:each="para : ${commune.economyParagraphs}" th:text="${para}"
+                       th:classappend="${#strings.startsWith(para, '–')} ? 'list-line'">Đoạn</p>
+                </th:block>
+                <p class="muted" th:if="${#lists.isEmpty(commune.economyParagraphs)}">Chưa có thông tin về kinh tế của
+                    <th:block th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</th:block>.</p>
+
+                <div class="source-box">
+                    <p th:if="${commune.wikiUrl}">Nội dung lịch sử, văn hoá, kinh tế và số liệu lấy từ bài
+                        <a th:href="${commune.wikiUrl}" target="_blank" rel="noopener" th:text="${'“' + commune.wikiTitle + '”'}">bài</a>
+                        trên Wikipedia tiếng Việt (phiên bản trước sáp nhập), giấy phép
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.vi" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+                    <p>Bạn có thông tin về xã này (di tích, lễ hội, làng nghề, kinh tế)? <a th:href="@{/gop-y}">Góp ý để bổ sung →</a></p>
+                    <p th:if="${isAdmin}"><a class="btn-link" th:href="@{/admin/xa/{id}/sua(id=${commune.id})}">✏️ Sửa thông tin xã</a></p>
+                </div>
+            </div>
+            <aside class="aside">
+                <section class="aside-box merger-box" th:unless="${#lists.isEmpty(links)}">
+                    <h2 class="aside-title">Sau sáp nhập (từ 01/7/2025)</h2>
+                    <div th:each="s : ${siblings}" class="merger-item">
+                        <p>
+                            <th:block th:if="${s.partial}">Một phần</th:block><th:block th:unless="${s.partial}">Toàn bộ</th:block>
+                            <span th:text="${#strings.toLowerCase(commune.type) + ' ' + commune.name}">xã</span> nay thuộc
+                            <strong><a th:href="@{'/sap-nhap#dv-' + ${s.unit.code}}" th:text="${s.unit.fullName}">Phường X</a></strong>,
+                            thành phố Hải Phòng<span th:if="${s.unit.areaKm2}"> (diện tích khoảng <span th:text="${#numbers.formatDecimal(s.unit.areaKm2, 1, 'POINT', 2, 'COMMA')}">0</span> km²)</span>.
+                        </p>
+                        <p class="small muted" th:unless="${#lists.isEmpty(s.others)}">
+                            Cùng nhập vào <span th:text="${s.unit.fullName}">đơn vị</span>:
+                            <span th:each="o, it : ${s.others}"><a th:href="@{/xa/{c}(c=${o.commune.code})}" th:text="${o.commune.fullName}">Xã</a> (<span th:text="${o.commune.district.name}">huyện</span><th:block th:if="${o.partial}">, một phần</th:block>)<th:block th:unless="${it.last}">, </th:block></span>.
+                        </p>
+                    </div>
+                    <p class="small"><a th:href="@{/sap-nhap}">Xem bảng đối chiếu toàn bộ →</a></p>
+                </section>
+
+                <section class="aside-box" th:unless="${#lists.isEmpty(schools)}">
+                    <h2 class="aside-title">Trường học mang tên <span th:text="${commune.name}">xã</span></h2>
+                    <ul class="plain-list">
+                        <li th:each="s : ${schools}"><strong th:text="${s.name}">Trường</strong> <span class="muted small" th:text="${'· ' + s.level.label + (s.ownership != null ? ' · ' + s.ownership : '')}"></span></li>
+                    </ul>
+                </section>
+
+            </aside>
+        </div>
 
         <h2>Các xã, phường, thị trấn khác của <span th:text="${commune.district.fullName}">huyện</span></h2>
         <div class="chips">
@@ -44,5 +119,8 @@
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}"/>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/district-map.js}"></script>
 </body>
 </html>

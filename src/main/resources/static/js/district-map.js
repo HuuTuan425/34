@@ -1,5 +1,6 @@
 /*
  * Bản đồ một huyện (trang chi tiết huyện) – Leaflet + nền OpenStreetMap.
+ * Dùng cả cho trang xã (data-zoom: phóng to quanh ghim vị trí xã).
  * Viền đậm: ranh giới huyện (/data/huyen/{slug}.geojson); viền mờ: ranh giới tỉnh.
  * Dữ liệu ranh giới © OpenStreetMap contributors (ODbL).
  */
@@ -38,7 +39,13 @@
             style: { color: '#b91c1c', weight: 3, fillColor: '#ef4444', fillOpacity: 0.12 }
         }).addTo(map);
         layer.bindTooltip(el.dataset.name, { sticky: true });
-        map.fitBounds(layer.getBounds(), { padding: [16, 16] });
+        var zoom = parseInt(el.dataset.zoom, 10), plat = parseFloat(el.dataset.lat), plng = parseFloat(el.dataset.lng);
+        if (!isNaN(zoom) && !isNaN(plat) && !isNaN(plng)) {
+            // Trang xã: phóng to quanh vị trí xã
+            map.setView([plat, plng], zoom);
+        } else {
+            map.fitBounds(layer.getBounds(), { padding: [16, 16] });
+        }
     }).catch(function () {});
 
     // Điểm trung tâm hành chính

@@ -39,6 +39,7 @@ class NewFeaturesTest {
     @Autowired SpecialtyRepository specialtyRepository;
     @Autowired SchoolRepository schoolRepository;
     @Autowired com.haiduong.repository.DistrictRepository districtRepository;
+    @Autowired com.haiduong.repository.CommuneRepository communeRepository;
 
     @Test
     void mergerTableCoversAllOldCommunes() throws Exception {
@@ -203,5 +204,33 @@ class NewFeaturesTest {
                 .andExpect(content().string(containsString("The name Hải Dương appears")));
         // Nút EN trên trang huyện tiếng Việt dẫn tới đúng trang tiếng Anh
         mvc.perform(get("/huyen/nam-sach")).andExpect(content().string(containsString("href=\"/en/districts/nam-sach\"")));
+    }
+
+    @Test
+    void communePageShowsStatsMapAndWikipediaSource() throws Exception {
+        var c = communeRepository.findByCode("10510").orElseThrow(); // Phường Bình Hàn
+        assertThat(c.getAreaKm2()).isNotNull();
+        assertThat(c.getPopulation()).isNotNull();
+        assertThat(c.getHistory()).isNotBlank();
+        mvc.perform(get("/xa/10510")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("id=\"district-map\"")))
+                .andExpect(content().string(containsString("Mật độ dân số")))
+                .andExpect(content().string(containsString("Wikipedia tiếng Việt")))
+                .andExpect(content().string(containsString("CC BY-SA 4.0")));
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void adminCanAddCommuneCultureAndEconomy() throws Exception {
+        var c = communeRepository.findByCode("10747").orElseThrow();
+        mvc.perform(post("/admin/xa/{id}/sua", c.getId()).with(csrf())
+                        .param("culture", "Đình làng thử nghiệm thờ Thành hoàng.")
+                        .param("economy", "Kinh tế thử nghiệm: trồng lúa, chăn nuôi."))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/xa/10747"))
+                .andExpect(content().string(containsString("Đình làng thử nghiệm thờ Thành hoàng.")))
+                .andExpect(content().string(containsString("Kinh tế thử nghiệm: trồng lúa, chăn nuôi.")));
+        mvc.perform(get("/admin/xa")).andExpect(status().isOk())
+                .andExpect(content().string(containsString("Xã Minh Hòa")));
     }
 }
