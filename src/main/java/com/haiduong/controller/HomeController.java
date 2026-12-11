@@ -34,7 +34,6 @@ public class HomeController {
         model.addAttribute("sites", cultureService.getTouristSites().stream().limit(4).toList());
         model.addAttribute("thptCount", schoolService.countByLevel(SchoolLevel.THPT));
         model.addAttribute("thcsCount", schoolService.countByLevel(SchoolLevel.THCS));
-        model.addAttribute("thCount", schoolService.countByLevel(SchoolLevel.TIEU_HOC));
         return "index";
     }
 }

@@ -39,25 +39,30 @@
         </div>
     </div>
 
-    <section class="section">
-        <div class="container">
-            <div class="section-head">
-                <div>
-                    <p class="kicker">Bắt đầu từ đâu?</p>
-                    <h2>Khám phá theo chủ đề</h2>
+    <!-- 1. Giới thiệu ngắn -->
+    <section class="section intro-section">
+        <div class="container intro">
+            <div class="intro-text">
+                <p class="kicker">Giới thiệu</p>
+                <h2>Xứ Đông – vùng đất văn hiến</h2>
+                <p>Hải Dương nằm giữa Hà Nội và Hải Phòng, thuộc vùng đồng bằng sông Hồng. Xưa kia đây là trấn Hải Dương –
+                    một trong “tứ trấn” bao quanh kinh thành Thăng Long, nên còn được gọi là <strong>xứ Đông</strong>.</p>
+                <p>Vùng đất này nổi tiếng với truyền thống khoa bảng (Văn Miếu Mao Điền), các di tích gắn với Trần Hưng Đạo,
+                    Nguyễn Trãi, Chu Văn An, cùng những sản vật như vải thiều Thanh Hà, bánh đậu xanh, gốm Chu Đậu.</p>
+                <div class="intro-links">
+                    <a class="btn" th:href="@{/tong-quan}">Tổng quan tỉnh →</a>
+                    <a class="see-all" th:href="@{/lich-su}">Lịch sử</a>
+                    <a class="see-all" th:href="@{/dia-ly}">Địa lý</a>
                 </div>
             </div>
-            <div class="topics">
-                <a class="topic" th:href="@{/lich-su}"><span class="topic-icon" aria-hidden="true">📜</span><b>Lịch sử</b><small>Từ trấn Hải Dương đến nay</small></a>
-                <a class="topic" th:href="@{/du-lich}"><span class="topic-icon" aria-hidden="true">🏯</span><b>Du lịch, di tích</b><small>Côn Sơn, Kiếp Bạc, Chu Đậu…</small></a>
-                <a class="topic" th:href="@{/dac-san}"><span class="topic-icon" aria-hidden="true">🍒</span><b>Đặc sản</b><small>Vải thiều, bánh đậu xanh…</small></a>
-                <a class="topic" th:href="@{/le-hoi}"><span class="topic-icon" aria-hidden="true">🏮</span><b>Lễ hội</b><small>Lịch lễ hội trong năm</small></a>
-                <a class="topic" th:href="@{/truong-hoc}"><span class="topic-icon" aria-hidden="true">🎓</span><b>Trường học</b><small>Tra cứu THPT, THCS, tiểu học</small></a>
-                <a class="topic" th:href="@{/sap-nhap}"><span class="topic-icon" aria-hidden="true">🗺️</span><b>Xã, phường mới</b><small>Sau sáp nhập 01/7/2025</small></a>
-            </div>
+            <figure class="intro-media">
+                <img th:src="@{/img/anh/site-gom-chu-dau.jpg}" alt="Đĩa gốm Chu Đậu cổ" loading="lazy"/>
+                <figcaption>Đĩa gốm Chu Đậu cổ · Ảnh: Bình Giang – Public domain, Wikimedia Commons</figcaption>
+            </figure>
         </div>
     </section>
 
+    <!-- 2. Điểm đến -->
     <section class="section alt">
         <div class="container">
             <div class="section-head">
@@ -74,12 +79,12 @@
                     <p class="tag" th:text="${s.category}">Loại</p>
                     <h3 th:text="${s.name}">Tên</h3>
                     <p class="muted small" th:text="${s.location}">Nơi</p>
-                    <p th:text="${#strings.abbreviate(s.description, 130)}">Mô tả</p>
                 </a>
             </div>
         </div>
     </section>
 
+    <!-- 3. Đặc sản -->
     <section class="section">
         <div class="container">
             <div class="section-head">
@@ -93,14 +98,52 @@
                 <a class="card link" th:each="s : ${specialties}" th:href="@{/dac-san/{id}(id=${s.id})}">
                     <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
                     <div class="card-media placeholder" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</div>
-                    <h3 th:text="${s.name}">Tên</h3>
                     <p class="tag" th:text="${s.origin}">Nơi</p>
+                    <h3 th:text="${s.name}">Tên</h3>
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Video bài hát (chỉ hiện khi đã cấu hình app.video.url trong music.properties) -->
+    <!-- 4. Đơn vị hành chính -->
+    <section class="section alt">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Hành chính (trước 01/7/2025)</p>
+                    <h2>12 huyện, thị xã, thành phố</h2>
+                </div>
+                <a class="see-all" th:href="@{/huyen}">Xem tất cả →</a>
+            </div>
+            <div class="chips">
+                <a class="chip" th:each="dt : ${districts}" th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.fullName}">Huyện</a>
+            </div>
+            <p class="small muted chips-note">Muốn biết xã cũ nay thuộc xã, phường nào? <a th:href="@{/sap-nhap}">Tra cứu sau sáp nhập →</a></p>
+        </div>
+    </section>
+
+    <!-- 5. Tìm hiểu thêm: chỉ những mục chưa có ở trên -->
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Tìm hiểu thêm</p>
+                    <h2>Con người, văn hoá và tra cứu</h2>
+                </div>
+            </div>
+            <div class="topics">
+                <a class="topic" th:href="@{/nhan-vat}"><span class="topic-icon" aria-hidden="true">👤</span><b>Nhân vật tiêu biểu</b><small>Trần Hưng Đạo, Nguyễn Trãi, Chu Văn An…</small></a>
+                <a class="topic" th:href="@{/le-hoi}"><span class="topic-icon" aria-hidden="true">🏮</span><b>Lễ hội</b><small>Lịch lễ hội theo tháng âm lịch</small></a>
+                <a class="topic" th:href="@{/thu-vien-anh}"><span class="topic-icon" aria-hidden="true">🖼️</span><b>Thư viện ảnh</b><small>Di tích, đặc sản, nhân vật</small></a>
+                <a class="topic" th:href="@{/truong-hoc}"><span class="topic-icon" aria-hidden="true">🎓</span><b>Trường học</b>
+                    <small th:text="${thptCount} + ' trường THPT · ' + ${thcsCount} + ' trường THCS'">THPT · THCS</small></a>
+                <a class="topic" th:href="@{/sap-nhap}"><span class="topic-icon" aria-hidden="true">🗺️</span><b>Xã, phường mới</b><small>Tra cứu sau ngày 01/7/2025</small></a>
+                <a class="topic" th:href="@{/gop-y}"><span class="topic-icon" aria-hidden="true">✉️</span><b>Góp ý</b><small>Báo thông tin sai, bổ sung tư liệu</small></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Video bài hát (chỉ hiện khi đã cấu hình app.video.url trong music.properties) -->
     <section class="section alt video-section" th:if="${video}">
         <div class="container narrow">
             <p class="kicker">Âm nhạc</p>
@@ -114,42 +157,6 @@
             </noscript>
         </div>
         <script th:src="@{/js/video.js}" defer></script>
-    </section>
-
-    <section class="section" th:classappend="${video} ? '' : 'alt'">
-        <div class="container">
-            <div class="section-head">
-                <div>
-                    <p class="kicker">Hành chính</p>
-                    <h2>12 đơn vị hành chính</h2>
-                </div>
-                <a class="see-all" th:href="@{/huyen}">Xem tất cả →</a>
-            </div>
-            <div class="chips">
-                <a class="chip" th:each="dt : ${districts}" th:href="@{/huyen/{s}(s=${dt.slug})}" th:text="${dt.fullName}">Huyện</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" th:classappend="${video} ? 'alt' : ''">
-        <div class="container">
-            <div class="section-head">
-                <div>
-                    <p class="kicker">Giáo dục</p>
-                    <h2>Trường học</h2>
-                </div>
-                <a class="see-all" th:href="@{/truong-hoc}">Tra cứu →</a>
-            </div>
-            <div class="stats">
-                <a class="stat link" th:href="@{/truong-hoc(level='THPT')}">
-                    <div class="stat-value" th:text="${thptCount}">0</div><div class="stat-label">Trường THPT</div></a>
-                <a class="stat link" th:href="@{/truong-hoc(level='THCS')}">
-                    <div class="stat-value" th:text="${thcsCount}">0</div><div class="stat-label">Trường THCS</div></a>
-                <a class="stat link" th:href="@{/truong-hoc(level='TIEU_HOC')}">
-                    <div class="stat-value" th:text="${thCount}">0</div><div class="stat-label">Trường Tiểu học</div></a>
-            </div>
-            <p class="muted small">Số trường đang có trong cơ sở dữ liệu của website.</p>
-        </div>
     </section>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
