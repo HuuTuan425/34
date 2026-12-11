@@ -33,6 +33,9 @@ public class SchoolController {
                        Model model) {
         model.addAttribute("active", "truong-hoc");
         model.addAttribute("levels", SchoolLevel.values());
+        java.util.Map<SchoolLevel, Long> levelCounts = new java.util.EnumMap<>(SchoolLevel.class);
+        for (SchoolLevel l : SchoolLevel.values()) levelCounts.put(l, schoolService.countByLevel(l));
+        model.addAttribute("levelCounts", levelCounts);
         model.addAttribute("level", level);
         model.addAttribute("huyen", huyen);
         model.addAttribute("q", q);

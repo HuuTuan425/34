@@ -8,50 +8,68 @@
     <div class="container">
         <nav th:replace="~{fragments/layout :: breadcrumb(~{::crumbs})}"><th:block th:fragment="crumbs"><span>Trường học</span></th:block></nav>
         <div class="section-head">
-            <h1 class="page-title">Trường học</h1>
+            <div>
+                <h1 class="page-title">Trường học</h1>
+                <p class="section-intro">Tra cứu các trường THPT, THCS và tiểu học của tỉnh Hải Dương (trước 01/7/2025) theo cấp học, huyện và tên trường.</p>
+            </div>
             <a class="btn" th:if="${isAdmin}" th:href="@{/truong-hoc/them(level=${level})}">+ Thêm trường</a>
         </div>
         <div th:replace="~{fragments/layout :: flash}"></div>
 
-        <div class="tabs">
-            <a th:each="l : ${levels}" class="tab" th:classappend="${l == level} ? 'active'"
-               th:href="@{/truong-hoc(level=${l}, huyen=${huyen})}" th:text="${l.label}">Cấp</a>
-        </div>
+        <!-- Chọn cấp học -->
+        <nav class="level-tabs" aria-label="Cấp học">
+            <a th:each="l : ${levels}" class="level-tab" th:classappend="${l == level} ? 'active'"
+               th:attr="aria-current=${l == level} ? 'page' : null"
+               th:href="@{/truong-hoc(level=${l}, huyen=${huyen})}">
+                <span class="level-icon" aria-hidden="true" th:text="${l.name() == 'THPT'} ? '🎓' : (${l.name() == 'THCS'} ? '📘' : '✏️')">🎓</span>
+                <span><b th:text="${l.label}">Cấp</b>
+                    <small th:text="${levelCounts.get(l)} + ' trường'">0 trường</small></span>
+            </a>
+        </nav>
 
-        <form class="filters" method="get" th:action="@{/truong-hoc}">
+        <!-- Bộ lọc -->
+        <form class="filters filter-card" method="get" th:action="@{/truong-hoc}">
             <input type="hidden" name="level" th:value="${level}"/>
-            <select name="huyen" onchange="this.form.submit()">
+            <select name="huyen" onchange="this.form.submit()" aria-label="Lọc theo huyện, thị, thành">
                 <option value="">Tất cả huyện / thị / thành</option>
                 <option th:each="dt : ${districts}" th:value="${dt.slug}" th:text="${dt.fullName}"
                         th:selected="${dt.slug == huyen}">Huyện</option>
             </select>
-            <input type="search" name="q" th:value="${q}" placeholder="Tìm tên trường..."/>
+            <input type="search" name="q" th:value="${q}" placeholder="Tìm tên trường..." aria-label="Tìm tên trường"/>
             <button class="btn" type="submit">Tìm</button>
         </form>
 
-        <p class="muted">Tìm thấy <strong th:text="${pageData.totalElements}">0</strong> trường<span th:if="${pageData.totalPages > 1}"> · trang <span th:text="${page}">1</span>/<span th:text="${pageData.totalPages}">1</span></span>.</p>
+        <div class="result-bar">
+            <p class="muted">Tìm thấy <strong th:text="${pageData.totalElements}">0</strong> trường<span th:if="${pageData.totalPages > 1}"> · trang <span th:text="${page}">1</span>/<span th:text="${pageData.totalPages}">1</span></span>.</p>
+            <a class="btn-link" th:if="${huyen != null and huyen != '' or q != null and q != ''}" th:href="@{/truong-hoc(level=${level})}">✕ Bỏ lọc</a>
+        </div>
 
-        <table class="table table-cards" th:unless="${#lists.isEmpty(schools)}">
-            <thead><tr><th>#</th><th>Tên trường</th><th>Huyện / thị / thành</th><th>Loại hình</th><th>Ghi chú</th><th th:if="${isAdmin}"></th></tr></thead>
-            <tbody>
-            <tr th:each="s, it : ${schools}">
-                <td class="col-num" th:text="${firstIndex + it.count}">1</td>
-                <td class="col-title"><strong th:text="${s.name}">Tên</strong>
-                    <div class="muted small" th:if="${s.address}" th:text="${s.address}"></div></td>
-                <td data-label="Địa bàn"><a th:href="@{/huyen/{x}(x=${s.district.slug})}" th:text="${s.district.fullName}">Huyện</a></td>
-                <td data-label="Loại hình" th:text="${s.ownership}">Công lập</td>
-                <td class="small" data-label="Ghi chú" th:text="${s.note}" th:if="${!#strings.isEmpty(s.note)}"></td><td class="small empty-cell" th:if="${#strings.isEmpty(s.note)}"></td>
-                <td class="col-actions" th:if="${isAdmin}">
+        <!-- Danh sách dạng thẻ -->
+        <div class="school-grid" th:unless="${#lists.isEmpty(schools)}">
+            <article class="school-card" th:each="s, it : ${schools}">
+                <div class="school-card-top">
+                    <span class="school-num" th:text="${firstIndex + it.count}">1</span>
+                    <span class="own" th:if="${!#strings.isEmpty(s.ownership)}" th:text="${s.ownership}"
+                          th:classappend="${s.ownership == 'Tư thục'} ? 'own-private' : (${s.ownership == 'Chuyên'} ? 'own-special' : (${s.ownership == 'Công lập'} ? 'own-public' : 'own-unknown'))">Công lập</span>
+                </div>
+                <h3 th:text="${s.name}">Tên</h3>
+                <p class="school-place">📍 <a th:href="@{/huyen/{x}(x=${s.district.slug})}" th:text="${s.district.fullName}">Huyện</a></p>
+                <p class="school-addr muted small" th:if="${s.address}" th:text="${s.address}"></p>
+                <p class="school-note small" th:if="${!#strings.isEmpty(s.note)}" th:text="${s.note}"></p>
+                <div class="school-actions" th:if="${isAdmin}">
                     <a class="btn-link" th:href="@{/truong-hoc/{id}/sua(id=${s.id})}">Sửa</a>
                     <form method="post" th:action="@{/truong-hoc/{id}/xoa(id=${s.id})}"
                           onsubmit="return confirm('Xoá trường này?')">
                         <input type="hidden" name="level" th:value="${level}"/>
                         <button class="btn-link danger" type="submit">Xoá</button>
                     </form>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+                </div>
+            </article>
+        </div>
+        <div class="empty-state" th:if="${#lists.isEmpty(schools)}">
+            <p>Không tìm thấy trường nào phù hợp.</p>
+            <a class="btn" th:href="@{/truong-hoc(level=${level})}">Xem tất cả trường</a>
+        </div>
 
         <nav class="pagination" th:if="${pageData.totalPages > 1}" aria-label="Phân trang">
             <a class="page-link" th:if="${pageData.hasPrevious()}"
@@ -66,18 +84,20 @@
                th:href="@{/truong-hoc(level=${level}, huyen=${huyen}, q=${q}, page=${page + 1})}">Sau ›</a>
         </nav>
 
-        <p class="muted small" th:if="${level.name() == 'THPT'}">
+        <div class="source-box small">
+        <p th:if="${level.name() == 'THPT'}">
             Nguồn: bảng điểm chuẩn các trường công lập tuyển sinh lớp 10 năm 2024, 2025 của Sở GD&amp;ĐT Hải Dương;
             trường tư thục tổng hợp từ báo chí và danh sách mã trường.
         </p>
-        <p class="muted small" th:if="${level.name() == 'THCS'}">
+        <p th:if="${level.name() == 'THCS'}">
             Nguồn: danh sách trường THCS kèm mã trường của Bộ GD&amp;ĐT (cập nhật 10/2020).
             Một số trường có thể đã sáp nhập hoặc đổi tên sau thời điểm này.
         </p>
-        <p class="muted small" th:if="${level.name() == 'TIEU_HOC'}">
+        <p th:if="${level.name() == 'TIEU_HOC'}">
             Danh sách Tiểu học hiện là dữ liệu mẫu (trường tại trung tâm huyện).
             <span th:if="${isAdmin}">Bấm <strong>“+ Thêm trường”</strong> để bổ sung theo danh sách của Phòng GD&amp;ĐT từng huyện.</span>
         </p>
+        </div>
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
