@@ -47,16 +47,28 @@
                     một trong “tứ trấn” bao quanh kinh thành Thăng Long, nên còn được gọi là <strong>xứ Đông</strong>.</p>
                 <p>Vùng đất này nổi tiếng với truyền thống khoa bảng (Văn Miếu Mao Điền), các di tích gắn với Trần Hưng Đạo,
                     Nguyễn Trãi, Chu Văn An, cùng những sản vật như vải thiều Thanh Hà, bánh đậu xanh, gốm Chu Đậu.</p>
+                <ul class="geo-facts">
+                    <li><b>Giáp ranh</b><span>Bắc Giang, Quảng Ninh (bắc) · Hải Phòng (đông) · Thái Bình (nam) · Hưng Yên (tây) · Bắc Ninh (tây bắc)</span></li>
+                    <li><b>Khoảng cách</b><span>Cách Hà Nội khoảng 57 km, Hải Phòng khoảng 45 km</span></li>
+                    <li><b>Giao thông</b><span>Quốc lộ 5, cao tốc Hà Nội – Hải Phòng, quốc lộ 18, 37, 38 và đường sắt Hà Nội – Hải Phòng</span></li>
+                </ul>
                 <div class="intro-links">
                     <a class="btn" th:href="@{/tong-quan}">Tổng quan tỉnh →</a>
                     <a class="see-all" th:href="@{/lich-su}">Lịch sử</a>
                     <a class="see-all" th:href="@{/dia-ly}">Địa lý</a>
                 </div>
             </div>
-            <figure class="intro-media">
-                <img th:src="@{/img/anh/site-gom-chu-dau.jpg}" alt="Đĩa gốm Chu Đậu cổ" loading="lazy"/>
-                <figcaption>Đĩa gốm Chu Đậu cổ · Ảnh: Bình Giang – Public domain, Wikimedia Commons</figcaption>
-            </figure>
+<div class="intro-map">
+                <div id="hd-map" class="map" th:attr="data-geojson=@{/data/hai-duong.geojson}"
+                     role="region" aria-label="Bản đồ tỉnh Hải Dương"></div>
+                <ol hidden id="hd-map-points">
+                    <li th:each="p : ${mapPoints}"
+                        th:attr="data-lat=${p.lat},data-lng=${p.lng},data-name=${p.name},data-center=${p.center}">
+                        <a th:href="@{/huyen/{slug}(slug=${p.slug})}" th:text="${p.name}">Huyện</a>
+                    </li>
+                </ol>
+                <p class="small muted">Bấm vào điểm đánh dấu để xem từng huyện, thị xã, thành phố. Ranh giới trước 01/7/2025 · © OpenStreetMap.</p>
+            </div>
         </div>
     </section>
 
@@ -103,8 +115,30 @@
         </div>
     </section>
 
+    <!-- Làng nghề truyền thống -->
+    <section class="section alt" th:unless="${#lists.isEmpty(crafts)}">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Văn hoá truyền thống</p>
+                    <h2>Làng nghề, làng cổ</h2>
+                </div>
+                <a class="see-all" th:href="@{/du-lich(loai='lang-nghe')}">Xem thêm →</a>
+            </div>
+            <div class="cards">
+                <a class="card link" th:each="s : ${crafts}" th:href="@{/du-lich/{id}(id=${s.id})}">
+                    <div class="card-media" th:if="${s.imageUrl}"><img th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/></div>
+                    <div class="card-media placeholder" th:unless="${s.imageUrl}" aria-hidden="true">🏺</div>
+                    <p class="tag" th:text="${s.category}">Loại</p>
+                    <h3 th:text="${s.name}">Tên</h3>
+                    <p class="muted small" th:text="${s.location}">Nơi</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- 4. Đơn vị hành chính -->
-    <section class="section alt">
+    <section class="section">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -121,7 +155,7 @@
     </section>
 
     <!-- 5. Tìm hiểu thêm: chỉ những mục chưa có ở trên -->
-    <section class="section">
+    <section class="section alt">
         <div class="container">
             <div class="section-head">
                 <div>
@@ -142,7 +176,7 @@
     </section>
 
     <!-- 6. Video bài hát (chỉ hiện khi đã cấu hình app.video.url trong music.properties) -->
-    <section class="section alt video-section" th:if="${video}">
+    <section class="section video-section" th:if="${video}">
         <div class="container narrow">
             <p class="kicker">Âm nhạc</p>
             <h2>Nghe bài hát về Hải Dương</h2>
@@ -158,5 +192,8 @@
     </section>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+<link rel="stylesheet" th:href="@{/vendor/leaflet/leaflet.css}"/>
+<script th:src="@{/vendor/leaflet/leaflet.js}"></script>
+<script th:src="@{/js/map.js}"></script>
 </body>
 </html>

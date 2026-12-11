@@ -63,6 +63,9 @@ public class CultureSync {
             Map.entry("Đảo Cò Chi Lăng Nam", new double[]{20.7144, 106.2272})
     );
 
+    private static final java.util.Set<String> EAT_IN_PLACE = java.util.Set.of(
+            "Rươi và chả rươi Tứ Kỳ", "Gà đồi Chí Linh");
+
     private final TouristSiteRepository siteRepo;
     private final SpecialtyRepository specialtyRepo;
     private final PersonRepository personRepo;
@@ -88,6 +91,10 @@ public class CultureSync {
             }
         }
         for (var s : specialtyRepo.findAll()) {
+            if (s.getSouvenir() == null) {
+                // Món ăn phải thưởng thức tại chỗ; còn lại là quà mang về
+                s.setSouvenir(!EAT_IN_PLACE.contains(s.getName()));
+            }
             Img img = SPECIALTY_IMAGES.get(s.getName());
             if (img != null && s.getImageUrl() == null) {
                 s.setImageUrl(img.url());

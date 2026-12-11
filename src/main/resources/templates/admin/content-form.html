@@ -15,6 +15,7 @@
                 <span><span th:text="${f.label}">Nhãn</span><span th:if="${f.required}"> *</span></span>
                 <textarea th:if="${f.type == 'textarea'}" th:field="*{__${f.name}__}" rows="6"></textarea>
                 <input th:if="${f.type == 'text' or f.type == 'url'}" type="text" th:field="*{__${f.name}__}"/>
+                <span class="check-row" th:if="${f.type == 'checkbox'}"><input type="checkbox" th:field="*{__${f.name}__}"/> Có</span>
                 <input th:if="${f.type == 'number'}" type="number" step="1" th:field="*{__${f.name}__}"/>
                 <input th:if="${f.type == 'decimal'}" type="number" step="any" th:field="*{__${f.name}__}"/>
                 <th:block th:if="${f.type == 'image'}">

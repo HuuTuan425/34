@@ -41,6 +41,8 @@ public class SpecialtyAdminController extends ContentAdminController<Specialty> 
                 text("name", "Tên đặc sản", true),
                 text("origin", "Nơi sản xuất / huyện", false),
                 new Field("icon", "Biểu tượng (emoji)", "text", false, "Hiện khi chưa có ảnh, ví dụ 🍒"),
+                new Field("souvenir", "Đặc sản mua về làm quà", "checkbox", false,
+                        "Bỏ chọn nếu là món ăn thưởng thức tại chỗ (ví dụ chả rươi)"),
                 new Field("description", "Mô tả", "textarea", false, null),
                 new Field("imageUrl", "Ảnh", "image", false,
                         "Link ảnh https://... hoặc đường dẫn trong web, ví dụ /img/anh/ten-anh.jpg"),

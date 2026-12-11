@@ -56,10 +56,25 @@ public class CultureController {
         return "specialties";
     }
 
+    /** Nhóm loại hình cho bộ lọc trang Du lịch: slug → (tên, các loại trong dữ liệu). */
+    public record SiteGroup(String slug, String label, java.util.Set<String> categories) {
+    }
+
+    static final java.util.List<SiteGroup> SITE_GROUPS = java.util.List.of(
+            new SiteGroup("di-tich", "Di tích lịch sử", java.util.Set.of("Di tích quốc gia đặc biệt", "Di tích lịch sử")),
+            new SiteGroup("tam-linh", "Đền, chùa", java.util.Set.of("Tâm linh")),
+            new SiteGroup("lang-nghe", "Làng nghề, làng cổ", java.util.Set.of("Làng nghề", "Làng cổ")),
+            new SiteGroup("thien-nhien", "Danh thắng, sinh thái", java.util.Set.of("Danh thắng", "Sinh thái", "Đô thị")));
+
     @GetMapping("/du-lich")
-    public String tourism(Model model) {
+    public String tourism(@org.springframework.web.bind.annotation.RequestParam(required = false) String loai, Model model) {
         model.addAttribute("active", "du-lich");
-        var sites = cultureService.getTouristSites();
+        var group = SITE_GROUPS.stream().filter(g -> g.slug().equals(loai)).findFirst().orElse(null);
+        var sites = cultureService.getTouristSites().stream()
+                .filter(x -> group == null || group.categories().contains(x.getCategory()))
+                .toList();
+        model.addAttribute("groups", SITE_GROUPS);
+        model.addAttribute("loai", group == null ? null : group.slug());
         model.addAttribute("sites", sites);
         model.addAttribute("mapSites", sites.stream().filter(x -> x.getLat() != null && x.getLng() != null).toList());
         return "tourism";

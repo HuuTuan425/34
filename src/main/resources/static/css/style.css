@@ -685,6 +685,22 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
 .footer-col a { color: var(--ink-2); font-size: .95rem; transition: color .15s; }
 .footer-col a:hover { color: var(--red); text-decoration: none; }
 
+.footer-disclaimer { font-size: .78rem !important; line-height: 1.55 !important; margin: 16px 0 0 !important; color: #8a8079 !important; max-width: 380px; }
+.check-row { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; }
+.check-row input { width: 18px; height: 18px; accent-color: var(--red); }
+
+/* Trang chủ: bản đồ + vị trí */
+.intro-map .map { height: 420px; margin-bottom: 6px; }
+.geo-facts { list-style: none; padding: 0; margin: 18px 0 4px; display: grid; gap: 8px; }
+.geo-facts li { display: grid; grid-template-columns: 104px 1fr; gap: 10px; font-size: .94rem; padding: 10px 14px; background: var(--cream); border-radius: var(--radius-sm); }
+.geo-facts b { color: var(--red); font-weight: 700; }
+.food-group { margin-top: 36px; }
+.food-group-note { margin: 0; }
+@media (max-width: 640px) {
+    .intro-map .map { height: 300px; }
+    .geo-facts li { grid-template-columns: 1fr; gap: 2px; }
+}
+
 /* ---------- Nhạc nền ---------- */
 .music-player {
     position: fixed; right: 18px; bottom: 18px; z-index: 50;

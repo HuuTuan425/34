@@ -1,5 +1,6 @@
 package com.haiduong.controller;
 
+import com.haiduong.config.DistrictLocations;
 import com.haiduong.model.SchoolLevel;
 import com.haiduong.service.CultureService;
 import com.haiduong.service.DistrictService;
@@ -32,6 +33,16 @@ public class HomeController {
         model.addAttribute("districts", districtService.findAll());
         model.addAttribute("specialties", cultureService.getSpecialties().stream().limit(4).toList());
         model.addAttribute("sites", cultureService.getTouristSites().stream().limit(4).toList());
+        model.addAttribute("crafts", cultureService.getTouristSites().stream()
+                .filter(x -> "Làng nghề".equals(x.getCategory()) || "Làng cổ".equals(x.getCategory()))
+                .toList());
+        model.addAttribute("mapPoints", districtService.findAll().stream()
+                .filter(d -> DistrictLocations.CENTERS.containsKey(d.getSlug()))
+                .map(d -> {
+                    double[] c = DistrictLocations.CENTERS.get(d.getSlug());
+                    return new ProvinceController.MapPoint(d.getSlug(), d.getFullName(), d.getCenter(), c[0], c[1]);
+                })
+                .toList());
         model.addAttribute("thptCount", schoolService.countByLevel(SchoolLevel.THPT));
         model.addAttribute("thcsCount", schoolService.countByLevel(SchoolLevel.THCS));
         return "index";

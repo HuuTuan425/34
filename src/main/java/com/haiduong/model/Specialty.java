@@ -29,6 +29,9 @@ public class Specialty {
     @Column(length = 500)
     private String imageCredit;
 
+    /** true: đặc sản mua về làm quà; false: món ngon thưởng thức tại chỗ. */
+    private Boolean souvenir;
+
     protected Specialty() {
     }
 
@@ -58,4 +61,9 @@ public class Specialty {
     public void setOrigin(String origin) { this.origin = origin; }
     public void setDescription(String description) { this.description = description; }
     public void setIcon(String icon) { this.icon = icon; }
+
+    public Boolean getSouvenir() { return souvenir; }
+    public void setSouvenir(Boolean souvenir) { this.souvenir = souvenir; }
+    /** Mặc định (chưa phân loại) coi là quà mang về. */
+    public boolean isGift() { return souvenir == null || souvenir; }
 }

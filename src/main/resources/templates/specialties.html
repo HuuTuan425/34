@@ -25,8 +25,16 @@
             </div>
         </a>
 
+        <section class="food-group">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Mua về làm quà</p>
+                    <h2>Đặc sản làm quà</h2>
+                </div>
+                <p class="muted small food-group-note">Bảo quản được lâu, dễ mang đi xa.</p>
+            </div>
         <div class="food-grid">
-            <a class="food-card" th:each="s, it : ${specialties}" th:unless="${it.first}" th:href="@{/dac-san/{id}(id=${s.id})}">
+            <a class="food-card" th:each="s, it : ${specialties}" th:if="${!it.first and s.gift}" th:href="@{/dac-san/{id}(id=${s.id})}">
                 <div class="food-photo">
                     <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
                     <span class="food-icon" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</span>
@@ -39,6 +47,31 @@
                 </div>
             </a>
         </div>
+        </section>
+
+        <section class="food-group">
+            <div class="section-head">
+                <div>
+                    <p class="kicker">Thưởng thức tại chỗ</p>
+                    <h2>Món ngon nên thử</h2>
+                </div>
+                <p class="muted small food-group-note">Ngon nhất khi ăn tại địa phương, đúng mùa.</p>
+            </div>
+        <div class="food-grid">
+            <a class="food-card" th:each="s, it : ${specialties}" th:if="${!s.gift}" th:href="@{/dac-san/{id}(id=${s.id})}">
+                <div class="food-photo">
+                    <img th:if="${s.imageUrl}" th:src="@{${s.imageUrl}}" th:alt="${s.name}" loading="lazy"/>
+                    <span class="food-icon" th:unless="${s.imageUrl}" th:text="${s.icon}" aria-hidden="true">🍒</span>
+                </div>
+                <div class="food-body">
+                    <p class="food-origin" th:if="${s.origin}">📍 <span th:text="${s.origin}">Nơi</span></p>
+                    <h3 th:text="${s.name}">Tên</h3>
+                    <p class="food-desc" th:text="${s.description}">Mô tả</p>
+                    <span class="more">Xem chi tiết →</span>
+                </div>
+            </a>
+        </div>
+        </section>
     </div>
 </main>
 <footer th:replace="~{fragments/layout :: footer}"></footer>
