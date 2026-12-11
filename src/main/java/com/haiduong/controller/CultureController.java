@@ -16,15 +16,46 @@ public class CultureController {
     private final CultureService cultureService;
     private final FestivalService festivalService;
 
-    public CultureController(CultureService cultureService, FestivalService festivalService) {
+    private final com.haiduong.repository.DistrictRepository districtRepository;
+
+    public CultureController(CultureService cultureService, FestivalService festivalService,
+                             com.haiduong.repository.DistrictRepository districtRepository) {
         this.cultureService = cultureService;
         this.festivalService = festivalService;
+        this.districtRepository = districtRepository;
     }
 
+    /** Ô lọc huyện trên trang lễ hội. */
+    public record DistrictChip(String slug, String name, long count) {}
+
     @GetMapping("/le-hoi")
-    public String festivals(Model model) {
+    public String festivals(@org.springframework.web.bind.annotation.RequestParam(name = "huyen", required = false) String huyen,
+                            Model model) {
         model.addAttribute("active", "du-lich");
-        model.addAttribute("festivalsByMonth", festivalService.byMonth());
+        java.util.List<com.haiduong.model.District> districts = districtRepository.findAllByOrderBySortOrderAsc();
+        java.util.List<com.haiduong.model.Festival> all = festivalService.getFestivals();
+        java.util.Map<Long, com.haiduong.model.District> districtById = new java.util.HashMap<>();
+        all.forEach(f -> {
+            com.haiduong.model.District d = FestivalService.districtOf(f, districts);
+            if (d != null) {
+                districtById.put(f.getId(), d);
+            }
+        });
+        java.util.List<DistrictChip> chips = districts.stream()
+                .map(d -> new DistrictChip(d.getSlug(), d.getFullName(),
+                        districtById.values().stream().filter(x -> x.getSlug().equals(d.getSlug())).count()))
+                .filter(c -> c.count() > 0)
+                .toList();
+        String selected = chips.stream().anyMatch(c -> c.slug().equals(huyen)) ? huyen : null;
+        java.util.List<com.haiduong.model.Festival> shown = selected == null ? all : all.stream()
+                .filter(f -> districtById.containsKey(f.getId()) && selected.equals(districtById.get(f.getId()).getSlug()))
+                .toList();
+        model.addAttribute("festivalsByMonth", festivalService.byMonth(shown));
+        model.addAttribute("monthCells", festivalService.monthCells(shown));
+        model.addAttribute("districtChips", chips);
+        model.addAttribute("districtById", districtById);
+        model.addAttribute("huyen", selected);
+        model.addAttribute("totalFestivals", all.size());
         model.addAttribute("pageDescription",
                 "Lịch lễ hội truyền thống Hải Dương trong năm: Côn Sơn – Kiếp Bạc mùa xuân, mùa thu, đền Cao, đền Tranh, Văn Miếu Mao Điền.");
         return "festivals";

@@ -141,4 +141,24 @@ class SecurityTest {
         mvc.perform(formLogin("/dang-nhap").user("quantri").password("MatKhauMoi456")).andExpect(authenticated());
         mvc.perform(formLogin("/dang-nhap").user("quantri").password("MatKhauTest123")).andExpect(unauthenticated());
     }
+
+    @Test
+    void tooManyFailedLoginsLockTheIp() throws Exception {
+        org.springframework.test.web.servlet.request.RequestPostProcessor ip = r -> {
+            r.setRemoteAddr("10.99.99.99");
+            return r;
+        };
+        for (int i = 0; i < 4; i++) {
+            mvc.perform(post("/dang-nhap").param("username", "khongco").param("password", "sai").with(csrf()).with(ip))
+                    .andExpect(redirectedUrl("/dang-nhap?loi"));
+        }
+        mvc.perform(post("/dang-nhap").param("username", "khongco").param("password", "sai").with(csrf()).with(ip))
+                .andExpect(redirectedUrl("/dang-nhap?khoa"));
+        // Đúng mật khẩu nhưng IP đang bị khoá → vẫn không đăng nhập được
+        mvc.perform(post("/dang-nhap").param("username", "quantri").param("password", "MatKhauTest123").with(csrf()).with(ip))
+                .andExpect(redirectedUrl("/dang-nhap?khoa"))
+                .andExpect(unauthenticated());
+        mvc.perform(get("/dang-nhap").param("khoa", ""))
+                .andExpect(content().string(containsString("tạm khoá 15 phút")));
+    }
 }

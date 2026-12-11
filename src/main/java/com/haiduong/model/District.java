@@ -40,7 +40,7 @@ public class District {
 
     private int sortOrder;
 
-    protected District() {
+    public District() {
     }
 
     public District(String slug, String name, String type, String center,
@@ -68,6 +68,11 @@ public class District {
     public String getHistory() { return history; }
     public String getHighlights() { return highlights; }
     public int getSortOrder() { return sortOrder; }
+    public void setName(String name) { this.name = name; }
+    public void setCenter(String center) { this.center = center; }
+    public void setSummary(String summary) { this.summary = summary; }
+    public void setHistory(String history) { this.history = history; }
+    public void setHighlights(String highlights) { this.highlights = highlights; }
     public String getCulture() { return culture; }
     public void setCulture(String culture) { this.culture = culture; }
 

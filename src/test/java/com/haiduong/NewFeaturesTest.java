@@ -38,6 +38,7 @@ class NewFeaturesTest {
     @Autowired FeedbackRepository feedbackRepository;
     @Autowired SpecialtyRepository specialtyRepository;
     @Autowired SchoolRepository schoolRepository;
+    @Autowired com.haiduong.repository.DistrictRepository districtRepository;
 
     @Test
     void mergerTableCoversAllOldCommunes() throws Exception {
@@ -153,5 +154,37 @@ class NewFeaturesTest {
         mvc.perform(post("/admin/truong-hoc/nhap").with(csrf()).param("level", "TIEU_HOC").param("data", "Thanh Hà, X"))
                 .andExpect(status().is3xxRedirection());
         assertThat(schoolRepository.findFirstByNameAndLevel("X", SchoolLevel.TIEU_HOC)).isEmpty();
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void adminCanEditDistrictCultureButNotDeleteDistricts() throws Exception {
+        var d = districtRepository.findBySlug("tu-ky").orElseThrow();
+        mvc.perform(get("/admin/huyen"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Huyện Tứ Kỳ")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("+ Thêm mới"))));
+        mvc.perform(post("/admin/huyen/{id}/sua", d.getId()).with(csrf())
+                        .param("name", "Tứ Kỳ")
+                        .param("culture", "Lễ hội thử :: Nội dung lễ hội thử nghiệm."))
+                .andExpect(status().is3xxRedirection());
+        mvc.perform(get("/huyen/tu-ky"))
+                .andExpect(content().string(containsString("Lễ hội thử")))
+                .andExpect(content().string(containsString("Nội dung lễ hội thử nghiệm.")));
+        mvc.perform(post("/admin/huyen/{id}/xoa", d.getId()).with(csrf()))
+                .andExpect(status().isMethodNotAllowed());
+        assertThat(districtRepository.findBySlug("tu-ky")).isPresent();
+    }
+
+    @Test
+    void festivalsHaveMonthCalendarAndDistrictFilter() throws Exception {
+        mvc.perform(get("/le-hoi"))
+                .andExpect(content().string(containsString("month-cal")))
+                .andExpect(content().string(containsString("Lễ hội chùa Thanh Mai")))
+                .andExpect(content().string(containsString("href=\"/le-hoi?huyen=ninh-giang\"")));
+        mvc.perform(get("/le-hoi").param("huyen", "ninh-giang"))
+                .andExpect(content().string(containsString("Lễ hội đền Tranh")))
+                .andExpect(content().string(containsString("Lễ hội truyền thống đình Trịnh Xuyên")))
+                .andExpect(content().string(org.hamcrest.Matchers.not(containsString("Lễ hội chùa Thanh Mai"))));
     }
 }

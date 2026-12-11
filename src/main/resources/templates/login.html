@@ -9,6 +9,8 @@
         <p class="muted">Khu vực dành cho quản trị viên. Khách tham quan không cần đăng nhập để xem website.</p>
 
         <div class="alert error" th:if="${param.loi}">Sai tên đăng nhập hoặc mật khẩu.</div>
+        <div class="alert error" th:if="${param.khoa}">Bạn đã đăng nhập sai quá nhiều lần. Vì lý do an toàn, chức năng đăng nhập
+            tạm khoá 15 phút – vui lòng thử lại sau.</div>
 
         <form class="form" method="post" th:action="@{/dang-nhap}">
             <label>Tên đăng nhập

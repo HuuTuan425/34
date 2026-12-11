@@ -58,6 +58,17 @@ public abstract class ContentAdminController<T> {
 
     protected abstract String titleOf(T item);
 
+    /** false nếu mục chỉ được sửa, không thêm / xoá (VD: 12 huyện cố định). */
+    protected boolean canCreateAndDelete() {
+        return true;
+    }
+
+    private void requireCreateAndDelete() {
+        if (!canCreateAndDelete()) {
+            throw new ResponseStatusException(HttpStatus.METHOD_NOT_ALLOWED);
+        }
+    }
+
     private ImageService imageService;
 
     @Autowired
@@ -88,6 +99,7 @@ public abstract class ContentAdminController<T> {
 
     @GetMapping("/moi")
     public String createForm(Model model) {
+        requireCreateAndDelete();
         common(model);
         model.addAttribute("formAction", basePath() + "/moi");
         return "admin/content-form";
@@ -97,6 +109,7 @@ public abstract class ContentAdminController<T> {
     public String create(@ModelAttribute("item") T item, BindingResult result,
                          @RequestParam(name = "imageFile", required = false) MultipartFile imageFile,
                          Model model, RedirectAttributes redirect) {
+        requireCreateAndDelete();
         return saveOrShowErrors(item, result, imageFile, model, redirect, basePath() + "/moi");
     }
 
@@ -118,6 +131,7 @@ public abstract class ContentAdminController<T> {
 
     @PostMapping("/{id}/xoa")
     public String remove(@PathVariable Long id, RedirectAttributes redirect) {
+        requireCreateAndDelete();
         delete(id);
         redirect.addFlashAttribute("message", "Đã xoá.");
         return "redirect:" + basePath();
@@ -157,6 +171,7 @@ public abstract class ContentAdminController<T> {
         model.addAttribute("label", label());
         model.addAttribute("basePath", basePath());
         model.addAttribute("fields", fields());
+        model.addAttribute("canCreate", canCreateAndDelete());
         if (!model.containsAttribute("editing")) {
             model.addAttribute("editing", false);
         }

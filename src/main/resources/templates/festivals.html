@@ -11,9 +11,32 @@
             Ngày cụ thể mỗi năm có thể thay đổi – vui lòng xem thông báo của ban quản lý di tích trước khi đi.</p>
         <p th:if="${isAdmin}"><a class="btn-link" th:href="@{/admin/le-hoi}">✏️ Quản lý lễ hội</a></p>
 
+        <nav class="chip-filter" aria-label="Lọc theo huyện" th:unless="${#lists.isEmpty(districtChips)}">
+            <a th:classappend="${huyen == null} ? 'active'" th:href="@{/le-hoi}">Tất cả <span th:text="${totalFestivals}">0</span></a>
+            <a th:each="c : ${districtChips}" th:classappend="${c.slug() == huyen} ? 'active'"
+               th:href="@{/le-hoi(huyen=${c.slug()})}">
+                <th:block th:text="${c.name()}">Huyện</th:block> <span th:text="${c.count()}">0</span></a>
+        </nav>
+
+        <div class="month-cal" aria-label="Lịch lễ hội theo tháng âm lịch">
+            <th:block th:each="m : ${monthCells}">
+                <a class="month-cell has" th:if="${m.count() > 0}" th:href="${'#' + m.anchor()}">
+                    <span class="mc-num" th:text="${m.month()}">1</span>
+                    <span class="mc-label" th:text="${m.label()}">Giêng</span>
+                    <span class="mc-count" th:text="${m.count() + ' lễ hội'}">1 lễ hội</span>
+                </a>
+                <span class="month-cell" th:unless="${m.count() > 0}">
+                    <span class="mc-num" th:text="${m.month()}">1</span>
+                    <span class="mc-label" th:text="${m.label()}">Giêng</span>
+                    <span class="mc-count">–</span>
+                </span>
+            </th:block>
+        </div>
+
         <p class="muted" th:if="${#maps.isEmpty(festivalsByMonth)}">Chưa có lễ hội nào.</p>
 
-        <section th:each="entry : ${festivalsByMonth}" class="festival-month">
+        <section th:each="entry : ${festivalsByMonth}" class="festival-month"
+                 th:id="${T(com.haiduong.service.FestivalService).anchorOf(entry.key)}">
             <h2 th:text="${entry.key}">Tháng Giêng</h2>
             <article class="festival" th:each="f : ${entry.value}" th:id="${'le-hoi-' + f.id}">
                 <figure class="festival-media" th:if="${f.imageUrl}">
@@ -23,6 +46,9 @@
                 <div class="festival-media placeholder" th:unless="${f.imageUrl}" aria-hidden="true">🏮</div>
                 <div>
                     <h3 th:text="${f.name}">Tên lễ hội</h3>
+                    <a class="site-cat festival-district" th:if="${districtById.get(f.id)}"
+                       th:href="@{/le-hoi(huyen=${districtById.get(f.id).slug})}"
+                       th:text="${districtById.get(f.id).fullName}">Huyện</a>
                     <ul class="facts">
                         <li th:if="${f.timeLabel}"><b>Thời gian</b><span th:text="${f.timeLabel}">thời gian</span></li>
                         <li th:if="${f.location}"><b>Địa điểm</b><span th:text="${f.location}">nơi</span></li>

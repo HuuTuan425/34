@@ -62,6 +62,40 @@ public class GlobalModelAdvice {
         return uri.startsWith(ctx) ? uri.substring(ctx.length()) : uri;
     }
 
+    /** Mô tả + ảnh chia sẻ mặc định cho các trang danh sách (trang chi tiết tự đặt riêng). */
+    private record Share(String description, String image) {}
+
+    private static final java.util.Map<String, Share> SHARES = java.util.Map.ofEntries(
+            java.util.Map.entry("/", new Share("Giới thiệu tỉnh Hải Dương – xứ Đông: di tích Côn Sơn – Kiếp Bạc, đặc sản, lễ hội, "
+                    + "làng nghề, 12 huyện, thị xã, thành phố và nhân vật tiêu biểu.", "/img/anh/site-con-son.jpg")),
+            java.util.Map.entry("/tong-quan", new Share("Tổng quan tỉnh Hải Dương trước sáp nhập: diện tích, dân số, "
+                    + "đơn vị hành chính, vị trí và nguồn số liệu.", null)),
+            java.util.Map.entry("/dia-ly", new Share("Địa lý tỉnh Hải Dương: vị trí, địa hình đồi núi và đồng bằng, sông ngòi, khí hậu.", null)),
+            java.util.Map.entry("/lich-su", new Share("Các mốc lịch sử của xứ Đông – Hải Dương từ thời dựng nước đến nay.",
+                    "/img/anh/site-van-mieu-mao-dien.jpg")),
+            java.util.Map.entry("/huyen", new Share("12 huyện, thị xã, thành phố của Hải Dương: lịch sử, văn hoá, đơn vị hành chính, trường học.", null)),
+            java.util.Map.entry("/dac-san", new Share("Đặc sản Hải Dương: bánh đậu xanh, vải thiều Thanh Hà, bánh gai Ninh Giang, "
+                    + "chả rươi Tứ Kỳ… – món làm quà và món ngon nên thử.", "/img/anh/spec-banh-dau-xanh.jpg")),
+            java.util.Map.entry("/du-lich", new Share("Điểm du lịch Hải Dương: di tích, đền chùa, làng nghề, làng cổ, danh thắng – kèm bản đồ.",
+                    "/img/anh/site-den-chu-van-an.jpg")),
+            java.util.Map.entry("/nhan-vat", new Share("Nhân vật tiêu biểu của xứ Đông: Trần Hưng Đạo, Chu Văn An, Nguyễn Trãi, "
+                    + "Mạc Đĩnh Chi, Tuệ Tĩnh…", "/img/anh/person-chu-van-an.jpg")),
+            java.util.Map.entry("/truong-hoc", new Share("Tra cứu trường THPT, THCS, tiểu học ở Hải Dương theo huyện, loại hình.", null)),
+            java.util.Map.entry("/thu-vien-anh", new Share(null, "/img/anh/site-chua-thanh-mai.jpg")),
+            java.util.Map.entry("/le-hoi", new Share(null, "/img/anh/site-con-son.jpg")));
+
+    @ModelAttribute("pageDescription")
+    public String defaultDescription(jakarta.servlet.http.HttpServletRequest request) {
+        Share s = SHARES.get(currentPath(request));
+        return s != null ? s.description() : null;
+    }
+
+    @ModelAttribute("pageImage")
+    public String defaultImage(jakarta.servlet.http.HttpServletRequest request) {
+        Share s = SHARES.get(currentPath(request));
+        return s != null ? s.image() : null;
+    }
+
     @ModelAttribute("music")
     public MusicProperties music() {
         return musicAvailable ? music : null;

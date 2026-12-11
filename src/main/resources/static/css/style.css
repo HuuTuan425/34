@@ -973,3 +973,18 @@ a.chip:hover { border-color: var(--red); background: var(--red); color: #fff; te
 .culture-item { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--red); border-radius: 14px; padding: 16px 20px; }
 .culture-item h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--red-dark); }
 .culture-item p { margin: 0; line-height: 1.7; }
+
+/* ---------- Lịch lễ hội theo tháng ---------- */
+.month-cal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 8px; margin: 18px 0 8px; }
+.month-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); color: var(--muted); text-align: center; text-decoration: none; }
+.month-cell .mc-num { font-size: 1.3rem; font-weight: 800; color: #c9bfb3; line-height: 1.1; }
+.month-cell .mc-label { font-size: .78rem; font-weight: 600; }
+.month-cell .mc-count { font-size: .7rem; }
+.month-cell.has { background: var(--red-soft); border-color: transparent; color: var(--red-dark); transition: transform .15s, box-shadow .15s; }
+.month-cell.has .mc-num { color: var(--red); }
+.month-cell.has:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.festival-month { scroll-margin-top: 90px; }
+.festival-district { position: static; display: inline-block; margin: 0 0 10px; text-decoration: none; }
+@media (max-width: 860px) { .month-cal { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 420px) { .month-cal { grid-template-columns: repeat(4, 1fr); } }

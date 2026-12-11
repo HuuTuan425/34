@@ -24,9 +24,76 @@ public class FestivalSync {
 
     @Transactional
     public void sync() {
-        if (festivalRepository.count() > 0) {
-            return;
+        if (festivalRepository.count() == 0) {
+            seed();
         }
+        addMissing();
+        fixDenCao();
+    }
+
+    /** Lễ hội bổ sung sau: chỉ thêm nếu chưa có lễ hội cùng tên. */
+    private void addMissing() {
+        java.util.Set<String> names = new java.util.HashSet<>();
+        festivalRepository.findAll().forEach(f -> names.add(f.getName()));
+        if (!names.contains("Lễ khai bút đầu xuân đền Chu Văn An")) {
+            add("Lễ khai bút đầu xuân đền Chu Văn An", "Mùng 6 tháng Giêng; tưởng niệm ngày mất thầy Chu Văn An vào tháng Mười một (âm lịch)", 1,
+                    "Đền thờ Chu Văn An, núi Phượng Hoàng, TP Chí Linh",
+                    "Đầu xuân, đền thờ thầy giáo Chu Văn An tổ chức lễ khai bút: dâng hương, cho chữ, khai hội sách. "
+                            + "Học sinh, sinh viên và phụ huynh khắp nơi về xin chữ, cầu học hành tấn tới. "
+                            + "Cuối năm có lễ dâng hương tưởng niệm ngày mất của thầy.",
+                    "Đền thờ Chu Văn An (núi Phượng Hoàng)", "/img/anh/site-den-chu-van-an.jpg",
+                    "Ảnh: Hoangkid (talk) – CC BY 3.0, Wikimedia Commons",
+                    "Báo Nhân Dân, Đại Đoàn Kết: lễ khai bút thường tổ chức ngày mùng 6 tháng Giêng.");
+        }
+        if (!names.contains("Lễ hội truyền thống đình Trịnh Xuyên")) {
+            add("Lễ hội truyền thống đình Trịnh Xuyên", "Khoảng 9 – 12 tháng Hai (âm lịch)", 2,
+                    "Đình Trịnh Xuyên, xã Nghĩa An, huyện Ninh Giang",
+                    "Đình thờ Thành hoàng làng là Vũ Đức Phong, vị tướng thời Trần. Lễ hội gồm lễ rước, tế, dâng hương "
+                            + "và nhiều trò chơi dân gian; được ghi danh Di sản văn hoá phi vật thể quốc gia.",
+                    null, null, null,
+                    "Báo chí năm 2025: lễ hội diễn ra 8 – 11/3/2025 (9 – 12 tháng Hai âm lịch).");
+        }
+        if (!names.contains("Lễ hội chùa Thanh Mai")) {
+            add("Lễ hội chùa Thanh Mai", "Mùng 1 – 3 tháng Ba (âm lịch)", 3,
+                    "Chùa Thanh Mai, TP Chí Linh",
+                    "Lễ hội tưởng niệm ngày viên tịch của Đệ Nhị Tổ Thiền phái Trúc Lâm Pháp Loa, "
+                            + "với các nghi lễ Phật giáo truyền thống và trò chơi dân gian giữa vùng núi rừng Thanh Mai.",
+                    "Chùa Thanh Mai", "/img/anh/site-chua-thanh-mai.jpg",
+                    "Ảnh: Đặng Thái Hoàng – CC BY-SA 3.0, Wikimedia Commons",
+                    "Báo Lao Động, 2026: lễ hội diễn ra từ mùng 1 đến mùng 3 tháng Ba âm lịch.");
+        }
+        if (!names.contains("Lễ hội đền thờ Khúc Thừa Dụ")) {
+            add("Lễ hội đền thờ Khúc Thừa Dụ", "Khoảng cuối tháng 8 – đầu tháng 9 (dương lịch)", 7,
+                    "Đền thờ Khúc Thừa Dụ, xã Kiến Quốc, huyện Ninh Giang",
+                    "Lễ hội tưởng niệm ngày mất của Khúc Thừa Dụ – người mở đầu thời kỳ tự chủ của dân tộc (năm 905). "
+                            + "Phần lễ có dâng hương, tế lễ; phần hội có các hoạt động văn hoá, thể thao truyền thống.",
+                    null, null, null,
+                    "Báo chí năm 2024 – 2026: lễ hội năm 2026 diễn ra 31/8 – 2/9 (dương lịch).");
+        }
+        if (!names.contains("Lễ hội đền Quát (đền thờ Yết Kiêu)")) {
+            add("Lễ hội đền Quát (đền thờ Yết Kiêu)", "Khoảng 14 – 16 tháng Tám (âm lịch)", 8,
+                    "Đền Quát, xã Yết Kiêu, huyện Gia Lộc",
+                    "Lễ hội mùa thu tưởng niệm danh tướng Yết Kiêu – gia tướng của Hưng Đạo Đại Vương, "
+                            + "người có công lớn trong kháng chiến chống Nguyên Mông. Có lễ rước, tế và các trò chơi dân gian.",
+                    null, "/img/anh/person-yet-kieu.jpg",
+                    "Ban thờ Yết Kiêu (trái) và Dã Tượng tại đền thờ Đức Thánh Trần, TP.HCM. Ảnh: Phương Huy – CC BY-SA 4.0, Wikimedia Commons",
+                    "Báo chí năm 2025: khai hội ngày 14 tháng Tám âm lịch (5/10/2025).");
+        }
+    }
+
+    /** Sửa thời gian hội đền Cao theo tư liệu: chính hội ngày mất An Sinh Vương (1 tháng Tư âm lịch). */
+    private void fixDenCao() {
+        festivalRepository.findAll().stream()
+                .filter(f -> "Lễ hội đền Cao An Phụ".equals(f.getName())
+                        && "Mùa xuân, dịp đầu năm (âm lịch)".equals(f.getTimeLabel()))
+                .forEach(f -> {
+                    f.setTimeLabel("Từ 29 tháng Ba, chính hội ngày 1 tháng Tư (âm lịch) – ngày mất An Sinh Vương Trần Liễu");
+                    f.setLunarMonth(4);
+                    f.setSource("Báo Đại Đoàn Kết: hội bắt đầu từ 29 tháng Ba, chính hội ngày 1 tháng Tư âm lịch.");
+                });
+    }
+
+    private void seed() {
         add("Lễ hội mùa xuân Côn Sơn – Kiếp Bạc", "Khoảng 14 – 23 tháng Giêng (âm lịch)", 1,
                 "Khu di tích Côn Sơn – Kiếp Bạc, TP Chí Linh",
                 "Mở đầu bằng lễ cáo yết xin phép mở hội tại đền Kiếp Bạc, sau đó là lễ khai hội tại Côn Sơn. "

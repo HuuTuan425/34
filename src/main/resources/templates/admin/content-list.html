@@ -10,7 +10,7 @@
         </nav>
         <div class="section-head">
             <h1 class="page-title" th:text="${label}">Mục</h1>
-            <a class="btn" th:href="@{${basePath} + '/moi'}">+ Thêm mới</a>
+            <a class="btn" th:if="${canCreate}" th:href="@{${basePath} + '/moi'}">+ Thêm mới</a>
         </div>
         <div th:replace="~{fragments/layout :: flash}"></div>
 
@@ -24,7 +24,7 @@
                 <td data-label="Thông tin" th:text="${r.subtitle}">...</td>
                 <td class="col-actions">
                     <a class="btn-link" th:href="@{${basePath} + '/' + ${r.id} + '/sua'}">Sửa</a>
-                    <form method="post" th:action="@{${basePath} + '/' + ${r.id} + '/xoa'}"
+                    <form th:if="${canCreate}" method="post" th:action="@{${basePath} + '/' + ${r.id} + '/xoa'}"
                           th:attr="onsubmit=|return confirm('Xoá &quot;${r.title}&quot;?')|">
                         <button class="btn-link danger" type="submit">Xoá</button>
                     </form>

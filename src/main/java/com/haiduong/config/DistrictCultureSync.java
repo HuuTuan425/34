@@ -5,12 +5,11 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * Nạp phần "Lịch sử – văn hoá" cho từng huyện, thị xã, thành phố (theo slug).
  * Chỉ ghi những thông tin phổ biến, đã được nhiều nguồn báo chí, sách địa chí nhắc đến.
- * Mỗi mục một dòng: "Tiêu đề :: nội dung".
+ * Mỗi mục một dòng: "Tiêu đề :: nội dung". Quản trị viên sửa tiếp tại /admin/huyen.
  */
 @Component
 public class DistrictCultureSync {
@@ -107,7 +106,8 @@ public class DistrictCultureSync {
     public void sync() {
         districtRepository.findAll().forEach(d -> {
             String text = CULTURE.get(d.getSlug());
-            if (text != null && !Objects.equals(text.strip(), d.getCulture())) {
+            // Chỉ điền khi còn trống – không ghi đè nội dung quản trị viên đã sửa
+            if (text != null && (d.getCulture() == null || d.getCulture().isBlank())) {
                 d.setCulture(text.strip());
             }
         });
