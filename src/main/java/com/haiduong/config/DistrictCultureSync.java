@@ -19,6 +19,7 @@ public class DistrictCultureSync {
                     Dấu ấn lịch sử :: Năm 1804, trấn lỵ Hải Dương được dời từ Mao Điền (Cẩm Giàng) về đất Hàn Giang bên sông Thái Bình; thành Hải Dương được xây dựng, từ đó hình thành đô thị mà người dân quen gọi là Thành Đông – “thành phía đông” của kinh thành Thăng Long.
                     Đô thị và chợ búa :: Nằm ở nơi giao nhau của đường thuỷ (sông Thái Bình, sông Sặt) và đường bộ, Thành Đông sớm trở thành nơi buôn bán sầm uất của xứ Đông; chợ Con, chợ Hội cùng các dãy phố cũ quanh thành là chứng tích của đô thị thương mại này.
                     Di tích tiêu biểu :: Dấu tích thành cổ Hải Dương (thời Nguyễn), khu vực hồ Bạch Đằng – công viên trung tâm cùng hệ thống đình, chùa trong các phường cũ và các xã mới sáp nhập từ Nam Sách, Gia Lộc, Tứ Kỳ, Cẩm Giàng.
+                    Đền – đình Sượt :: Di tích ở phường Thanh Bình thờ Đức Đại vương Vũ Hựu. Lễ hội đền – đình Sượt (khoảng mùng 10 – 12 tháng Ba âm lịch), với trò đánh Bệt (đánh hổ) mang tinh thần thượng võ, được ghi danh Di sản văn hoá phi vật thể quốc gia năm 2020.
                     Ẩm thực :: Bánh đậu xanh là món quà gắn liền với tên gọi Hải Dương; bên cạnh đó là bánh gai, bánh đa, các món ăn đường phố của một đô thị trung tâm tỉnh.
                     Đời sống văn hoá :: Là trung tâm văn hoá của tỉnh, nơi đặt nhà hát, bảo tàng, thư viện tỉnh và quảng trường Thống Nhất – nơi diễn ra các lễ kỷ niệm, hoạt động nghệ thuật lớn.
                     """),
@@ -60,8 +61,9 @@ public class DistrictCultureSync {
                     """),
             Map.entry("kim-thanh", """
                     Vùng đất ven sông :: Kim Thành nằm giữa các con sông Rạng, Kinh Môn, Lai Vu – vùng phù sa màu mỡ ở phía đông tỉnh, giáp thành phố Hải Phòng. Từ năm 1979 đến 1996, Kim Thành cùng Kinh Môn hợp thành huyện Kim Môn.
+                    Di tích tiêu biểu :: Huyện có nhiều công trình kiến trúc tôn giáo được xếp hạng di tích quốc gia như chùa Muống, quần thể đình – chùa Dưỡng Thái và chùa Cảnh Linh (chùa Cả), đình Kiên Lao, cụm di tích đình Lương Xá với các tháp đài sen, chùa Linh Quang.
+                    Lễ hội làng :: Lễ hội chùa Muống diễn ra vào tháng Ba âm lịch; quần thể Dưỡng Thái có hội làng với lễ rước truyền thống; nhiều làng như Kim Lộc (Kim Anh) mở hội đầu xuân từ tháng Giêng.
                     Cửa ngõ giao thương :: Quốc lộ 5 và tuyến đường sắt Hà Nội – Hải Phòng chạy qua huyện; nhờ vị trí trên trục Hà Nội – Hải Phòng, thị trấn Phú Thái sớm trở thành nơi buôn bán, trung chuyển hàng hoá.
-                    Văn hoá làng :: Hệ thống đình, chùa, miếu làng gắn với tín ngưỡng thờ Thành hoàng và các vị tướng thời Trần – nét chung của vùng đất xứ Đông từng là hậu phương trong các cuộc kháng chiến chống Nguyên Mông.
                     Sản vật :: Bên cạnh lúa, Kim Thành có nghề trồng cây ăn quả, nổi tiếng với vải sớm.
                     """),
             Map.entry("nam-sach", """
@@ -85,16 +87,47 @@ public class DistrictCultureSync {
                     """),
             Map.entry("thanh-mien", """
                     Vùng quê thuần nông :: Thanh Miện nằm ở phía tây nam tỉnh, giáp Hưng Yên và Thái Bình, là vùng đồng bằng chiêm trũng với nghề trồng lúa, chăn nuôi truyền thống.
+                    Nghè – chùa Gia Cốc :: Cụm di tích ở xã Tứ Cường thờ Thái sư Lê Trung Hoa thời Lý, được nhân dân tôn làm Thành hoàng làng; được xếp hạng di tích quốc gia năm 1993. Lễ hội diễn ra khoảng mùng 10 tháng Ba âm lịch với lễ tế, lễ rước và các trò chơi dân gian.
+                    Đình, chùa làng :: Nhiều đình, chùa đã được xếp hạng như đình – chùa Vô Hối, đình – chùa Phí Xá; hội đình Thủ Pháp có lễ rước kiệu Tản Viên Sơn Thánh.
+                    Làng nghề :: Huyện có các nghề truyền thống như bánh đa (Hội Yên – Chi Lăng Nam, Đào Lâm – Đoàn Tùng, Tào Khê – Chi Lăng Bắc), đan lát Đan Giáp, thêu tranh và móc sợi La Ngoại, quấn thừng Nại Trì.
+                    Nguyễn Lương Bằng :: Thanh Miện là quê hương của đồng chí Nguyễn Lương Bằng (1904 – 1979), nhà hoạt động cách mạng lão thành, nguyên Phó Chủ tịch nước.
+                    Đảo Cò Chi Lăng Nam :: Khu sinh thái đảo cò giữa hồ là nơi cư trú của hàng chục nghìn con cò, vạc và chim nước – danh thắng tự nhiên độc đáo của tỉnh.
+                    """),
+            Map.entry("tu-ky", """
+                    Vùng đất cổ ven sông :: Tứ Kỳ nằm giữa sông Thái Bình và sông Luộc. Trống đồng Hữu Chung tìm thấy ở xã Hà Thanh, có niên đại khoảng 2.100 – 2.300 năm, cho thấy người Việt cổ đã sinh sống ở đây từ rất sớm.
+                    Mùa rươi :: Rươi Tứ Kỳ xuất hiện theo con nước khoảng tháng Chín, tháng Mười âm lịch (“tháng Chín đôi mươi, tháng Mười mồng năm”). Chả rươi, rươi kho, mắm rươi là những món đặc sản gắn với tên huyện; huyện còn phát triển mô hình lúa hữu cơ kết hợp khai thác rươi, cáy.
+                    Hội pháo đất :: Lễ hội pháo đất ở Minh Đức diễn ra vào tháng Ba âm lịch với nghi thức cầu sấm, cầu mưa – nét sinh hoạt văn hoá của cư dân nông nghiệp lúa nước.
+                    Đình, chùa :: Nhiều đình, chùa đã được xếp hạng di tích như chùa Sùng Khánh (Ngọc Kỳ), chùa Khánh Vân (An Thanh), chùa An Quý (Nguyên Giáp), đình An Nhân, đình Thượng Sơn, đình – chùa Quan Lộc.
+                    Làng nghề :: Huyện có 11 làng nghề được tỉnh công nhận như rèn Kiêm Tân, thêu Xuân Nẻo cùng các nghề chiếu cói, đan mây tre, mộc.
+                    """));
+
+    /** Nội dung các phiên bản trước: nếu dữ liệu còn đúng như cũ (chưa ai sửa) thì cập nhật lên bản mới. */
+    public static final Map<String, String> PREVIOUS = Map.of(
+            "kim-thanh", """
+                    Vùng đất ven sông :: Kim Thành nằm giữa các con sông Rạng, Kinh Môn, Lai Vu – vùng phù sa màu mỡ ở phía đông tỉnh, giáp thành phố Hải Phòng. Từ năm 1979 đến 1996, Kim Thành cùng Kinh Môn hợp thành huyện Kim Môn.
+                    Cửa ngõ giao thương :: Quốc lộ 5 và tuyến đường sắt Hà Nội – Hải Phòng chạy qua huyện; nhờ vị trí trên trục Hà Nội – Hải Phòng, thị trấn Phú Thái sớm trở thành nơi buôn bán, trung chuyển hàng hoá.
+                    Văn hoá làng :: Hệ thống đình, chùa, miếu làng gắn với tín ngưỡng thờ Thành hoàng và các vị tướng thời Trần – nét chung của vùng đất xứ Đông từng là hậu phương trong các cuộc kháng chiến chống Nguyên Mông.
+                    Sản vật :: Bên cạnh lúa, Kim Thành có nghề trồng cây ăn quả, nổi tiếng với vải sớm.
+                    """,
+            "thanh-mien", """
+                    Vùng quê thuần nông :: Thanh Miện nằm ở phía tây nam tỉnh, giáp Hưng Yên và Thái Bình, là vùng đồng bằng chiêm trũng với nghề trồng lúa, chăn nuôi truyền thống.
                     Nguyễn Lương Bằng :: Thanh Miện là quê hương của đồng chí Nguyễn Lương Bằng (1904 – 1979), nhà hoạt động cách mạng lão thành, nguyên Phó Chủ tịch nước. Khu lưu niệm và các hoạt động tưởng niệm ông được tổ chức tại quê nhà.
                     Đảo Cò Chi Lăng Nam :: Khu sinh thái đảo cò rộng khoảng 31 ha giữa hồ, là nơi cư trú của hàng chục nghìn con cò, vạc và chim nước – danh thắng tự nhiên độc đáo của tỉnh.
                     Văn hoá làng :: Các làng quê Thanh Miện còn lưu giữ nhiều đình, chùa, miếu, nghề thủ công phụ và những lễ hội làng đầu xuân.
-                    """),
-            Map.entry("tu-ky", """
+                    """,
+            "tu-ky", """
                     Vùng đất ven sông :: Tứ Kỳ nằm giữa sông Thái Bình và sông Luộc, có vùng đất bãi, ruộng ven sông nước lợ – môi trường để con rươi sinh sống.
                     Mùa rươi :: Rươi Tứ Kỳ xuất hiện theo con nước khoảng tháng Chín, tháng Mười âm lịch (“tháng Chín đôi mươi, tháng Mười mồng năm”). Chả rươi, rươi kho, mắm rươi là những món đặc sản gắn với tên huyện; huyện còn phát triển mô hình lúa hữu cơ kết hợp rươi.
                     Làng nghề :: Huyện có nhiều làng nghề được công nhận như rèn Kiêm Tân, thêu Xuân Nẻo cùng các nghề chiếu cói, đan mây tre, mộc.
                     Văn hoá làng :: Hệ thống đình, đền, chùa làng và các lễ hội đầu xuân vẫn là nơi sinh hoạt cộng đồng của người dân ven sông.
-                    """));
+                    """,
+            "tp-hai-duong", """
+                    Dấu ấn lịch sử :: Năm 1804, trấn lỵ Hải Dương được dời từ Mao Điền (Cẩm Giàng) về đất Hàn Giang bên sông Thái Bình; thành Hải Dương được xây dựng, từ đó hình thành đô thị mà người dân quen gọi là Thành Đông – “thành phía đông” của kinh thành Thăng Long.
+                    Đô thị và chợ búa :: Nằm ở nơi giao nhau của đường thuỷ (sông Thái Bình, sông Sặt) và đường bộ, Thành Đông sớm trở thành nơi buôn bán sầm uất của xứ Đông; chợ Con, chợ Hội cùng các dãy phố cũ quanh thành là chứng tích của đô thị thương mại này.
+                    Di tích tiêu biểu :: Dấu tích thành cổ Hải Dương (thời Nguyễn), khu vực hồ Bạch Đằng – công viên trung tâm cùng hệ thống đình, chùa trong các phường cũ và các xã mới sáp nhập từ Nam Sách, Gia Lộc, Tứ Kỳ, Cẩm Giàng.
+                    Ẩm thực :: Bánh đậu xanh là món quà gắn liền với tên gọi Hải Dương; bên cạnh đó là bánh gai, bánh đa, các món ăn đường phố của một đô thị trung tâm tỉnh.
+                    Đời sống văn hoá :: Là trung tâm văn hoá của tỉnh, nơi đặt nhà hát, bảo tàng, thư viện tỉnh và quảng trường Thống Nhất – nơi diễn ra các lễ kỷ niệm, hoạt động nghệ thuật lớn.
+                    """);
 
     private final DistrictRepository districtRepository;
 
@@ -107,7 +140,10 @@ public class DistrictCultureSync {
         districtRepository.findAll().forEach(d -> {
             String text = CULTURE.get(d.getSlug());
             // Chỉ điền khi còn trống – không ghi đè nội dung quản trị viên đã sửa
-            if (text != null && (d.getCulture() == null || d.getCulture().isBlank())) {
+            String old = PREVIOUS.get(d.getSlug());
+            boolean untouched = d.getCulture() == null || d.getCulture().isBlank()
+                    || (old != null && old.strip().equals(d.getCulture().strip()));
+            if (text != null && untouched) {
                 d.setCulture(text.strip());
             }
         });

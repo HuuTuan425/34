@@ -84,7 +84,7 @@ class NewFeaturesTest {
     void newImagesAndCoordinatesAreFilled() {
         var gai = specialtyRepository.findAll().stream().filter(s -> s.getName().equals("Bánh gai Ninh Giang")).findFirst().orElseThrow();
         assertThat(gai.getImageUrl()).isEqualTo("/img/anh/spec-banh-gai.jpg");
-        assertThat(gai.getImageCredit()).contains("Public domain");
+        assertThat(gai.getImageCredit()).contains("CC BY-SA 2.0").doesNotContain("Phó Nháy");
     }
 
     @Test

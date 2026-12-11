@@ -62,6 +62,22 @@ public class FestivalSync {
                     "Ảnh: Đặng Thái Hoàng – CC BY-SA 3.0, Wikimedia Commons",
                     "Báo Lao Động, 2026: lễ hội diễn ra từ mùng 1 đến mùng 3 tháng Ba âm lịch.");
         }
+        if (!names.contains("Lễ hội đền – đình Sượt")) {
+            add("Lễ hội đền – đình Sượt", "Khoảng mùng 10 – 12 tháng Ba (âm lịch)", 3,
+                    "Đền – đình Sượt, phường Thanh Bình, TP Hải Dương",
+                    "Lễ hội thờ Đức Đại vương Vũ Hựu, nổi bật với trò đánh Bệt (đánh hổ) mang tinh thần thượng võ. "
+                            + "Được ghi danh Di sản văn hoá phi vật thể quốc gia năm 2020.",
+                    null, null, null,
+                    "Cục Di sản văn hoá (dsvh.gov.vn); Báo Hải Dương.");
+        }
+        if (!names.contains("Lễ hội nghè – chùa Gia Cốc")) {
+            add("Lễ hội nghè – chùa Gia Cốc", "Khoảng mùng 10 tháng Ba (âm lịch)", 3,
+                    "Nghè – chùa Gia Cốc, xã Tứ Cường, huyện Thanh Miện",
+                    "Tưởng nhớ Thái sư Lê Trung Hoa thời Lý, được nhân dân tôn làm Thành hoàng làng. "
+                            + "Lễ hội có lễ tế, lễ rước Thành hoàng và các trò chơi dân gian truyền thống.",
+                    null, null, null,
+                    "Báo Hải Dương, Mekong ASEAN: lễ hội khoảng mùng 10 – 12 tháng Ba âm lịch.");
+        }
         if (!names.contains("Lễ hội đền thờ Khúc Thừa Dụ")) {
             add("Lễ hội đền thờ Khúc Thừa Dụ", "Khoảng cuối tháng 8 – đầu tháng 9 (dương lịch)", 7,
                     "Đền thờ Khúc Thừa Dụ, xã Kiến Quốc, huyện Ninh Giang",

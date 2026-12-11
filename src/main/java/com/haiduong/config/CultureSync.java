@@ -7,6 +7,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Bổ sung ảnh minh hoạ (Wikimedia Commons, giấy phép tự do) và toạ độ bản đồ cho đặc sản,
@@ -35,7 +36,7 @@ public class CultureSync {
             Map.entry("Bánh đậu xanh", new Img("/img/anh/spec-banh-dau-xanh.jpg", "Ảnh: MrMaThaMi – CC BY-SA 4.0, Wikimedia Commons")),
             Map.entry("Vải thiều Thanh Hà", new Img("/img/anh/spec-vai-thieu.jpg", "Ảnh: Khaivuhd (thảo luận) – CC BY-SA 3.0, Wikimedia Commons")),
             Map.entry("Rươi và chả rươi Tứ Kỳ", new Img("/img/anh/spec-cha-ruoi.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons")),
-            Map.entry("Bánh gai Ninh Giang", new Img("/img/anh/spec-banh-gai.jpg", "Ảnh minh hoạ bánh gai: Phó Nháy – Public domain, Wikimedia Commons")),
+            Map.entry("Bánh gai Ninh Giang", new Img("/img/anh/spec-banh-gai.jpg", "Ảnh minh hoạ bánh gai: Lionel Ng from Singapore – CC BY-SA 2.0, Wikimedia Commons")),
             Map.entry("Rượu Phú Lộc", new Img("/img/anh/spec-ruou-phu-loc.jpg", "Ảnh: Viethavvh at vi.wikipedia – Public domain, Wikimedia Commons"))
     );
 
@@ -47,6 +48,8 @@ public class CultureSync {
             Map.entry("Vũ Hữu", new Img("/img/anh/person-vu-huu.jpg", "Ảnh: Jason.vungtau – CC BY-SA 4.0, Wikimedia Commons")),
             Map.entry("Phạm Đình Hổ", new Img("/img/anh/person-pham-dinh-ho.jpg", "Ảnh: Trung Nam – Public domain, Wikimedia Commons")),
             Map.entry("Yết Kiêu", new Img("/img/anh/person-yet-kieu.jpg", "Ban thờ Yết Kiêu (trái) và Dã Tượng tại đền thờ Đức Thánh Trần, TP.HCM. Ảnh: Phương Huy – CC BY-SA 4.0, Wikimedia Commons")),
+            Map.entry("Lê Thanh Nghị", new Img("/img/anh/person-le-thanh-nghi.jpg",
+                    "Đoàn đại biểu kinh tế Chính phủ VNDCCH do Lê Thanh Nghị dẫn đầu đến Romania. Ảnh: Fototeca online a comunismului românesc (fototeca.iiccr.ro) – Attribution, Wikimedia Commons")),
             Map.entry("Nguyễn Lương Bằng", new Img("/img/anh/person-nguyen-luong-bang.jpg", "Ảnh: Cầm Thị May - Phòng Giáo dục Truyền thông – Public domain, Wikimedia Commons"))
     );
 
@@ -76,6 +79,10 @@ public class CultureSync {
         this.personRepo = personRepo;
     }
 
+    /** Ghi nguồn của các file ảnh cũ đã được thay bằng ảnh khác cùng đường dẫn. */
+    private static final Set<String> OLD_CREDITS = Set.of(
+            "Ảnh minh hoạ bánh gai: Phó Nháy – Public domain, Wikimedia Commons");
+
     @Transactional
     public void sync() {
         for (var s : siteRepo.findAll()) {
@@ -102,8 +109,9 @@ public class CultureSync {
             if (img != null && s.getImageUrl() == null) {
                 s.setImageUrl(img.url());
                 s.setImageCredit(img.credit());
-            } else if (img != null && img.url().equals(s.getImageUrl()) && s.getImageCredit() == null) {
-                // Ảnh đã gán từ bản cũ nhưng thiếu ghi nguồn → bổ sung
+            } else if (img != null && img.url().equals(s.getImageUrl())
+                    && (s.getImageCredit() == null || OLD_CREDITS.contains(s.getImageCredit()))) {
+                // Ảnh đã gán từ bản cũ nhưng thiếu ghi nguồn, hoặc file ảnh đã được thay → cập nhật ghi nguồn
                 s.setImageCredit(img.credit());
             }
         }
