@@ -73,7 +73,9 @@ class NewFeaturesTest {
                 .andExpect(content().string(containsString("id=\"lightbox\"")));
         mvc.perform(get("/en")).andExpect(status().isOk())
                 .andExpect(content().string(containsString("lang=\"en\"")))
-                .andExpect(content().string(containsString("Côn Sơn – Kiếp Bạc Relic Complex")));
+                .andExpect(content().string(containsString("Côn Sơn – Kiếp Bạc Relic Complex")))
+                .andExpect(content().string(containsString("aria-label=\"Chuyển sang tiếng Việt\">VI</a>")));
+        mvc.perform(get("/")).andExpect(content().string(containsString("aria-label=\"Switch to English\">EN</a>")));
         mvc.perform(get("/sitemap.xml")).andExpect(content().string(containsString("/xa/10507</loc>")));
     }
 

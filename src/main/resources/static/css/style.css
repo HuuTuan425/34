@@ -469,3 +469,19 @@ a.chip:hover { border-color: var(--red); color: var(--red); text-decoration: non
     .gallery-item figcaption small { display: none; }
     .lightbox-nav { top: auto; bottom: 16px; transform: none; }
 }
+
+/* ===== Nút chuyển ngôn ngữ VI | EN ===== */
+.lang-switch {
+    margin-left: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .5);
+    color: #fff; font-size: .82rem; font-weight: 700; letter-spacing: .05em; line-height: 1.2; white-space: nowrap;
+}
+.lang-switch:hover, .lang-switch:focus-visible { background: #fff; color: var(--red-dark); text-decoration: none; }
+.menu a { padding: 8px 9px; }
+.lang-bar { font-size: .95rem; margin: 0 0 6px; }
+.lang-bar a { font-weight: 600; }
+@media (max-width: 900px) {
+    .brand { order: 0; margin-right: auto; }
+    .lang-switch { order: 1; margin: 0 6px 0 0; padding: 7px 12px; }
+    .nav-toggle-label { order: 2; }
+    .menu a { padding: 13px 12px; }
+}

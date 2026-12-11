@@ -55,6 +55,11 @@
             <a th:href="@{/truong-hoc}" th:classappend="${active == 'truong-hoc'} ? 'active'">Trường học</a>
             <a th:href="@{/nhan-vat}" th:classappend="${active == 'nhan-vat'} ? 'active'">Nhân vật</a>
         </nav>
+        <!-- Chuyển ngôn ngữ: luôn hiện (kể cả trên điện thoại, ngoài menu ☰) -->
+        <a class="lang-switch" th:if="${lang == 'en'}" th:href="@{/}" lang="vi" hreflang="vi"
+           title="Xem bằng tiếng Việt" aria-label="Chuyển sang tiếng Việt">VI</a>
+        <a class="lang-switch" th:unless="${lang == 'en'}" th:href="@{/en}" lang="en" hreflang="en"
+           title="English version" aria-label="Switch to English">EN</a>
     </div>
 </header>
 

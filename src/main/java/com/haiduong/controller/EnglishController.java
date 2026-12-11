@@ -104,6 +104,7 @@ public class EnglishController {
                 foodItems.add(new Item(en.name(), vi, en.area(), en.text(), s.getImageUrl(), s.getImageCredit(), "/dac-san/" + s.getId()));
             }
         });
+        model.addAttribute("lang", "en");
         model.addAttribute("sites", siteItems);
         model.addAttribute("foods", foodItems);
         model.addAttribute("mapSites", cultureService.getTouristSites().stream()
