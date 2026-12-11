@@ -117,11 +117,6 @@
             </ul>
         </nav>
     </div>
-    <div class="container footer-bottom">
-        <p>© <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Hải Dương – Xứ Đông.
-            Dữ liệu tổng hợp mang tính tham khảo, vui lòng đối chiếu nguồn chính thức.</p>
-        <p>Bản đồ © OpenStreetMap · Ảnh: Wikimedia Commons</p>
-    </div>
 
     <!-- Nhạc nền: chỉ hiện khi đã cấu hình file nhạc (app.music.src) -->
     <div th:if="${music}" class="music-player" id="music-player" th:attr="data-title=${music.title}">
